@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>The Swap Lesson · Wren &amp; Reason</title>
+<style>
+:root{--paper:#F7F1E3;--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--rule:#c9b994;--line:#d6c8aa;--white:#fffcf4;--rust:#82441e}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:1.125rem/1.5 Georgia,"Times New Roman",serif}
+.wrap{max-width:46rem;margin:auto;padding:0 clamp(.85rem,4vw,2.25rem)}
+header{text-align:center}
+.brand,footer,.fine,.cap,.status,.count,.seal,.storyNo{font-family:Georgia,"Times New Roman",serif;font-size:.93rem}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:var(--pine);padding:1.25rem 0 .9rem;border-bottom:1px solid var(--gold);position:relative;flex-wrap:wrap;letter-spacing:.03em}
+.brand strong{letter-spacing:.09em;font-size:.83rem}
+.brand:after,.rule:after{position:absolute;display:block;content:"";width:.45rem;height:.45rem;transform:rotate(45deg);background:var(--gold);bottom:-.25rem;left:calc(50% - .225rem);box-shadow:0 0 0 .23rem var(--paper)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.05rem,9vw,3.7rem);letter-spacing:-.045em;line-height:1.08;margin:1.05rem auto .42rem;color:var(--pine);font-weight:normal}
+h1 i{color:var(--rust)}
+.sub{font-size:1rem;margin:0 auto 1.1rem;line-height:1.35}
+.sub i{display:inline-block;color:var(--pine)}
+@media(max-width:450px){.sub i{display:block}}
+h2{font-size:clamp(1.5rem,6vw,2rem);line-height:1.18;color:var(--pine);font-weight:normal}
+h3{font-size:1.3rem;line-height:1.25}
+button,input{font:inherit;line-height:1.2;min-height:48px;min-width:0;border:1px solid var(--green);color:var(--pine);border-radius:.45rem;background:var(--white);padding:.6rem .85rem}
+button{cursor:pointer;touch-action:manipulation}
+button.main{color:var(--white);background:var(--green)}
+button:disabled{opacity:.58;cursor:default}
+button:not(:disabled):hover{background:#e9e5ce;color:var(--pine)}
+button.main:not(:disabled):hover{background:#102f27;color:white}
+:focus-visible{outline:.21rem solid var(--rust);outline-offset:3px}
+.unlock{display:flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap}
+#digits{width:6.3rem;text-align:center;font-size:1.25rem;letter-spacing:.15em;padding:.3rem .2rem}
+#digits::placeholder{letter-spacing:.11em;color:#766246}
+#gate{margin:auto;text-align:center}
+#msg,#save{color:var(--rust);font-size:1rem;margin-top:.45rem}
+#save:empty,#msg:empty{display:none}
+#openTag{color:var(--green);font-style:italic}
+nav{display:flex;align-items:stretch;margin:1.15rem auto 1.2rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+nav button{flex:1;background:none;border:0;border-radius:0;padding:.65rem .15rem;font-size:clamp(1rem,4.5vw,1.18rem)}
+nav button[aria-pressed=true]{background:var(--pine);color:var(--white);box-shadow:inset 0 -3px var(--gold)}
+.row,.actions,.head{display:flex;align-items:center;gap:.55rem;justify-content:space-between;flex-wrap:wrap}
+.head{margin:0 0 .85rem}
+.count,.cap,.seal,.storyNo{color:var(--rust)}
+.cap{letter-spacing:.09em;font-weight:bold;text-transform:uppercase;font-size:.82rem}
+.paper{border:1px solid var(--rule);border-radius:.85rem;background:var(--white);padding:clamp(1rem,4vw,1.65rem);box-shadow:0 .22rem 0 #e8ddc5;position:relative}
+.timer,.card{text-align:center}
+.timer h3,.card h3{margin:.38rem 0 .75rem;font-weight:normal;font-size:1.45rem;color:var(--pine)}
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:.38rem;margin:.8rem 0 .3rem}
+.times button{border:1px solid var(--rule);padding:.45rem .15rem;font-size:1.08rem;font-variant-numeric:tabular-nums}
+.times button[aria-pressed=true]{color:var(--white);background:var(--pine);border-color:var(--pine);box-shadow:inset 0 -3px var(--gold)}
+.track{height:.36rem;margin:1rem 0 .55rem;background:#e9dfca;border-radius:1rem;overflow:hidden}
+#ink{background:var(--green);height:100%;width:0}
+#read{margin:.85rem auto 0;min-height:48px;border:0;background:transparent;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.25em}
+#read[aria-pressed=true]{color:var(--rust);font-weight:bold}
+#storyTitle{margin:.28rem auto .35rem}
+#position{letter-spacing:.14em}
+#timerHint{margin:.45rem auto}
+#hint{font-size:1rem;color:#574b36}
+@media(max-width:380px){.times{gap:.24rem}.timer{padding:.84rem}.timer h3{font-size:1.32rem}}
+#digitsLeft{display:block;font-size:clamp(4.3rem,20vw,6.1rem);line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--pine);margin:.1rem auto .3rem}
+#timerHint,.fine{color:#62523c}
+.actions{margin-top:.9rem;align-items:stretch;gap:.43rem}
+.actions button{flex:1 1 auto;padding:.55rem .35rem}
+#doneMsg:not(:empty){color:var(--green);margin-top:.75rem}
+#use{width:100%;margin-top:.75rem}
+h3.listHead{font-weight:normal;margin:1.55rem 0 .55rem;color:var(--pine)}
+.note{font-size:1rem;line-height:1.45;margin:.5rem auto .9rem}
+.choice{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;display:grid;grid-template-columns:1.75rem 1fr auto;align-items:center;gap:.42rem;padding:.9rem .35rem;line-height:1.3}
+.choice[aria-current=true]{background:#e7e4ce}
+.choice:last-child{border-bottom:1px solid var(--line)}
+.seal{font-size:.85rem}
+.question{font-size:clamp(1.3rem,5.5vw,1.6rem);line-height:1.38;margin:1.1rem auto 1.3rem}
+#answer{margin:1.2rem 0 0;padding:1rem 0 .35rem;border-top:1px dashed var(--rule);text-align:left}
+#answer .cap{margin-bottom:.5rem}
+#reveal{padding:.6rem 2rem}
+#use[aria-pressed=true]{background:#e1ebdf;color:var(--pine)}
+#how p{margin-top:1rem}
+#how p:first-of-type{margin-top:.5rem}
+footer{text-align:center;margin:2rem 0 1.2rem;padding:1rem .2rem 0;border-top:1px solid var(--rule);position:relative;color:#554b38}
+[hidden]{display:none!important}
+@media(max-width:370px){.brand,.brand strong{font-size:.77rem}.unlock{gap:.36rem}.unlock button{padding:.6rem .65rem}.choice{font-size:1.04rem}.head{gap:.25rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><strong>WREN &amp; REASON</strong><span>READ · Volume 16</span></div>
+<h1>The <i>Swap</i> Lesson</h1>
+<p class="sub">A Reading Companion to <i>The Third Lesson Is Free</i></p>
+</header>
+<div id="gate">
+<div class="unlock" id="entry">
+<label for="digits">Book code</label><input id="digits" autocomplete="off" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="····" aria-describedby="msg">
+<button class="main" id="unlock">Unlock</button>
+</div>
+<p id="openTag" hidden>All stories unlocked</p>
+<p id="msg" role="status" aria-live="polite"></p><p id="save" role="status"></p>
+</div>
+<nav aria-label="Reading tools">
+<button aria-controls="timers" aria-pressed="true">Timers</button>
+<button aria-controls="cards" aria-pressed="false">Cards</button>
+<button aria-controls="how" aria-pressed="false">How to Use</button>
+</nav>
+<main>
+<section id="timers" aria-labelledby="ttitle">
+<div class="head"><h2 id="ttitle">10 Story Timers</h2><span class="count" role="status" id="finished"></span></div>
+<div class="paper timer" id="stage">
+<p class="cap" id="position"></p><h3 id="storyTitle"></h3>
+<p id="hint">12 minutes suggested</p>
+<div class="track" aria-hidden="true"><div id="ink"></div></div>
+<span id="digitsLeft" role="timer" aria-live="off">12:00</span>
+<div class="times" role="group" aria-label="Choose a reading time in minutes">
+<button id="m5" aria-label="5 minutes">5</button>
+<button id="m10" aria-label="10 minutes">10</button>
+<button id="m12" aria-label="12 minutes, suggested">12</button>
+<button id="m15" aria-label="15 minutes">15</button>
+<button id="m20" aria-label="20 minutes">20</button>
+</div>
+<p class="fine" id="timerHint" aria-live="polite"></p>
+<div class="actions"><button id="start" class="main">Start</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button></div>
+<p id="doneMsg" aria-live="polite" role="status"></p><button id="read" aria-pressed="false">Mark as read</button>
+</div>
+<h3 class="listHead">Choose a story</h3>
+<p class="note lockNote"></p>
+<div id="stories"></div>
+</section>
+<section id="cards" aria-labelledby="ctitle" hidden>
+<div class="head"><h2 id="ctitle">Trade-a-Lesson Cards</h2></div>
+<div class="paper card" aria-live="polite">
+<p class="cap" id="index"></p><h3 id="cardTitle"></h3>
+<p class="question" id="prompt"></p>
+<button class="main" id="reveal" aria-expanded="false" aria-controls="answer">Reveal</button>
+<div id="answer" hidden><p class="cap">One thought</p><p id="thought"></p></div>
+<button id="use" aria-pressed="false">Mark as used</button>
+</div>
+<div class="actions"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<p class="note" id="used" role="status"></p><p class="note lockNote"></p>
+</section>
+<section id="how" hidden>
+<div class="head"><h2>How to Use</h2></div>
+<div class="paper">
+<p><i>The Swap Lesson</i> goes with the ten stories in <i>The Third Lesson Is Free</i>. Choose a story in <b>Timers</b> and settle in for twelve minutes. You can also choose 5, 10, 15 or 20 minutes. Picking a time resets that story’s clock.</p>
+<p>Tap <b>Start</b> to begin. <b>Pause</b> keeps your place, and <b>Reset</b> restores the time you chose. Switching stories pauses your clock. Each story counts once when its timer runs out. Use <b>Mark as read</b> whenever you finish the story, even if the timer is still running.</p>
+<p>After reading, try a question under <b>Cards</b>. Talk it over with a friend or think it through on your own. <b>Reveal</b> opens one possible answer. Mark a card as used to keep track of where you’ve been.</p>
+<p>The Story 1 timer and Cards 1 and 2 are free to try. Your code opens all <b>10 Story Timers</b> and all 20 <b>Trade-a-Lesson Cards</b>. Find the QR and your four-digit book code on the <i>Your Reading Companion</i> page. Enter the code at the top of this screen.</p>
+<p>A saved copy works offline. Your progress stays in your browser on this device. If storage is turned off, you can still use the tools until you close the page.</p>
+</div>
+</section>
+</main>
+<footer class="rule">Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+</div>
+<script>
+"use strict";
+const book=[{"title":"The Third Lesson Is Free","cards":[["Who gets the better end of the bargain on the paper beside the clock?","Lou draws a bicycle and a loaf of bread. Ben contributes a second pedal, and the two of them get Saturday to do whatever they please. What would you put on your side of the paper?"],["How would you plan a picnic to suit both Lou and Ben?","Lou would love a surprise under the waxed paper. Ben wants a turn bringing food instead of a wrench. They could each give the other just what’s been missing from a picnic."]]},{"title":"Hold the Saddle","cards":[["What does Ben see when he finally stops running at the same time Lou stops riding?","Look at the pocket of Lou’s apron. The cloth goes slack as she sits back. On that trip Ben is watching Lou instead of the dandelion."],["What would you have guessed about the fellow running with roses in the bicycle shop picture?","He’s trying to present his mother with birthday flowers. She has other plans for the new bicycle, and it takes a trolley stop to bring them together."]]},{"title":"Flour on the Helmet","cards":[["If you opened Hal’s green book to the page for white bread, what might a slice of pie be doing there?","Kit notices Hal catching the cloth as he works. Each turn brings the pie closer to her, and she can tell you exactly how long it takes to come within reach."],["What can a folded towel show Ben and Kit that a piece of dough won’t?","They can stop to examine a fold without getting stuck. As the questions come, Hal discovers a job his other hand has been doing for years. What might your hands be doing without your noticing?"]]},{"title":"The Lopsided Loaf","cards":[["How would you dress for a trip to the beach in Kit and Ruth’s kitchen?","Kit puts on her bathing cap, and the two friends take their hot dogs out to the back steps. For a ball game they keep the hot dogs and add peanuts. What would you serve on a hotel night?"],["Where would you look for a missing shoe in Kit’s drawing of the loaf?","Look for the porch of crust sticking out at the low end. That’s where Lou suggests putting the shoe Ruth almost lost when she stepped on the strap of a rolling trunk. Which detail would you draw next?"]]},{"title":"A Step Behind","cards":[["Who does Lou think Ben wants to take to the dance? Which detail in the window would you check first?","Lou saw him watching Bonnie Hale, who had a blue paper flower at her collar. Lou had a fine view from her own place on the stepladder. Kit has a question about the O in Hot Water."],["What can a needle do that Ben’s feet can’t quite manage at first?","Kit keeps the thread still and Lou brings the eye of the needle to it. On the dance floor, it helps when one partner waits to see which way the other wants to go. Would you rather take the first step or the second?"]]},{"title":"Around the Tree","cards":[["What can Hal see of Lou’s first trip around the maple, and what’s in the way?","He catches a glimpse of the wheels through the fringe of a green sofa. By the time he makes his way past the piano and out the front door, Lou is already inside the bakery."],["If you were at the fence with Hal, would you read the slip aloud?","Lou has pinned the very words he wanted to say to the brim of his hat. She once stood around a corner asking him to ride the block again. The last three trips were for her."]]},{"title":"Bread by the Bike Pump","cards":[["If you had Dottie’s microphone, which sound would you choose for Sunday’s guessing game?","You could try the bicycle pump, though Dottie hears a man taking off his boots. Ben’s loaf makes a series of dry clicks, and Kit thinks hers sounds like a mouse eating cornflakes. Which one would give your listeners a fighting chance?"],["How does Lou measure the distance she’s traveled around the maple?","Ben could have told her the distance in feet. Lou knows she’s ridden far enough to come home again, because she can smell the bread as she approaches the kitchen door. Is there a smell that lets you know you’re almost home?"]]},{"title":"A Wave from the Bike","cards":[["If you could hang one piece of cloth out the laundry window for Kit, what would you choose?","Peg picks a lavender ribbon after Kit rides off with a curtain. For the move downstairs she sews white arrows on the blue satin left over from a very unusual river costume."],["Why does it matter to Peg who got the first wave?","Kit turns out to have been watching for Peg long before the day of the lavender curtain. When Kit came for her father’s shirts as a girl, Peg used to wave to her from upstairs. Which part of the story would you tell Frances first?"]]},{"title":"Two Teachers Share Bread","cards":[["Would you choose the crisp ear of Ben’s loaf or the little blister at the other end?","Lou breaks off the ear and hands it to Ben. The blister is the piece she wants for herself, but when they finally get to taste it, they each have half."],["If you were in Helen Price’s class, what would you put on Lou’s report card?","One child says she’s fair with the spoon. Another objects to the amount of blue she uses for the lake. Ben gives her an A for letting him try his hand at the dough on his own."]]},{"title":"Wheeling Bicycles Home","cards":[["If you drew a map of your walk home, which landmark would be hardest to keep up to date?","Ben’s fish market has become a beauty parlor. He turns the tail of the fish into curls, but even the color of the hair in the window changes overnight."],["What does Ben give Lou before she tastes a single thing in the basket?","Under the waxed paper she finds her own instructions for carrying a piece of gingerbread to a man working at the freezer. This time Ben has drawn a delivery route that ends at the swing, with Lou on the receiving end."]]}];
+const key="wr_read_vol16_v1", minutes=[5,10,12,15,20], el=id=>document.getElementById(id);
+const lockText="Enter the book code printed in your copy to unlock all ten timers and all 20 cards.";
+const all=book.flatMap(b=>b.cards);
+const fresh=()=>({min:12,left:720000});
+const valid=(n,cap)=>Number.isInteger(n)&&n>=0&&n<cap;
+const warn=()=>el('save').textContent="Storage is off. Your progress will last for this visit.";
+let data={};
+try{data=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch(e){warn()}
+const state={open:data.open===true,ix:0,ci:0,used:[],done:[],read:[],times:book.map(fresh)};
+if(state.open&&valid(data.ix,10))state.ix=data.ix;
+if(valid(data.ci,state.open?20:2))state.ci=data.ci;
+for(const k of ["used","done","read"])if(Array.isArray(data[k]))state[k]=[...new Set(data[k].filter(x=>valid(x,k==="used"?(state.open?20:2):(state.open?10:1))))];
+if(Array.isArray(data.times))state.times=state.times.map((a,i)=>{
+ const b=data.times[i];return b&&minutes.includes(b.min)&&Number.isFinite(b.left)&&b.left>=0&&b.left<=b.min*60000?{min:b.min,left:b.left}:a
+});
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){warn()}}
+const time=()=>state.times[state.ix];
+let clock=null,end=0;
+function gate(){
+ el("entry").hidden=state.open;el("openTag").hidden=!state.open;
+ document.querySelectorAll(".lockNote").forEach(p=>{p.hidden=state.open;p.textContent=lockText})
+}
+function locked(){el('msg').textContent=lockText;el('digits').focus()}
+function clearMsg(){el("msg").textContent=""}
+function unlock(){
+ const f=el('digits'),s=f.value;f.value='';
+ if(s.length!==4||![10/2,3-3,4-3,2+4].every((x,i)=>String(x)===s[i])){
+ el('msg').textContent="That code didn't work. Check the four digits printed in your book.";f.focus();return}
+ state.open=true;save();gate();list();card();
+ el("msg").textContent="Unlocked. All ten timers and all 20 cards are ready.";
+ document.querySelector('nav [aria-pressed=true]').focus()
+}
+el('digits').oninput=e=>{e.target.value=e.target.value.replace(/[^0-9]/g,"").slice(0,4)};
+el('digits').onkeyup=e=>{if(e.key==="Enter")unlock()};
+el('unlock').onclick=unlock;
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach(b=>b.onclick=()=>{clearMsg();tabs.forEach(a=>{a.setAttribute('aria-pressed',String(a===b));el(a.getAttribute('aria-controls')).hidden=a!==b})});
+function display(){
+ const s=Math.ceil(time().left/1000);
+ el('digitsLeft').textContent=[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,"0")).join(":");el("ink").style.width=(100-100*time().left/(time().min*60000))+"%"
+}
+function list(){
+ el("finished").textContent=state.done.length+" of 10 stories timed";
+ el("stories").replaceChildren(...book.map((b,i)=>{
+ const btn=document.createElement("button"),stop=!state.open&&i>0;
+ btn.className="choice";btn.setAttribute('aria-current',i===state.ix?'true':'false');
+ btn.innerHTML='<span class="storyNo">'+String(i+1).padStart(2,'0')+'</span><span></span><span class="seal"></span>';
+ btn.children[1].textContent=b.title;btn.children[2].textContent=stop?"Locked":state.read.includes(i)?"Read":state.done.includes(i)?"Timed":i===state.ix?"Selected":"";
+ btn.onclick=()=>{if(stop){locked();return}clearMsg();pause();state.ix=i;save();list();render();el('stage').scrollIntoView({block:"center"});el(time().left===0?'read':'start').focus()};
+ return btn
+ }))
+}
+function render(){
+ const a=time(),done=a.left===0,running=clock!==null;
+ el('position').textContent="Story "+(state.ix+1)+" of 10";
+ el('storyTitle').textContent=book[state.ix].title;
+ display();el('start').disabled=running||done;el('pause').disabled=!running;
+ for(const n of minutes)el('m'+n).setAttribute('aria-pressed',String(a.min===n));
+ const status=done?"Finished":running?"Reading":a.left<a.min*60000?"Paused":"Ready";
+ el('doneMsg').textContent=done?"Time's up for Story "+(state.ix+1)+".":"";
+ el('timerHint').textContent=status+" · "+a.min+" minutes";
+ const flag=state.read.includes(state.ix);
+ el('read').setAttribute('aria-pressed',String(flag));
+ el('read').textContent=flag?"Read · Mark as unread":"Mark as read"
+}
+function stop(){clearInterval(clock);clock=null}
+function tick(){
+ const a=time(),before=Math.ceil(a.left/1000);a.left=Math.max(0,end-Date.now());display();
+ if(!a.left){stop();if(!state.done.includes(state.ix)){state.done.push(state.ix);list()}render();save()}
+ else if(before!==Math.ceil(a.left/1000))save()
+}
+function pause(){if(clock!==null){tick();stop();save();render()}}
+el('start').onclick=()=>{if(clock!==null||!time().left||(!state.open&&state.ix))return;clearMsg();end=Date.now()+time().left;clock=setInterval(tick,200);render()};
+el('pause').onclick=pause;
+function choose(n){stop();clearMsg();time().min=n;time().left=n*60000;save();render()}
+for(const n of minutes)el('m'+n).onclick=()=>choose(n);
+el('reset').onclick=()=>choose(time().min);
+el('read').onclick=()=>{
+ const k=state.read.indexOf(state.ix);
+ if(k<0){pause();state.read.push(state.ix)}else state.read.splice(k,1);
+ save();list();render()
+};
+window.addEventListener("pagehide",pause);
+document.addEventListener('visibilitychange',()=>{if(clock!==null)tick()});
+function mark(){
+ const flag=state.used.includes(state.ci);
+ el('use').setAttribute('aria-pressed',String(flag));el('use').textContent=flag?'Used · Mark as unused':'Mark as used';
+ el('used').textContent=state.used.length+" of 20 cards used"
+}
+function card(){
+ const i=state.ci,j=Math.floor(i/2),blocked=i>1&&!state.open;
+ el("index").textContent="Card "+(i+1)+" of 20"+(blocked?" · Locked":"");
+ el("cardTitle").textContent="Story "+(j+1)+" — "+book[j].title;
+ el("prompt").textContent=blocked?lockText:all[i][0];
+ el("thought").textContent=blocked?'':all[i][1];
+ el("reveal").hidden=el("use").hidden=blocked;el("answer").hidden=true;
+ el("reveal").textContent="Reveal";el("reveal").setAttribute('aria-expanded','false');mark()
+}
+function move(i){clearMsg();state.ci=(i+20)%20;save();card()}
+el("prev").onclick=()=>move(state.ci-1);el("next").onclick=()=>move(state.ci+1);
+el("shuffle").onclick=()=>{const n=state.open?20:2;move((state.ci+1+Math.floor(Math.random()*(n-1)))%n)};
+el("reveal").onclick=()=>{const show=el("answer").hidden;el('answer').hidden=!show;el("reveal").textContent=show?"Hide":"Reveal";el('reveal').setAttribute('aria-expanded',String(show))};
+el('use').onclick=()=>{if(!state.open&&state.ci>1)return;const i=state.used.indexOf(state.ci);if(i<0)state.used.push(state.ci);else state.used.splice(i,1);mark();save()};
+gate();list();render();card()
+</script>
+</body>
+</html>
