@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>The Peach Detour · Wren &amp; Reason</title>
+<style>
+:root{--paper:#F7F1E3;--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--rule:#c9b994;--line:#d6c8aa;--white:#fffcf4;--rust:#82441e}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:1.125rem/1.5 Georgia,"Times New Roman",serif}
+.wrap{max-width:46rem;margin:auto;padding:0 clamp(.85rem,4vw,2.25rem)}
+header{text-align:center}
+.brand,footer,.fine,.cap,.status,.count,.seal,.storyNo{font-family:Georgia,"Times New Roman",serif;font-size:.93rem}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:var(--pine);padding:1.25rem 0 .9rem;border-bottom:1px solid var(--gold);position:relative;flex-wrap:wrap;letter-spacing:.03em}
+.brand strong{letter-spacing:.09em;font-size:.83rem}
+.brand:after,.rule:after{position:absolute;display:block;content:"";width:.45rem;height:.45rem;transform:rotate(45deg);background:var(--gold);bottom:-.25rem;left:calc(50% - .225rem);box-shadow:0 0 0 .23rem var(--paper)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.05rem,9vw,3.7rem);letter-spacing:-.045em;line-height:1.08;margin:1.05rem auto .42rem;color:var(--pine);font-weight:normal}
+h1 i{color:var(--rust)}
+.sub{font-size:1rem;margin:0 auto 1.1rem;line-height:1.35}
+.sub i{display:inline-block;color:var(--pine)}
+@media(max-width:450px){.sub i{display:block}}
+h2{font-size:clamp(1.5rem,6vw,2rem);line-height:1.18;color:var(--pine);font-weight:normal}
+h3{font-size:1.3rem;line-height:1.25}
+button,input{font:inherit;line-height:1.2;min-height:48px;min-width:0;border:1px solid var(--green);color:var(--pine);border-radius:.45rem;background:var(--white);padding:.6rem .85rem}
+button{cursor:pointer;touch-action:manipulation}
+button.main{color:var(--white);background:var(--green)}
+button:disabled{opacity:.58;cursor:default}
+button:not(:disabled):hover{background:#e9e5ce;color:var(--pine)}
+button.main:not(:disabled):hover{background:#102f27;color:white}
+:focus-visible{outline:.21rem solid var(--rust);outline-offset:3px}
+.unlock{display:flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap}
+#digits{width:6.3rem;text-align:center;font-size:1.25rem;letter-spacing:.15em;padding:.3rem .2rem}
+#digits::placeholder{letter-spacing:.11em;color:#766246}
+#gate{margin:auto;text-align:center}
+#msg,#save{color:var(--rust);font-size:1rem;margin-top:.45rem}
+#save:empty,#msg:empty{display:none}
+#openTag{color:var(--green);font-style:italic}
+nav{display:flex;align-items:stretch;margin:1.15rem auto 1.2rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+nav button{flex:1;background:none;border:0;border-radius:0;padding:.65rem .15rem;font-size:clamp(1rem,4.5vw,1.18rem)}
+nav button[aria-pressed=true]{background:var(--pine);color:var(--white);box-shadow:inset 0 -3px var(--gold)}
+.row,.actions,.head{display:flex;align-items:center;gap:.55rem;justify-content:space-between;flex-wrap:wrap}
+.head{margin:0 0 .85rem}
+.count,.cap,.seal,.storyNo{color:var(--rust)}
+.cap{letter-spacing:.09em;font-weight:bold;text-transform:uppercase;font-size:.82rem}
+.paper{border:1px solid var(--rule);border-radius:.85rem;background:var(--white);padding:clamp(1rem,4vw,1.65rem);box-shadow:0 .22rem 0 #e8ddc5;position:relative}
+.timer,.card{text-align:center}
+.timer h3,.card h3{margin:.38rem 0 .75rem;font-weight:normal;font-size:1.45rem;color:var(--pine)}
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:.38rem;margin:.8rem 0 .3rem}
+.times button{border:1px solid var(--rule);padding:.45rem .15rem;font-size:1.08rem;font-variant-numeric:tabular-nums}
+.times button[aria-pressed=true]{color:var(--white);background:var(--pine);border-color:var(--pine);box-shadow:inset 0 -3px var(--gold)}
+.track{height:.36rem;margin:1rem 0 .55rem;background:#e9dfca;border-radius:1rem;overflow:hidden}
+#ink{background:var(--green);height:100%;width:0}
+#read{margin:.85rem auto 0;min-height:48px;border:0;background:transparent;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.25em}
+#pair{display:block;margin:.35em auto 0}#read[aria-pressed=true]{color:var(--rust);font-weight:bold}
+#storyTitle{margin:.28rem auto .35rem}
+#position{letter-spacing:.14em}
+#timerHint{margin:.45rem auto}
+#hint{font-size:1rem;color:#574b36}
+@media(max-width:380px){.times{gap:.24rem}.timer{padding:.84rem}.timer h3{font-size:1.32rem}}
+#digitsLeft{display:block;font-size:clamp(4.3rem,20vw,6.1rem);line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--pine);margin:.1rem auto .3rem}
+#timerHint,.fine{color:#62523c}
+.actions{margin-top:.9rem;align-items:stretch;gap:.43rem}
+.actions button{flex:1 1 auto;padding:.55rem .35rem}
+#doneMsg:not(:empty){color:var(--green);margin-top:.75rem}
+#use{width:100%;margin-top:.75rem}
+h3.listHead{font-weight:normal;margin:1.55rem 0 .55rem;color:var(--pine)}
+.note{font-size:1rem;line-height:1.45;margin:.5rem auto .9rem}
+.choice{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;display:grid;grid-template-columns:1.75rem 1fr auto;align-items:center;gap:.42rem;padding:.9rem .35rem;line-height:1.3}
+.choice[aria-current=true]{background:#e7e4ce}
+.choice:last-child{border-bottom:1px solid var(--line)}
+.seal{font-size:.85rem}
+.question{font-size:clamp(1.3rem,5.5vw,1.6rem);line-height:1.38;margin:1.1rem auto 1.3rem}
+#answer{margin:1.2rem 0 0;padding:1rem 0 .35rem;border-top:1px dashed var(--rule);text-align:left}
+#answer .cap{margin-bottom:.5rem}
+#reveal{padding:.6rem 2rem}
+#use[aria-pressed=true]{background:#e1ebdf;color:var(--pine)}
+#how p{margin-top:1rem}
+#how p:first-of-type{margin-top:.5rem}
+footer{text-align:center;margin:2rem 0 1.2rem;padding:1rem .2rem 0;border-top:1px solid var(--rule);position:relative;color:#554b38}
+[hidden]{display:none!important}
+@media(max-width:370px){.brand,.brand strong{font-size:.77rem}.unlock{gap:.36rem}.unlock button{padding:.6rem .65rem}.choice{font-size:1.04rem}.head{gap:.25rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><strong>WREN &amp; REASON</strong><span>READ · Volume 17</span></div>
+<h1>The <i>Peach</i> Detour</h1>
+<p class="sub">A Reading Companion to <i>A Detour for Peaches</i></p>
+</header>
+<div id="gate">
+<div class="unlock" id="entry">
+<label for="digits">Book code</label><input id="digits" autocomplete="off" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="····" aria-describedby="msg">
+<button class="main" id="unlock">Unlock</button>
+</div>
+<p id="openTag" hidden>All stories unlocked</p>
+<p id="msg" role="status" aria-live="polite"></p><p id="save" role="status"></p>
+</div>
+<nav aria-label="Reading tools">
+<button aria-controls="timers" aria-pressed="true">Timers</button>
+<button aria-controls="cards" aria-pressed="false">Cards</button>
+<button aria-controls="how" aria-pressed="false">How to Use</button>
+</nav>
+<main>
+<section id="timers" aria-labelledby="ttitle">
+<div class="head"><h2 id="ttitle">10 Story Timers</h2><span class="count" role="status" id="finished"></span></div>
+<div class="paper timer" id="stage">
+<p class="cap" id="position"></p><h3 id="storyTitle"></h3>
+<p id="hint">12 minutes suggested</p>
+<div class="track" aria-hidden="true"><div id="ink"></div></div>
+<span id="digitsLeft" role="timer" aria-live="off">12:00</span>
+<div class="times" role="group" aria-label="Choose a reading time in minutes">
+<button id="m5" aria-label="5 minutes">5</button>
+<button id="m10" aria-label="10 minutes">10</button>
+<button id="m12" aria-label="12 minutes, suggested">12</button>
+<button id="m15" aria-label="15 minutes">15</button>
+<button id="m20" aria-label="20 minutes">20</button>
+</div>
+<p class="fine" id="timerHint" aria-live="polite"></p>
+<div class="actions"><button id="start" class="main">Start</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button></div>
+<p id="doneMsg" aria-live="polite" role="status"></p><button id="read" aria-pressed="false">Mark as read</button>
+<button id="pair" hidden>Cards for this story</button>
+</div>
+<h3 class="listHead">Choose a story</h3>
+<p class="note lockNote"></p>
+<div id="stories"></div>
+</section>
+<section id="cards" aria-labelledby="ctitle" hidden>
+<div class="head"><h2 id="ctitle">Side-Road Choice Cards</h2></div>
+<div class="paper card" aria-live="polite">
+<p class="cap" id="index"></p><h3 id="cardTitle"></h3>
+<p class="question" id="prompt"></p>
+<button class="main" id="reveal" aria-expanded="false" aria-controls="answer">Reveal</button>
+<div id="answer" hidden><p class="cap">One thought</p><p id="thought"></p></div>
+<button id="use" aria-pressed="false">Mark as used</button>
+</div>
+<div class="actions"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<p class="note" id="used" role="status"></p><p class="note lockNote"></p>
+</section>
+<section id="how" hidden>
+<div class="head"><h2>How to Use</h2></div>
+<div class="paper">
+<p><i>The Peach Detour</i> goes with the ten stories in <i>A Detour for Peaches</i>. Choose a story in <b>Timers</b> and settle in for twelve minutes. You can also choose 5, 10, 15 or 20 minutes. Picking a time resets that story’s clock.</p>
+<p>Tap <b>Start</b> to begin. <b>Pause</b> keeps your place, and <b>Reset</b> restores the time you chose. Switching stories pauses your clock. Each story counts once when its timer runs out. Use <b>Mark as read</b> whenever you finish the story, even if the timer is still running.</p>
+<p>When the timer ends or you mark a story as read, choose <b>Cards for this story</b> or use the <b>Cards</b> tab. Try choosing a road or picking a peach. Tell a friend what made you decide. <b>Reveal</b> opens one possible answer. Mark a card as used to keep track of where you’ve been.</p>
+<p>The Story 1 timer and Cards 1 and 2 are free to try. Your code opens all <b>10 Story Timers</b> and all 20 <b>Side-Road Choice Cards</b>. In the book, turn to <i>Your Reading Companion</i> to find the QR and your four-digit book code. Enter the code at the top of this screen.</p>
+<p>A saved copy works offline. Your progress stays in your browser on this device. If storage is turned off, you can still use the tools until you close the page.</p>
+</div>
+</section>
+</main>
+<footer class="rule">Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+</div>
+<script>
+"use strict";
+const book=[{"title":"The Fork in the Road","cards":[["Would you give the musicians in Number Four a map or June’s first instruction for a day off?","The road disappears in a fold of the Mercers’ map. June would start by leaving her sister in charge of the office. What would you have to arrange before setting out?"],["Which detail would you put on a picture postcard of the Bluebird, the geraniums or the lemonade?","The photographer caught all six cottages with their red geraniums out. You have to look closely to see the pitcher on the little table. June knows just where she’d like to sit."]]},{"title":"Something Sweet on the Windshield","cards":[["If you were in June’s seat, would you put the pink flower on the hat or the lapel?","June made the flower out of the top of a gumdrop. Art closes one eye and moves his head until it sits just where he wants it. The breeze plays tricks with the coat."],["Would you choose the brown suit with the stripe or the blue one with the pearl buttons for a solo at the fair?","The gentleman’s wife has a good view from her porch with a pair of field glasses. When she holds up the number three, he’s pleased. Art has a suggestion for what to wear with it."]]},{"title":"Choosing the Ripe One","cards":[["Would you give Art the round peach with a freckle or the one with a pale crease?","June has watched Art take a peach apart as neatly as a watch. The crease will give him just the place to put his thumbs. He had to move that very peach three times while he was choosing hers."],["If you were taking the wedding picture on the island, would you move back far enough to show the man on the rope?","The newspaper photographer leaves in just the tip of a white shoe. June has her own idea of what the rest of the man was doing. Imagine how much work you’d see if you could look a little farther to the right."]]},{"title":"Parked Under the Orchard","cards":[["Would you start with a pearl-handled knife or a spoon at the garden reception?","Art’s fork pulls out a little plug of fruit. June does better with a spoon until Ellis adds a cup of punch to the picture. What would you do with the bell and the ribbon?"],["Which would you choose for two people sharing peaches, the top rail of a gate or a dish towel?","Art and June have a good lean over the gate. The boy and his mother make a valley between them with a single towel. How well would either arrangement suit a man in a white linen suit?"]]},{"title":"Wrapped in Paper","cards":[["Which would you trust with a wooden egg, Sam’s one-handed toss or June’s little paper pocket?","June learned to tuck the corners in when the boxes for earrings came late one Christmas. Her package holds up to a good shake. Sam learned his trick over his grandmother’s feather bed."],["Would you leave out the Mercers’ house or try to find a little more room for Bellwether?","Art uses the curve of the jug to show how the bank window goes around the corner. Vera can make a turn in the road and move the filling station. Which shop would you want on your side of the glass?"]]},{"title":"The Crate in the Back Seat","cards":[["Would you give the peaches the middle of the seat or a spot by the door?","The crate rocks in the middle and tips at the door. June folds up part of the Sunday paper to level it. Art has his own reason to care about what’s underneath."],["For a moonlight concert on a ferryboat, would you have Art or June do the sound effects?","June gives the aunts two different voices. Art has a good whistle and gets a little help with a high note from across the gate. Who would get the biggest hand at your concert?"]]},{"title":"Rain on the Peach Skin","cards":[["Which raindrop would you pick for the race, the plump one with the bubble or the one leaning toward the beads?","Art’s drop settles in for a long visit. June counts on the little beads to give hers some weight, and down it goes. What would you ask if you won?"],["Would you put Art’s sweet peas in a vase or in a book?","June saves them in the mileage book, right where she wrote down the first tank of gas. Art has looked through the books at home, including one that turns up with a slice of onion in it."]]},{"title":"Sun Through the Branch","cards":[["Would you rather watch the hen or the boy with the wagon at the Little Gem?","The hen scratches at gravel that seems to hang overhead. The boy bows so low he tips six ears of corn out of his wagon, and the dog comes away with one."],["Which side would you take in the debate about Hazel and Fred at the fence?","Wilbur is sure he saw a kiss. Hazel says she helped Fred with his shirt, and Art and June give a splendid demonstration of how much you can miss from inside the apple house."]]},{"title":"Turning Toward Home","cards":[["Which signal would you give Harry to tell him it’s time for dinner, the long whistle or a red watering can on a rake?","The whistle means a crossing is coming up. Art gets the watering can high enough to stand in for the red tower at Patterson, and Harry knows he has eighteen minutes to eat."],["Would you save a seat for Harry in the kitchen or beside Alice on the porch?","At the head of the table he can open his anniversary present. In the little wooden dining car he finds a man with his feet up and a lady with a whole pie in her lap."]]},{"title":"One Peach Between the Seats","cards":[["Would you rather keep the photographer’s picture or the one June slips into the mail?","The photographer liked the chairs empty and the pitcher clear. June puts two people in the chairs, even if one of Art’s shoulders does end up in the shrubbery. What would you add to a picture of your own place?"],["If a car turned in while you were sharing the last peach, would you stand up or wave?","June and Art have spent years getting up to meet the next guest. Dot manages to welcome them without even putting down her glass. Who would you put in the chair on the end tomorrow?"]]}];
+const key="wr_read_vol17_v1", minutes=[5,10,12,15,20], el=id=>document.getElementById(id);
+const lockText="Enter the book code printed in your copy to unlock all ten timers and all 20 cards.";
+const all=book.flatMap(b=>b.cards);
+const fresh=()=>({min:12,left:720000});
+const valid=(n,cap)=>Number.isInteger(n)&&n>=0&&n<cap;
+const warn=()=>el('save').textContent="Storage is off. Your progress will last for this visit.";
+let data={};
+try{
+ const raw=localStorage.getItem(key);
+ if(raw){try{data=JSON.parse(raw)||{}}catch(e){el('save').textContent="Your previous progress could not be read. This visit starts at Story 1."}}
+}catch(e){warn()}
+const state={open:data.open===true,ix:0,ci:0,used:[],done:[],read:[],times:book.map(fresh)};
+if(state.open&&valid(data.ix,10))state.ix=data.ix;
+if(valid(data.ci,state.open?20:2))state.ci=data.ci;
+for(const k of ["used","done","read"])if(Array.isArray(data[k]))state[k]=[...new Set(data[k].filter(x=>valid(x,k==="used"?(state.open?20:2):(state.open?10:1))))];
+if(Array.isArray(data.times))state.times=state.times.map((a,i)=>{
+ if(!state.open&&i>0)return a;
+ const b=data.times[i];return b&&minutes.includes(b.min)&&Number.isFinite(b.left)&&b.left>=0&&b.left<=b.min*60000?{min:b.min,left:b.left}:a
+});
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){warn()}}
+const time=()=>state.times[state.ix];
+let clock=null,end=0;
+function gate(){
+ el("entry").hidden=state.open;el("openTag").hidden=!state.open;
+ document.querySelectorAll(".lockNote").forEach(p=>{p.hidden=state.open;p.textContent=lockText})
+}
+function locked(){el('msg').textContent=lockText;el('digits').focus()}
+function clearMsg(){el("msg").textContent=""}
+function unlock(){
+ const f=el('digits'),s=f.value;f.value='';
+ if(s.length!==4||![10/2,3-3,4-3,2+5].every((x,i)=>String(x)===s[i])){
+ el('msg').textContent="That code didn't work. Check the four digits printed in your book.";f.focus();return}
+ state.open=true;save();gate();list();card();
+ el("msg").textContent="Unlocked. All ten timers and all 20 cards are ready.";
+ document.querySelector('nav [aria-pressed=true]').focus()
+}
+el('digits').oninput=e=>{e.target.value=e.target.value.replace(/[^0-9]/g,"").slice(0,4)};
+el('digits').onkeyup=e=>{if(e.key==="Enter")unlock()};
+el('unlock').onclick=unlock;
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach(b=>b.onclick=()=>{clearMsg();tabs.forEach(a=>{a.setAttribute('aria-pressed',String(a===b));el(a.getAttribute('aria-controls')).hidden=a!==b})});
+function display(){
+ const s=Math.ceil(time().left/1000);
+ el('digitsLeft').textContent=[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,"0")).join(":");el("ink").style.width=(100-100*time().left/(time().min*60000))+"%"
+}
+function list(){
+ el("finished").textContent=state.done.length+" of 10 stories timed";
+ el("stories").replaceChildren(...book.map((b,i)=>{
+ const btn=document.createElement("button"),stop=!state.open&&i>0;
+ btn.className="choice";btn.setAttribute('aria-current',i===state.ix?'true':'false');
+ btn.innerHTML='<span class="storyNo">'+String(i+1).padStart(2,'0')+'</span><span></span><span class="seal"></span>';
+ btn.children[1].textContent=b.title;btn.children[2].textContent=stop?"Locked":state.read.includes(i)?"Read":state.done.includes(i)?"Timed":i===state.ix?"Selected":"";
+ btn.onclick=()=>{if(stop){locked();return}clearMsg();pause();state.ix=i;save();list();render();el('stage').scrollIntoView({block:"center"});el(time().left===0?'read':'start').focus()};
+ return btn
+ }))
+}
+function render(){
+ const a=time(),done=a.left===0,running=clock!==null;
+ el('position').textContent="Story "+(state.ix+1)+" of 10";
+ el('storyTitle').textContent=book[state.ix].title;
+ display();el('start').disabled=running||done;el('pause').disabled=!running;
+ for(const n of minutes)el('m'+n).setAttribute('aria-pressed',String(a.min===n));
+ const status=done?"Finished":running?"Reading":a.left<a.min*60000?"Paused":"Ready";
+ el('doneMsg').textContent=done?"Time's up for Story "+(state.ix+1)+".":"";
+ el('timerHint').textContent=status+" · "+a.min+" minutes";
+ const flag=state.read.includes(state.ix);
+ el('pair').hidden=!(flag||done);
+ el('read').setAttribute('aria-pressed',String(flag));
+ el('read').textContent=flag?"Read · Mark as unread":"Mark as read"
+}
+function stop(){clearInterval(clock);clock=null}
+function tick(){
+ const a=time(),before=Math.ceil(a.left/1000);a.left=Math.max(0,end-Date.now());display();
+ if(!a.left){stop();if(!state.done.includes(state.ix)){state.done.push(state.ix);list()}render();save()}
+ else if(before!==Math.ceil(a.left/1000))save()
+}
+function pause(){if(clock!==null){tick();stop();save();render()}}
+el('start').onclick=()=>{if(clock!==null||!time().left||(!state.open&&state.ix))return;clearMsg();end=Date.now()+time().left;clock=setInterval(tick,200);render()};
+el('pause').onclick=pause;
+function choose(n){stop();clearMsg();time().min=n;time().left=n*60000;save();render()}
+for(const n of minutes)el('m'+n).onclick=()=>choose(n);
+el('reset').onclick=()=>choose(time().min);
+el('read').onclick=()=>{
+ const k=state.read.indexOf(state.ix);
+ if(k<0){pause();state.read.push(state.ix)}else state.read.splice(k,1);
+ save();list();render()
+};
+window.addEventListener("pagehide",pause);
+document.addEventListener('visibilitychange',()=>{if(clock!==null)tick()});
+function mark(){
+ const flag=state.used.includes(state.ci);
+ el('use').setAttribute('aria-pressed',String(flag));el('use').textContent=flag?'Used · Mark as unused':'Mark as used';
+ el('used').textContent=state.used.length+" of 20 cards used"
+}
+function card(){
+ const i=state.ci,j=Math.floor(i/2),blocked=i>1&&!state.open;
+ el("index").textContent="Card "+(i+1)+" of 20"+(blocked?" · Locked":"");
+ el("cardTitle").textContent="Story "+(j+1)+" — "+book[j].title;
+ el("prompt").textContent=blocked?lockText:all[i][0];
+ el("thought").textContent=blocked?'':all[i][1];
+ el("reveal").hidden=el("use").hidden=blocked;el("answer").hidden=true;
+ el("reveal").textContent="Reveal";el("reveal").setAttribute('aria-expanded','false');mark()
+}
+function move(i){clearMsg();state.ci=(i+20)%20;save();card()}
+el("prev").onclick=()=>move(state.ci-1);el("next").onclick=()=>move(state.ci+1);
+el("shuffle").onclick=()=>{const n=state.open?20:2;move((state.ci+1+Math.floor(Math.random()*(n-1)))%n)};
+el("reveal").onclick=()=>{const show=el("answer").hidden;el('answer').hidden=!show;el("reveal").textContent=show?"Hide":"Reveal";el('reveal').setAttribute('aria-expanded',String(show))};
+el('use').onclick=()=>{if(!state.open&&state.ci>1)return;const i=state.used.indexOf(state.ci);if(i<0)state.used.push(state.ci);else state.used.splice(i,1);mark();save()};
+el('pair').onclick=()=>{
+ const i=2*state.ix;
+ move(i+(state.used.includes(i)&&!state.used.includes(i+1)?1:0));
+ tabs[1].click();tabs[1].focus();el('ctitle').scrollIntoView({block:'start'})
+};
+gate();list();render();card()
+</script>
+</body>
+</html>
