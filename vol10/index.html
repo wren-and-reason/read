@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>The Shopkeeper's Ledger · Wren &amp; Reason</title>
+<style>
+@media(max-width:42rem){header p em{display:block}}
+:root{--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--line:#d6c8aa;--rule:#c9b994;--paper:#F7F1E3;--white:#fffcf4;--rust:#82441e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.5 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+main,header,footer{width:min(100% - 2rem,48rem);margin:auto}
+h1,h2,h3,p{margin:0}h1,h2,h3{color:var(--pine);line-height:1.12;text-wrap:balance}
+header{text-align:center;padding:1.25rem 0 .95rem}
+.brand,.kicker,.strip,.total,.small,.tag,.locked,.rail,footer{font-family:system-ui,sans-serif}
+.brand,.kicker,.tag{font-weight:700;letter-spacing:.105em;text-transform:uppercase;font-size:.78rem}
+.brand{display:flex;gap:.72rem;align-items:center;color:var(--green)}
+.brand .edition{letter-spacing:.04em;text-transform:none}
+.brand i{height:1px;background:var(--gold);flex:1}
+h1{font-size:clamp(1.55rem,7.9vw,3.75rem);letter-spacing:-.034em;margin:.4rem 0 .15rem}
+h1 em{color:var(--rust);font-weight:400}
+header p{font-size:1.03rem;line-height:1.38;text-wrap:balance}
+header p em{white-space:normal}
+button,input{font:inherit;border-radius:.6rem;min-height:3.125rem;color:var(--pine);border:1px solid var(--rule);background:var(--white);padding:.45rem .65rem;min-width:0;touch-action:manipulation}
+button{cursor:pointer;line-height:1.18;font-weight:bold;transition:background .12s}
+button:disabled{opacity:.54;cursor:default}
+button:not(:disabled):hover{background:#ede4cd;border-color:var(--gold)}
+button.solid,.tabs button[aria-selected=true]{background:var(--pine);color:var(--white);border-color:var(--pine)}
+button.solid:not(:disabled):hover{background:var(--green)}
+:focus-visible{outline:.2rem solid var(--rust);outline-offset:3px}
+.unlock{display:flex;align-items:center;justify-content:center;gap:.6rem;border-top:1px solid var(--line);padding:.78rem 0}
+.unlock label{font-weight:bold;color:var(--pine)}
+.unlock input{width:7rem;letter-spacing:.25em;text-align:center;font-family:system-ui,sans-serif}
+.unlock button{padding-inline:1.25rem}
+.msg:not(:empty),#nosave:not(:empty){margin:.15rem 0 .8rem;text-align:center;color:var(--rust);font-size:1.05rem}
+.tabs{background:#ebe3ce;border:1px solid var(--rule);border-radius:.85rem;display:grid;grid-template-columns:1fr .86fr 1.34fr;padding:.22rem;gap:.2rem}
+.tabs button{padding:.35rem .1rem;background:transparent;border-color:transparent}
+.tabs button[aria-selected=false]:hover{background:var(--white)}
+h2{font-size:1.58rem;margin:.15rem 0}
+.intro{margin:1.3rem 0 .76rem;display:flex;align-items:center;gap:.4rem 1rem;flex-wrap:wrap;justify-content:space-between}
+.total,.small,.locked{font-size:.88rem;line-height:1.4}
+.total{font-weight:600;color:var(--green)}
+.panel{background:var(--white);border-radius:1.1rem;border:1px solid var(--rule);padding:1.35rem;box-shadow:0 .22rem 0 #dfd3b870}
+.timing{text-align:center}
+.kicker,.tag,.locked{color:var(--rust)}
+.kicker{display:flex;align-items:center;justify-content:center;gap:.85rem}
+.kicker:before,.kicker:after{content:"";background:var(--rule);height:1px;width:2.8rem}
+h3{font-size:clamp(1.45rem,4vw,1.95rem);margin:.48rem 0}
+.face{display:flex;align-items:center;justify-content:center;gap:.9rem;margin:.5rem 0 .6rem}
+#presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem;margin:.38rem 0 .72rem}
+#presets button{padding:.25rem 0;font-size:1.08rem;border-radius:.5rem;font-variant-numeric:tabular-nums}
+#presets [aria-pressed=true]{border-color:var(--pine);background:var(--pine);color:var(--white)}
+#presets button:disabled{opacity:.72}
+#presets [aria-pressed=true]:hover{background:var(--green)}
+#presets-label{margin-top:.7rem}
+#dial{position:relative;scroll-margin:1rem}
+#dial:before,.card:before{content:"";position:absolute;left:8%;top:-1px;width:84%;height:.38rem;background:linear-gradient(90deg,#347461 0 39%,var(--white) 39% 40%,var(--gold) 40% 60%,var(--white) 60% 61%,#347461 61%);border-radius:.4rem}
+#dial h3{margin-bottom:.4rem}
+#meter{height:.35rem;border-radius:1rem;background:#e9e3d4;overflow:hidden;margin:0 auto .7rem}
+#meter i{display:block;width:100%;height:100%;background:#347461}
+
+#timeNote:empty{display:none}
+#toCards{margin-top:.33rem}
+.card{border-top:1px solid var(--rule)}
+.readout{font-size:clamp(3.55rem,15vw,5.4rem);letter-spacing:-.04em;line-height:1.12;font-variant-numeric:tabular-nums;color:var(--pine);margin:0}
+.row{display:grid;gap:.5rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mark{border-color:var(--line);background:transparent;display:block;width:100%;margin-top:.7rem}
+.mark[aria-pressed=true]{color:var(--pine);background:#e1ebdc}
+.small{color:#49584b}
+#timeNote:not(:empty){margin-top:.75rem;font-weight:700;color:var(--rust)}
+.hint{font-size:1.05rem;line-height:1.45;padding:.8rem .2rem;color:var(--rust)}
+#stories{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:.75rem}
+#stories button{display:grid;grid-template-columns:1.9rem 1fr;align-items:center;text-align:left;gap:0 .65rem;padding:.8rem .75rem;font-size:1.1rem}
+#stories .num{grid-row:1/3;font-family:Georgia,serif;color:var(--rust);text-align:center;font-size:1.26rem;font-weight:normal}
+#stories .small{font-weight:400;margin-top:.25rem}
+#stories button[aria-pressed=true]{outline:2px solid var(--green);outline-offset:-2px;background:#edf1e4}
+.card{padding:1.5rem;position:relative;border-top:1px solid var(--rule)}
+.card .kicker{justify-content:flex-start}.card .kicker:before{display:none}
+.card h3{font-size:1.15rem;margin:.6rem 0;color:var(--rust)}
+#prompt{font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.32;color:var(--pine);margin:.9rem 0 1.25rem;text-wrap:pretty}
+#answer{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}
+#answer .tag{display:block;margin-bottom:.5rem}
+#flip{width:100%}
+#nudge{margin:0 0 .9rem;padding:.85rem 1rem;border-left:3px solid var(--gold);background:var(--paper);color:var(--ink)}
+#hintBtn{width:100%;margin-bottom:.5rem}
+#toCards{width:100%;margin-top:.7rem;background:transparent;border:0;text-decoration:underline;text-underline-offset:.18em;font-size:1.02rem}
+#toCards:hover{background:var(--paper)}
+
+
+.paging{margin-top:1.1rem}
+.guide p+p{margin-top:1em}
+footer{font-size:.82rem;text-align:center;padding:1.6rem 0;margin-top:1.7rem;border-top:1px solid var(--rule);color:#45584b}
+@media(max-width:42rem){#stories{grid-template-columns:1fr}.panel{padding:1rem}.intro{margin:1rem 0 .68rem;gap:.15rem}.intro h2{font-size:1.45rem}.card{padding:1.22rem}.brand{font-size:.73rem}.unlock{gap:.5rem;justify-content:space-between}.unlock input{flex:1;max-width:9rem}.unlock button{padding-inline:.9rem}.row button{padding-inline:.2rem;font-size:1.05rem}.unlock label{font-size:1.06rem}}
+@media(max-width:22rem){main,header,footer{width:calc(100% - 1.35rem)}.brand{letter-spacing:.045em;gap:.4rem}.unlock{flex-wrap:wrap}.unlock input{width:5rem}.tabs button,.row button{font-size:1rem}.panel{padding:.8rem}.row{gap:.3rem}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span>WREN &amp; REASON</span><i></i><span class="edition">READ · Volume 10</span></div>
+<h1>The Shopkeeper's <em>Ledger</em></h1>
+<p>A Reading Companion to <em>A Name on the Shop Window</em></p>
+</header>
+<main>
+<div id="gate" class="unlock"><label for="code">Book code</label><input id="code" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" aria-describedby="notice" placeholder="••••"><button id="unlock" class="solid">Unlock</button></div>
+<p id="notice" tabindex="-1" class="msg" role="status" aria-live="polite"></p><p id="nosave" role="status"></p>
+<div class="tabs" role="tablist" aria-label="Reading tools">
+<button id="timersTab" role="tab" aria-selected="true" aria-controls="timers">Timers</button>
+<button id="cardsTab" role="tab" aria-selected="false" aria-controls="cards" tabindex="-1">Cards</button>
+<button id="guideTab" role="tab" aria-selected="false" aria-controls="guide" tabindex="-1">How to Use</button>
+</div>
+<section id="timers" role="tabpanel" aria-labelledby="timersTab">
+<div class="intro"><h2>10 Story Timers</h2><p id="timed" class="total" aria-live="polite"></p></div>
+<div class="panel timing" id="dial">
+<p id="serial" class="kicker"></p><h3 id="title" tabindex="-1"></h3>
+<p class="small">12 minutes suggested</p>
+<div class="face"><div class="readout" role="timer" aria-label="Time remaining, minutes and seconds" id="clock">12:00</div></div>
+<div id="meter" aria-hidden="true"><i id="ink"></i></div>
+<div class="row"><button id="start" class="solid">Start</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button></div>
+<p id="timeNote" role="status" aria-live="polite"></p>
+<p class="small" id="presets-label">Choose minutes</p>
+<div id="presets" role="group" aria-labelledby="presets-label"><button value="5" id="m5" aria-label="5 minutes">5</button><button value="10" id="m10" aria-label="10 minutes">10</button><button value="12" id="m12" aria-label="12 minutes">12</button><button value="15" id="m15" aria-label="15 minutes">15</button><button value="20" id="m20" aria-label="20 minutes">20</button></div>
+<button id="read" class="mark" aria-pressed="false">Mark as read</button>
+<button id="toCards">Open this story’s cards</button>
+</div>
+<h3 style="margin-top:1.3rem;font-size:1.3rem">Choose a story</h3>
+<p class="hint">Enter the book code printed in your copy to unlock all ten timers and all 30 cards.</p>
+<div id="stories"></div>
+</section>
+<section id="cards" role="tabpanel" aria-labelledby="cardsTab" hidden>
+<div class="intro"><h2>Shopkeeper Decision Cards</h2><p id="used" class="total" aria-live="polite"></p></div>
+<article class="panel card">
+<div aria-live="polite" aria-atomic="true"><p class="kicker" id="number"></p><h3 id="cardStory"></h3><p id="prompt"></p></div>
+<button id="hintBtn" aria-expanded="false" aria-controls="nudge">Hint</button><p id="nudge" hidden></p>
+<button id="flip" class="solid" aria-expanded="false" aria-controls="answer">Reveal</button>
+<div id="answer" role="region" aria-label="One way to decide" hidden><span class="tag">One way to decide</span><p id="thought"></p></div>
+<button id="mark" class="mark" aria-pressed="false">Mark as used</button>
+</article>
+<div class="row paging"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<p class="hint">Enter the book code printed in your copy to unlock all ten timers and all 30 cards.</p>
+</section>
+<section id="guide" role="tabpanel" aria-labelledby="guideTab" hidden>
+<div class="intro"><h2>How to Use</h2></div>
+<div class="panel guide">
+<p><em>The Shopkeeper's Ledger</em> goes with the ten stories in <em>A Name on the Shop Window</em>. Try the Story 1 timer and Cards 1 and 2 for free.</p>
+<p>Find the QR code and the four-digit book code on the <em>Your Reading Companion</em> page of your book. Scan the square or open <span class="address">https://wren-and-reason.github.io/read/vol10/</span> in a browser. Enter the digits under Book code and choose Unlock. You’ll have all 10 Story Timers and all 30 Shopkeeper Decision Cards.</p>
+<p>Choose a story. Try the suggested 12 minutes or choose another length, then press Start. Pause to take a break, or Reset to go back to the full time. Switching tabs or stories pauses the clock. Each story counts once when the timer runs out. Mark as read is a separate way to keep your place.</p>
+<p>Open this story’s cards to talk over three decisions at the counter. Try Hint for a detail from the story and Reveal for a possible answer. Use Previous, Next or Shuffle to find another question. Mark as used keeps track of the cards you’ve tried.</p>
+<p>The open app works offline. Keep a copy of this file to open it again without an internet connection. Your reading and card totals stay in this browser on this device. Clearing its saved data clears your progress and the unlock.</p>
+</div></section>
+<noscript>Turn on JavaScript in this browser to use the timers and cards.</noscript>
+</main>
+<footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+"use strict";
+const titles=["The Blank Window", "A Regular at the Door", "Unmarked Hooks", "The Dusty Cubby", "The Bell Above the Door", "An Open Lock on Cloth", "Keys Rearranged", "The Cloth Comes Up", "A Nod Through Clear Glass", "Shop Light Under the Old Bell"];
+const deck=[["The paper sign looks fine inside. Would you check it from the curb or from the doorway?", "The curb gives me the view a passerby gets. From there, Ruth’s paper sign seems to offer the whole street for sale.", "The bay window bends around two corners."], ["You have two pictures left on the roll. Would you wait for the painter to take the first one?", "I’d pose with the keys while Frank has the camera out. I could still save the last picture for Friday.", "Ruth’s mother wants a good look at her in the new shop."], ["With the window still blank, what would you put up before nine?", "My hours would go up first. The man in the gray vest could check them while I took the Closed sign down.", "Think about the gentleman in the gray vest on his way to the door."], ["Walter wants a subject for this week’s postcard. What would you show him in the shop?", "Those two faces in the curve of the brass bell would go straight onto my postcard. Imagine his brother in Wyoming getting a look at Walter’s ears.", "Look at the two faces reflected in the brass bell on the counter."], ["Would you ask Lottie for the key wrapper or have her bring all three boxes across?", "I’d lay the key wrapper beside his drawing. The string in the picture gives me a reason to start with the lap desk.", "Walter drew the things on her table the day she bought them."], ["Two blue lines meet on the torn scraps of map. Would you send the key home with the sewing box?", "A river on one scrap runs into railroad tracks on the other. Before I sent that key home, I’d look for a pair of edges that fit.", "Ruth holds the pieces up to the light."], ["What would you tell the woman who wants the fish key by the time she comes back with her car?", "“Let me call my suppliers and get back to you.” That gives me time to look and gives her an answer before she hauls those tomatoes home.", "She’s the third person to ask for a copy of that sample."], ["Would you buy Lou’s full alphabet today or wait for the plain tags?", "Six X’s would be quite a load for one shop. A plain tag with a brass plate lets me put on any name that comes in the door.", "Count the X’s in the box and the M’s Ruth could give away at Christmas."], ["What would you ask Lou to suggest at his sales meeting?", "I’d ask for a choice of any twenty-six letters at the price of a full alphabet. Each shop could get more of the initials its customers ask for.", "The shopkeeper in Dayton already has eleven dollars tied up in handkerchiefs with a Z."], ["Which supplies would you give the best cubby in the shop?", "That ball of string has rolled under the register for the last time. The white cord can go within reach so I can still tie a loop for two fingers.", "Ruth has been on her knees four times chasing a ball of string."], ["Would you carry the shelf inside now or try it against the window first?", "The parked cars get a vote on this one. I’d try the padlock on the shelf while Frank and June hold it up, then look over the hood of a car.", "A parked car can block the view from across Walnut Street."], ["Both Hales want Miss Vale’s card for their father. What could you offer from behind the counter?", "I’d offer a sheet of the shop’s cream paper and an envelope. A bill from the Westmoreland would give them both a hand in the present.", "June can still make those grand loops with a pencil."], ["How would you check the bell before opening the shop?", "My test would be to walk back to the bench and let someone else come through the door. One clear note back there would do it.", "Ruth can ring it by hand or let the door brush past it."], ["Would you fill the nick in the walnut counter before Ed calls?", "I’d clean it and leave it alone. I like that pale triangle better than a patch of darker filler.", "Think of the sugar in the hollow and how the wood feels under Ruth’s hand."], ["Ed wants his Thursday mornings back. Would you arrange a visit or make it a phone date?", "A call at ten after nine on Thursday would suit me. I could have my own roll and still hear what Ed found on his rounds.", "Ed and Ruth both bought rolls for breakfast."], ["How would you help Clara picture the arrow through her heart of yellow mums?", "A handful of pennies could stand in for the flowers. Then we could lay a brass ornament on either side of the lock to see how the arrow looks.", "She’d like each parent to take a key home."], ["Clara wants a pull on the outside of the corner door. What would you check before quoting a price?", "I’d look through the glass to see where the handle is now. A second pull won’t change which way the door swings.", "Frank had trouble getting a sideboard out, although the doors are nearly the same width."], ["After trying both doors with the white mums, which store would you pick for Clara?", "That sunny corner gets my vote. With a pail in each hand I could push the door open on the way in and use a doorstop for the occasional big delivery.", "Think about how often she’ll bring fresh flowers in and how often a big basket will go out."], ["Would you lend Sid all four keys, just two, or none at all?", "Two keys give Sid the sound he wants and leave the fish in the shop. I’d make out a slip so we both know when the keys are due back.", "Listen for the moment Ruth can almost see the cake going under the teacher’s desk."], ["Where would you put the samples after seeing the woman try a tag in a change purse?", "The counter gives people a chance to try the samples for themselves. A complete set on a ring would tell me more than a tag hanging on a hook.", "Think about what she wanted to know before she bought the leather tag."], ["What would you do with the key that has two fish on it?", "That key belongs up where people can see it, with Ruth’s sign, “For admiring.” I’d get to enjoy it every day without taking orders I couldn’t fill.", "The only price Ruth can find dates back to April 1908."], ["Would you have Vi paint your signature across the window in your own handwriting?", "“Run Homer” settles it for me. Give me letters I can read from the bus stop, with the swing of my own pen underneath.", "The woman at the bus stop reads the signature aloud for Ruth."], ["How would you decide where the bottom of the sign should go?", "I’d stand outside while someone held up a straightedge inside. I’d move it up until I could see the whole face of someone looking out.", "From the curb, Ruth can see the straightedge against the pencils in Vi’s hair."], ["You have one picture left. Would you move Ruth or change what’s behind the dark letters?", "The white sheet could do one more job. Folded up behind the letters, it would leave room for Ruth’s smile underneath.", "Notice how the dark green letters look against the cabinets."], ["Would you take Lottie up on Sunday lunch or try to work out a day when both shops are open?", "Sunday lunch sounds lovely, but it’s the company on a workday I miss. Look how much Ruth has saved up to tell somebody by noon.", "Think of Ruth on the phone with the bookkeeper, sandwich in hand."], ["Would you have lunch in the secondhand shop or try the sidewalk?", "I’d try the enamel table out there in the sun. I’d bring the candlesticks along to make an occasion of it.", "Walter’s drawing shows a stretch of sidewalk between the two doors."], ["Would you be willing to sit with your back to your own shop?", "With Lottie watching my door, I might finish that pear. I’d try the new seat and keep an eye on her shop in return.", "Notice who gives Ruth the nod when the fellow in the straw hat comes in."], ["Elsie asks you to stay open until a quarter after six. What would you ask her before you agree?", "“What does May like to do on a day off?” If choosing is half the fun, I’d find a way to let the sisters shop together.", "May likes to spend a day off downtown."], ["Would you send the sisters to the lake with leather tabs or lend them something for the drive?", "The flat ring and the round one would feel different even in the dark. I’d lend the sisters both and enter them in the ledger for Monday.", "Feel the difference between the two bare rings from the brown felt."], ["Under the light by the bell, the green leaf looks black. What would you add to the display?", "A strip of paper with the colors and prices would settle it. There’s room at the end for a yellow car, dent and all.", "A strip of the mustard order blank will fit on the shelf."]];
+const $=id=>document.getElementById(id), key="wr_read_vol10_v1";
+const hint=document.querySelector(".hint").textContent;
+const blank={open:false,last:0,card:0,timed:[],minutes:Array(10).fill(12),left:Array(10).fill(720000),read:[],used:[]};
+const warn=()=>$("nosave").textContent="Saving is unavailable here. You can keep reading until you close this page.";
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{warn()}
+const s={...blank,open:saved.open===true};
+const index=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
+for(const name of ["read","used","timed"]){
+ const limit=name==="used"?(s.open?30:2):(s.open?10:1);
+ if(Array.isArray(saved[name]))s[name]=[...new Set(saved[name].filter(x=>index(x,limit)))];
+}
+if(index(saved.last,s.open?10:1))s.last=saved.last;
+if(index(saved.card,s.open?30:2))s.card=saved.card;
+for(let i=0;i<(s.open?10:1);i++){
+ if([5,10,12,15,20].includes(saved.minutes?.[i]))s.minutes[i]=saved.minutes[i];
+ const n=saved.left?.[i],d=s.minutes[i]*60000;
+ s.left[i]=Number.isFinite(n)&&n>=0&&n<=d?n:d;
+}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{warn()}}
+const tabs=Array.from(document.querySelectorAll("[role=tab]"));
+function tab(t){
+ if(t!==tabs[0])pause();
+ tabs.forEach(b=>{b.setAttribute("aria-selected",String(t===b));b.tabIndex=t===b?0:-1;$(b.getAttribute("aria-controls")).hidden=t!==b});
+ $("notice").textContent="";
+}
+tabs.forEach((b,i)=>{
+ b.onclick=()=>tab(b);
+ b.onkeydown=e=>{
+ const k=e.key;
+ const j=k==="ArrowRight"?(i+1)%3:k==="ArrowLeft"?(i+2)%3:k==="Home"?0:k==="End"?2:-1;
+ if(j>=0){tab(tabs[j]);tabs[j].focus()}
+ }
+});
+function flag(b,on,offLabel,onLabel){
+ b.setAttribute("aria-pressed",String(on));b.textContent=on?onLabel:offLabel;
+}
+function toggle(a,n){const j=a.indexOf(n);if(j>=0)a.splice(j,1);else a.push(n);save()}
+function gate(){
+ $("gate").hidden=s.open;
+ document.querySelectorAll(".hint").forEach(p=>p.hidden=s.open);
+}
+function lockNote(){
+ $("notice").textContent=hint;$("code").focus();$("gate").scrollIntoView({block:"center"});
+}
+function check(){
+ const c=$("code"),v=c.value;c.value="";
+ if(!/^\d{4}$/.test(v)||Number(v)!==6*835){
+ $("notice").textContent="That code didn't work. Check the four digits printed in your book.";c.focus();return
+ }
+ s.open=true;save();gate();renderStories();card();
+ $("notice").textContent="Unlocked. All ten timers and all 30 cards are ready.";
+ $("notice").focus();
+}
+$("unlock").onclick=check;
+$("code").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,4)};
+$("code").onkeydown=e=>{if(e.key==="Enter")check()};
+const presets=[...document.querySelectorAll("#presets button")];
+let job=null,finish=0;
+const duration=(i=s.last)=>60000*s.minutes[i];
+function display(){
+ const left=s.left[s.last],secs=Math.ceil(left/1000),pair=n=>String(n).padStart(2,"0");
+ $("clock").textContent=pair(Math.floor(secs/60))+":"+pair(secs%60);
+ $("ink").style.width=100*left/duration()+"%";
+ $("start").disabled=job!==null||!left;
+ $("pause").disabled=job===null;
+ for(const b of presets){b.disabled=job!==null;b.setAttribute("aria-pressed",String(s.minutes[s.last]===Number(b.value)))}
+}
+function stop(){if(job!==null)clearInterval(job);job=null}
+function done(){return "Time's up for Story "+(s.last+1)+"."}
+function show(){
+ const left=s.left[s.last];
+ $("timeNote").textContent=!left?done():left<duration()?"Paused.":"";
+ display();
+}
+function tick(){
+ const i=s.last;
+ s.left[i]=Math.min(duration(),Math.max(0,finish-Date.now()));
+ if(!s.left[i] && job!==null){
+  const moveFocus=document.activeElement===$("pause");stop();if(!s.timed.includes(i))s.timed.push(i);
+  save();renderStories();$("timeNote").textContent=done();if(moveFocus)$("read").focus();
+ }
+ display();
+}
+$("start").onclick=()=>{
+ if(job!==null||!s.left[s.last]||(!s.open&&s.last!==0))return;
+ $("timeNote").textContent="";finish=Date.now()+s.left[s.last];job=setInterval(tick,200);display();$("pause").focus();
+};
+document.addEventListener("visibilitychange",()=>{if(job!==null){tick();save()}});
+function pause(){if(job===null)return;tick();stop();save();show()}
+window.addEventListener("pagehide",pause);
+$("pause").onclick=()=>{pause();if(!$("start").disabled)$("start").focus()};
+$("reset").onclick=()=>{stop();s.left[s.last]=duration();save();show()};
+presets.forEach(b=>b.onclick=()=>{
+ if(job!==null)return;
+ s.minutes[s.last]=Number(b.value);s.left[s.last]=duration();save();show();renderStories()
+});
+$("read").onclick=()=>{toggle(s.read,s.last);renderStories()};
+function renderStories(){
+ $("serial").textContent="Story "+(s.last+1)+" of 10";$("title").textContent=titles[s.last];
+ $("timed").textContent=s.timed.length+" of 10 stories timed";
+ flag($("read"),s.read.includes(s.last),"Mark as read","✓ Read · Undo");
+ $("stories").replaceChildren();
+ titles.forEach((name,i)=>{
+ const locked=!s.open&&i>0;
+ const b=document.createElement("button"),num=document.createElement("span"),label=document.createElement("span"),sub=document.createElement("span");
+ b.setAttribute("aria-pressed",String(s.last===i));num.className="num";num.textContent=String(i+1).padStart(2,"0");
+ label.textContent=name;sub.className=locked?"locked":"small";
+ sub.textContent="12 min suggested"+(locked?" · Locked":(s.timed.includes(i)?" · Timed":"")+(s.read.includes(i)?" · Read":""));
+ b.append(num,label,sub);b.onclick=()=>{
+ if(locked){lockNote();return}
+ if(i!==s.last){pause();s.last=i;save();show();renderStories()}
+ $("title").focus();$("dial").scrollIntoView({block:"start"});
+ };$("stories").append(b)
+ })
+}
+let pos=s.card;
+$("hintBtn").onclick=()=>{
+ if(!s.open&&pos>1)return;
+ const show=$("nudge").hidden;$("nudge").hidden=!show;
+ $("hintBtn").textContent=show?"Hide hint":"Hint";$("hintBtn").setAttribute("aria-expanded",String(show))
+};
+$("toCards").onclick=()=>{
+ pos=3*s.last;card();tab(tabs[1]);tabs[1].focus();tabs[1].scrollIntoView({block:"start"})
+};
+function card(){
+ const i=Math.floor(pos/3),locked=!s.open&&pos>1;
+ $("number").textContent="Card "+(pos+1)+" of 30";
+ $("cardStory").textContent="Story "+(i+1)+" — "+titles[i];
+ $("prompt").textContent=locked?"Locked · Enter your book code to open this card.":deck[pos][0];
+ $("thought").textContent=locked?"":deck[pos][1];$("answer").hidden=true;
+ $("flip").textContent=locked?"Enter book code":"Reveal";$("flip").setAttribute("aria-expanded","false");
+ $("mark").hidden=locked;$("hintBtn").hidden=locked;$("hintBtn").textContent="Hint";$("hintBtn").setAttribute("aria-expanded","false");
+ $("nudge").hidden=true;$("nudge").textContent=locked?"":deck[pos][2];used();
+ if(!locked){s.card=pos;save()}
+}
+function used(){
+ $("used").textContent=s.used.length+" of 30 cards used";
+ flag($("mark"),s.used.includes(pos),"Mark as used","✓ Used · Undo");
+}
+$("flip").onclick=()=>{
+ if(!s.open&&pos>1){lockNote();return}
+ const show=$("answer").hidden;$("answer").hidden=!show;
+ if(show===$("nudge").hidden)$("hintBtn").click();
+ $("flip").textContent=show?"Hide":"Reveal";$("flip").setAttribute("aria-expanded",String(show))
+};
+$("mark").onclick=()=>{if(s.open||pos<2){toggle(s.used,pos);used()}};
+$("prev").onclick=()=>{pos=(pos+29)%30;card()};
+$("next").onclick=()=>{pos=(pos+1)%30;card()};
+$("shuffle").onclick=()=>{pos=s.open?(pos+1+Math.floor(Math.random()*29))%30:pos===0?1:0;card()};
+gate();renderStories();show();card();
+</script>
+</body>
+</html>
