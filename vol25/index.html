@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>The Thursday Edition | Wren &amp; Reason</title>
+<style>
+:root{--paper:#F7F1E3;--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--rule:#c9b994;--line:#d6c8aa;--white:#fffcf4;--rust:#82441e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.5 Georgia,"Times New Roman",serif}
+main,header,footer{width:min(960px,92%);margin:auto}
+h1,h2,h3,p{margin:0}
+header{text-align:center;padding:1.25rem 0 1rem}
+.brand,.eyebrow,.small,button, label, .locktag, .progress{font-family:"Trebuchet MS",Arial,sans-serif}
+.brand{display:flex;justify-content:space-between;align-items:center;color:var(--pine);border-bottom:1px solid var(--rule);padding-bottom:.76rem;font-size:.94rem}
+.brand b{font-size:.85rem;letter-spacing:.13em}
+h1{color:var(--pine);font-size:clamp(1.95rem,6vw,3.45rem);line-height:1.12;letter-spacing:-.035em}
+header p{margin:.32rem auto 0;font-size:1.12rem}
+.ornament{display:block;color:var(--pine);margin:.85rem auto .48rem;width:128px;height:auto}
+button,input{background:var(--white);color:var(--pine);border:1px solid var(--rule);border-radius:.5rem;font-size:1rem;line-height:1.25;min-height:48px;min-width:0}
+button{cursor:pointer;padding:.6rem .86rem;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+button:enabled:hover{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+button.chosen,.solid,button[aria-pressed=true]{background:var(--green);color:var(--white);border-color:var(--green)}
+button:disabled{opacity:.52;cursor:default}
+button:disabled.chosen{opacity:1}
+#code{width:7.3rem;font:1.3rem Georgia,serif;letter-spacing:.2em;text-align:center}
+#gate{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+label{font-weight:bold;font-size:1rem;color:var(--pine)}
+#lockarea{text-align:center;padding:.93rem;background:#efe6d0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#hint{margin:.56rem auto 0;max-width:40em;line-height:1.35;font-size:1.03rem}
+#msg:not(:empty){margin:.48rem 0 0;color:var(--rust);font-weight:bold}
+#msg.good:not(:empty){color:var(--pine);margin:0}
+nav{margin:1.2rem 0;display:flex;border-bottom:2px solid var(--rule);gap:6px}
+nav button{flex:1;background:transparent;border:0;border-radius:.5rem .5rem 0 0;padding:.65rem .3rem;transition:background .15s}
+.panelHead{display:flex;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap;justify-content:space-between;margin:1.2rem 0 .85rem}
+h2{font-size:1.65rem;line-height:1.25;color:var(--pine)}
+.progress,.small{font-size:.95rem;color:var(--green);font-weight:600}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:1.2rem;align-items:start}
+.paper{background:var(--white);border:1px solid var(--rule);border-radius:.9rem;padding:clamp(1rem,3.5vw,2rem);box-shadow:0 4px 0 #e6dcc3;text-align:center}
+.eyebrow{color:var(--rust);letter-spacing:.14em;text-transform:uppercase;font-weight:bold;font-size:.84rem}
+h3{font-size:1.47rem;color:var(--pine);line-height:1.23;margin:.34rem auto}
+#clock{font-size:clamp(4rem,12vw,6rem);color:var(--pine);font-variant-numeric:tabular-nums;line-height:1.09;margin:.52rem auto .72rem;letter-spacing:-.035em}
+.row{display:flex;align-items:stretch;gap:.46rem;justify-content:center;margin-top:.85rem;flex-wrap:wrap}
+.row button{flex:1 1 auto;padding:.65rem .55rem}
+#minutes{margin:.4rem auto .7rem;gap:.32rem}
+#minutes button{flex:1 0 16%;padding:.35rem .2rem}
+#read,#used{width:100%;margin-top:.75rem}
+#feedback:not(:empty),#cardHint:not(:empty){color:var(--rust);margin:.8rem auto 0}
+#storyList{display:grid;gap:.53rem}
+.story{display:grid;grid-template-columns:2rem 1fr auto;align-items:center;gap:.5rem;text-align:left;padding:.74rem .82rem;font:1.08rem/1.35 Georgia,serif}
+.story small{color:var(--rust);display:block;font: .86rem/1.55 Arial,sans-serif}
+.story.chosen small{color:inherit}
+.num{font:.9rem Arial,sans-serif;letter-spacing:.04em;text-align:center}
+.story svg{width:18px;height:20px}
+.story .done{font-size:1.3rem}
+#cards article{max-width:44rem;margin:0 auto}
+#question{font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.36;margin:1.55rem auto;max-width:28em}
+#answer{text-align:left;border-top:1px solid var(--line);margin-top:1.15rem;padding:1rem .1rem .4rem}
+#answer p{margin:.3rem 0}
+#reveal{min-width:8rem}
+#how article{text-align:left;max-width:42rem;margin:auto}
+#how p{margin:.9rem 0 0}
+footer{text-align:center;font-size:1rem;color:var(--green);border-top:1px solid var(--rule);margin:2rem auto 0;padding:1.3rem 0}
+#saveWarn{padding-top:.5rem;color:var(--rust)}
+@media(max-width:720px){
+.split{grid-template-columns:1fr}
+#gate{gap:.55rem}#code{width:5.85rem}
+#lockarea{padding:.76rem .2rem}
+.brand{font-size:.86rem}.brand b{font-size:.77rem;letter-spacing:.1em}
+header{padding:.96rem 0 .83rem}header p{max-width:16em;line-height:1.3;font-size:1.04rem}
+.ornament{width:103px;margin:.62rem auto .35rem}
+nav{margin:.88rem 0}nav button{font-size:.96rem}
+.panelHead{margin:.84rem 0 .65rem}h2{font-size:1.52rem}
+#hint{font-size:1rem;padding:0 .32rem}
+#storyList{margin-top:.45rem}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><b>WREN &amp; REASON</b><span>READ · Volume 25</span></div>
+<svg class="ornament" viewBox="0 0 146 53" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<path d="M7 27H37M109 27H139M20 32H37M109 32H126" stroke="#a36d2e" stroke-width="1.5"/>
+<g transform="rotate(-6 73 27)"><path d="M47 12H56V5H99V41Q99 46 94 46H52Q47 46 47 41ZM56 12V41Q56 46 51 46"/>
+<path d="M63 13H92M63 18H92" stroke-width="3"/><path d="M63 24H75V38H63Z" fill="#a36d2e" stroke="none"/><path d="M80 25H92M80 31H92M80 37H88"/></g></svg>
+<h1>The Thursday Edition</h1>
+<p>A Reading Companion to <em>The Thursday Paper</em></p>
+</header>
+<main>
+<div id="lockarea">
+<div id="gate"><label for="code">Book code</label><input id="code" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" aria-describedby="hint"><button id="unlock" class="solid">Unlock</button></div>
+<p id="hint">Enter the book code printed in your copy to unlock all ten timers and all 30 cards.</p>
+<p id="msg" role="status" aria-live="polite"></p>
+</div>
+<nav aria-label="Reading companion sections"><button id="tt" aria-pressed="true" aria-controls="timers">Timers</button><button id="tc" aria-pressed="false" aria-controls="cards">Cards</button><button id="th" aria-pressed="false" aria-controls="how">How to Use</button></nav>
+<section id="timers" aria-labelledby="timerTitle">
+<div class="panelHead"><h2 id="timerTitle">10 Story Timers</h2><span id="timed" class="progress" aria-live="polite"></span></div>
+<div class="split">
+<article class="paper" id="timer">
+<div id="now" aria-live="polite"><p class="eyebrow" id="number"></p><h3 id="storyTitle"></h3></div>
+<div id="clock" role="timer" aria-label="Time remaining">12:00</div>
+<p class="small">Minutes · 12 recommended</p>
+<div id="minutes" class="row" role="group" aria-label="Choose minutes"></div>
+<div class="row"><button id="start" class="solid">Start</button><button id="pause">Pause</button><button id="reset">Reset</button></div>
+<button id="read" aria-pressed="false">Mark as read</button>
+<p id="feedback" role="status" aria-live="polite"></p>
+</article>
+<div id="storyList" role="group" aria-label="Choose a story"></div>
+</div>
+</section>
+<section hidden id="cards" aria-labelledby="cardsTitle">
+<div class="panelHead"><h2 id="cardsTitle">Front-Page Cards</h2><span class="progress" id="usedCount" aria-live="polite"></span></div>
+<article class="paper">
+<div aria-live="polite"><div class="eyebrow" id="cardNo"></div><h3 id="cardTitle"></h3><p id="question"></p></div>
+<button id="reveal" aria-controls="answer" aria-expanded="false" class="solid">Reveal</button>
+<div id="answer" hidden aria-live="polite"><div class="eyebrow">One way to see it</div><p id="reply"></p></div>
+<div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<button id="used" aria-pressed="false">Mark as used</button>
+<p id="cardHint" role="status" aria-live="polite"></p>
+</article>
+</section>
+<section hidden id="how" aria-labelledby="howTitle">
+<article class="paper">
+<h2 id="howTitle">How to Use</h2>
+<p>Welcome to the newsroom. Use <em>The Thursday Edition</em> at your own pace. Each of the ten stories in <em>The Thursday Paper</em> has a timer and three cards to enjoy on your own or with a friend.</p>
+<p>Choose a title under <strong>Timers</strong> and start with twelve minutes, or pick another length. Pause whenever you like. Choosing a new time or story resets the clock. A finished timer marks the story as read. You can also mark it yourself.</p>
+<p>After reading, open <strong>Cards</strong>. Give a question a moment before you choose Reveal. Try a different answer together, then mark the card as used. Choose a marked item again to undo the mark.</p>
+<p>Try the Story 1 timer and Cards 1 and 2 right away. For the whole set, find <strong>Your Reading Companion</strong> in the book. That page has the QR code for this tool and the four digits to enter above.</p>
+<p>Save this page on your device to use it offline. Your progress stays in this browser on this device. Clearing its stored data clears your marks and restores the lock.</p>
+</article>
+</section>
+<p id="saveWarn" role="status"></p>
+</main>
+<footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+'use strict';
+const stories=["The Empty Front Page", "The Typesetter's Ruler", "For Sale: One Wedding Hat", "The Weather Corner", "The Paper Route", "The Corrections Box", "The Clue Across Seven", "The Last Ad from Hartley's", "Press Night", "The Thursday Delivery"];
+const cards=[["Where would you put the asparagus on Mae’s empty front page?", "She has eleven words to work with and plenty of room for a picture. Try deciding which corner weight you’d be willing to move first."], ["How does Mae spend the nickel she finds under the bench?", "She pays Earl for a round trip. The woman with the baby puts the fare in a parking meter to give them time to get back."], ["Which detail would convince you the bench came from the shoe department?", "Sid tells Mae where to find two brass sockets for a rod that held the shoe boxes in place. Even under the green paint, they’re right where he says they’ll be."], ["Why does June need a damp rag for her first lesson in the composing room?", "Her mother borrowed the printer’s rule to compare the frosting on two cakes. Through Gus’s magnifying glass, June can see little white caps on the marks."], ["What could you hold in your hand in the Record’s composing room that disappears when the ink goes on?", "Try one of the little metal blocks that make the spaces. Each sits low enough to stay out of the ink."], ["Which change would you try first for the Ellis twins, two chairs at the piano or a star on the page?", "The chairs give June and Cora room to turn as they play. The narrow letters and the small star let each sister have her whole name above her place in the picture."], ["Why would Flora’s sister have to do very little to show off her new hat?", "All it takes is a nod. A bee sits on a spring beside a flower and a lemon, and it keeps bobbing long after she stops."], ["What business does the man at the greenhouse have with a wedding hat?", "Doris takes in six tomato plants on each of her first two sales. She buys eight plants and then ten to get her hat back, so he has good reason to take an interest."], ["What would you keep in the round box to show that this hat finally got to a wedding?", "Doris brings film and little black photo corners. Cora catches the bee landing on a daisy, and the picture goes in the bottom of the box."], ["Why does Hal leave a rooster in each picture of the sky?", "The weather vane sits on top of the courthouse. Its familiar size gives readers a way to judge the size of a cloud."], ["When Hal looks back through his old prints in May, what gives the elm leaves away, the season or the wind?", "You could start with either one. The first picture with leaves is dated early March, and the leaves hold the very same pose even when the courthouse flag stands straight out."], ["How does the girl at Lake Park let Hal know the view from the back row is just right?", "She pulls out a napkin and waves it at the lighthouse. Tess has made the painted handkerchief easy to see, all the way across the park."], ["What did Kit’s father add to her bicycle, and what sort of turn did it save her from making?", "He built up the rack with a pine platform to take the weight of her canvas bag. Before that, the papers had a way of steering Kit to the left."], ["Where would you look for a newspaper if you lived in the house with the little yellow dresses?", "Try the clothesline out back. Kit pins the paper up by two corners, and pretty soon the man is reading the baseball scores aloud."], ["Which detail tells you Kit’s mother treats their first lunch as a special occasion?", "You might pick the brown hat with the veil or the handbag Kit has only seen once before. You could also make a good case for her arrival at eleven thirty for a date at noon."], ["From the piano bench, how does Walter know when to pick up the pace?", "He watches the skaters in a mirror above the music rack. The way a man in a pink shirt leans into a turn tells Walter how fast he’d like to go."], ["What was Mae trying to keep in her story when she shortened the line about Walter?", "A boy told her that skating backward let him see the faces of the people he’d passed. Saving a line for him cost Walter’s first teacher her credit."], ["What could a dollar buy in Leona’s front room?", "A dollar paid for twenty nickels’ worth of piano help. Once Walter reached that sum, Leona took him to the movies and bought him chocolate drops."], ["Why look under the sugar bowl at the Blue Plate on a Thursday?", "Eddie leaves his answers to the down clues on the back of his check. Vera does the across clues before she looks."], ["Put COMMA over AVOID. What happens to a railroad coach if you write NAILS in the bottom row?", "Read the first column from the top. You get CAN, which fits the original soup tin clue. Swap the N for an R and the car can ride on the rails."], ["What would you add to the train full of geese before it went to press?", "Vera gives the last goose a little hat. She uses green ink so Eddie can see her choice of color before the picture comes out in black and white."], ["Why do left hands so greatly outnumber right hands in the glove drawer?", "Try laying one hand on a table and taking a pencil in the other. A right-handed customer working alone would generally draw the left hand."], ["What did Ida sell from the railing next door, and what did she do with her share?", "She made aprons out of the striped cloth Warren had bought for an awning. She used her share of the proceeds to rent a boat for a week."], ["Which of the things people bring Warren after his last ad would you most like to hear about?", "One visitor brings a single wooden leg from a sofa and tells the story of the other three. You might also ask how somebody came to bring in the bottom half of a canoe."], ["What can Len see both outside his window and on the fresh sheet coming off the press?", "Look for the steeple of the Methodist church. In the printed picture the maples in front of it are still small enough to step over."], ["If you heard a cowbell in the pressroom, what would you send downstairs?", "The bell used to tell the crew when the storeroom was ready for another bundle. This time they have to let the cord go slack to get a bundle moving again."], ["Which part of the second show would you most like to play?", "June borrows a cap to play Len, while Gus puts a little extra swing into the trip over to the folding table. Len gets to supply the sound of the bell."], ["Why does Mae toss a perfectly good newspaper back onto her own porch?", "She misses the delivery while she’s in the kitchen. She wants to hear the sound her readers have been telling her about."], ["If you were standing on the sidewalk, how would you find out who carried whom after lunch?", "Read Mae’s morning news through the glass. Then go inside the office to read George’s afternoon account on the back of the board."], ["What makes the little paintbrush a good way to sign the piece Mae leaves in the lunch box?", "She used it on The Other End when she went out on the truck with her father. This time she knows exactly where to look for his reply."]];
+const key='wr_read_vol25_v1';
+const by=id=>document.getElementById(id);
+const lockedText=by('hint').textContent;
+const yes='Unlocked. All ten timers and all 30 cards are ready.';
+const no="That code didn't work. Check the four digits printed in your book.";
+const lockIcon='<svg viewBox="0 0 20 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="10" width="16" height="12" rx="2"/><path d="M5 10V7a5 5 0 1 1 10 0v3M10 14v4"/></svg>';
+const warn=()=>{by('saveWarn').textContent='Storage is unavailable. You can still read and use the tools in this session.'};
+let old={};
+try{old=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){warn()}
+const state={open:old.open===true,story:0,read:[],used:[]};
+const valid=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
+if(state.open&&valid(old.story,10))state.story=old.story;
+for(const [k,n] of [['read',state.open?10:1],['used',state.open?30:2]])if(Array.isArray(old[k]))state[k]=[...new Set(old[k].filter(v=>valid(v,n)))];
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){warn()}}
+function mark(list,n){const k=list.indexOf(n);if(k===-1)list.push(n);else list.splice(k,1);save()}
+const pad=n=>String(n).padStart(2,'0');
+let duration=12, left=720000, end=0, ticker=null, index=0;
+const onPhone=()=>matchMedia('(max-width:720px)').matches;
+function updateLock(){
+ by('gate').hidden=by('hint').hidden=state.open;
+ by('msg').textContent=state.open?yes:'';
+ by('msg').classList.toggle('good',state.open);
+}
+function unlock(){
+ const entry=by('code').value;
+ by('code').value='';
+ if(entry.length!==4||![8-3,7-7,6/3,15/3].every((d,i)=>entry[i]===String(d))){
+  by('msg').textContent=no;by('code').focus();return
+ }
+ state.open=true;save();updateLock();listStories();card();by('tt').focus()
+}
+by('code').oninput=()=>{by('code').value=by('code').value.replace(/[^0-9]/g,'').slice(0,4)};
+by('code').onkeydown=e=>{if(e.key==='Enter')unlock()};
+by('unlock').onclick=unlock;
+function nav(n){
+ ['tt','tc','th'].forEach((id,i)=>{const b=by(id);b.setAttribute('aria-pressed',i===n);by(b.getAttribute('aria-controls')).hidden=i!==n})
+}
+['tt','tc','th'].forEach((id,i)=>by(id).onclick=()=>nav(i));
+function display(){const s=Math.ceil(left/1000);by('clock').textContent=pad(Math.floor(s/60))+':'+pad(s%60)}
+function syncButtons(){
+ by('start').disabled=ticker!==null;by('pause').disabled=ticker===null;
+ by('start').textContent=ticker===null&&left>0&&left<duration*60000?'Resume':'Start';
+ for(const b of by('minutes').children)b.setAttribute('aria-pressed',Number(b.textContent)===duration)
+}
+function stop(){clearInterval(ticker);ticker=null}
+function setTime(m){stop();duration=m;left=duration*60000;display();syncButtons();by('feedback').textContent=''}
+function tick(){
+ if(ticker===null)return;
+ left=Math.max(0,end-Date.now());display();
+ if(left===0){
+  stop();syncButtons();
+  if(!state.read.includes(state.story))mark(state.read,state.story);
+  listStories();by('feedback').textContent="Time's up for Story "+(state.story+1)+".";
+ }
+}
+by('start').onclick=()=>{
+ if(ticker!==null||(!state.open&&state.story>0))return;
+ if(!left)left=duration*60000;
+ end=Date.now()+left;ticker=setInterval(tick,200);display();syncButtons();by('feedback').textContent='Timer running.'
+};
+by('pause').onclick=()=>{tick();if(left){stop();syncButtons();by('feedback').textContent='Paused.'}};
+by('reset').onclick=()=>setTime(duration);
+by('read').onclick=()=>{mark(state.read,state.story);listStories()};
+document.addEventListener('visibilitychange',tick);
+for(const m of [5,10,12,15,20]){
+ const b=document.createElement('button');b.textContent=m;b.setAttribute('aria-label',m+' minutes');b.onclick=()=>setTime(m);by('minutes').append(b)
+}
+function choose(i){
+ if(!state.open&&i>0){by('msg').textContent='';by('feedback').textContent='';by('code').focus();return}
+ if(i!==state.story){state.story=i;save();setTime(12);listStories()}
+ by('feedback').textContent='';
+ if(onPhone())by('timer').scrollIntoView({block:'start'});
+ by('start').disabled?by('pause').focus():by('start').focus()
+}
+function listStories(){
+ by('storyList').replaceChildren();
+ by('storyTitle').textContent=stories[state.story];by('number').textContent='Story '+(state.story+1)+' of 10';
+ by('timed').textContent=state.read.length+' of 10 stories timed';
+ const done=state.read.includes(state.story);
+ by('read').setAttribute('aria-pressed',done);by('read').textContent=done?'Read ✓ · Undo':'Mark as read';
+ stories.forEach((t,i)=>{
+  const b=document.createElement('button'),locked=!state.open&&i>0,read=state.read.includes(i);
+  b.className='story'+(i===state.story?' chosen':'');b.setAttribute('aria-pressed',i===state.story);
+  b.innerHTML='<span class="num">'+pad(i+1)+'</span><span>'+t+'<small>12 min'+(locked?' · Locked':read?' · Read':'')+'</small></span>'+(locked?lockIcon:read?'<span class="done" aria-hidden="true">✓</span>':'');
+  b.onclick=()=>choose(i);by('storyList').append(b)
+ })
+}
+function cardMarks(){
+ by('usedCount').textContent=state.used.length+' of 30 cards used';
+ const marked=state.used.includes(index);by('used').textContent=marked?'Used ✓ · Undo':'Mark as used';by('used').setAttribute('aria-pressed',marked)
+}
+function card(){
+ const n=Math.floor(index/3),locked=!state.open&&index>1;
+ by('cardNo').textContent='Card '+(index+1)+' of 30';
+ by('cardTitle').textContent='Story '+(n+1)+' — '+stories[n];
+ by('question').textContent=locked?'Locked':cards[index][0];
+ by('answer').hidden=true;by('reply').textContent=locked?'':cards[index][1];
+ by('reveal').hidden=by('used').hidden=locked;by('reveal').textContent='Reveal';by('reveal').setAttribute('aria-expanded','false');
+ by('cardHint').textContent=locked?lockedText:state.open?'':'Cards 3–30 are locked.';
+ cardMarks()
+}
+by('reveal').onclick=()=>{const show=by('answer').hidden;by('answer').hidden=!show;by('reveal').textContent=show?'Hide':'Reveal';by('reveal').setAttribute('aria-expanded',show)};
+by('used').onclick=()=>{if(state.open||index<2){mark(state.used,index);cardMarks()}};
+by('prev').onclick=()=>{index=(index+29)%30;card()};
+by('next').onclick=()=>{index=(index+1)%30;card()};
+by('shuffle').onclick=()=>{const limit=state.open?30:2;index=(index+1+Math.floor(Math.random()*(limit-1)))%limit;card()};
+updateLock();listStories();setTime(12);card();
+</script>
+</html>
