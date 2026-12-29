@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>New Soles · READ · Volume 66</title>
+<style>
+:root{--paper:#F7F1E3;--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--rule:#c9b994;--edge:#d6c8aa;--white:#fffcf4;--rust:#82441e}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:1.125rem/1.5 Georgia,"Times New Roman",serif}
+main,header,footer{width:min(94%,62rem);margin:auto}p,h1,h2,h3{margin:0}h1,h2,h3{color:var(--pine);line-height:1.14;text-wrap:balance}
+header{padding:1rem 0;text-align:center}.brand,.pair,.flex,#minutes{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.brand{padding:0 .15rem .7rem;color:var(--pine);border-bottom:1px solid var(--gold);font-size:1rem}.brand b{letter-spacing:.115em;font-size:.925rem}
+.hero{display:flex;justify-content:center;gap:1rem;align-items:center;padding:1rem 0 .35rem}
+.hero svg{width:6.9rem;flex-shrink:0;color:var(--rust)}
+h1{font-size:clamp(2.5rem,7vw,4.1rem);font-weight:500;letter-spacing:-.055em}header em{color:var(--rust)}
+button,input{font:inherit;min-height:48px;border:1px solid var(--rule);border-radius:.45rem;cursor:pointer;background:var(--white);color:var(--pine);padding:.42rem .7rem;line-height:1.25;touch-action:manipulation}button{font-weight:600}
+button:enabled:hover{box-shadow:inset 0 0 0 2px var(--gold)}
+button:disabled{color:#625c53;background:#eee8d9;cursor:default}
+:focus-visible{outline:3px solid #944716;outline-offset:3px;z-index:2}
+.primary,#minutes [aria-pressed=true],nav [aria-selected=true]{background:var(--pine);border-color:var(--pine);color:var(--white)}
+#gate{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-block:1px dashed var(--rule);padding:.85rem 1rem;background:#f1e9d7}
+#hint,#msg,#cardHint,#feedback,#storage{font-size:1.025rem;color:var(--rust);line-height:1.4}
+#msg:not(:empty),#storage:not(:empty){margin:.6rem;text-align:center}#gate label{font-weight:bold;white-space:nowrap}#code{letter-spacing:.24em;width:7rem;text-align:center;min-width:2rem;cursor:text;border-color:#907851}
+#code::placeholder{color:#8b806f}nav{margin:1.1rem 0;display:grid;grid-template-columns:1fr 1fr 1.22fr;gap:.45rem}
+nav button{padding:.4rem .15rem}
+.pair{flex-wrap:wrap;margin:1rem auto 1rem}.pair p{font-size:1rem;color:var(--rust)}
+h2{font-size:1.77rem;font-weight:500;letter-spacing:-.025em}
+.layout{display:grid;grid-template-columns:1.05fr 1fr;gap:1.45rem;align-items:start}
+.panel{padding:1.6rem 1.4rem;border:1px solid var(--rule);border-radius:.8rem;background:var(--white);box-shadow:0 4px 0 #e9ddc7;text-align:center}
+.eyebrow{font:bold .86rem/1.6 Georgia,serif;letter-spacing:.07em;color:var(--rust);margin-bottom:.35rem}
+h3{font-size:1.7rem}
+#clock{font-size:clamp(4.6rem,10.5vw,6.8rem);line-height:1.18;letter-spacing:-.04em;color:var(--pine);font-variant-numeric:tabular-nums;margin:.42rem auto}
+#minutes{margin:.35rem 0 1.1rem}#minutes button,.flex button{flex:1}#minutes button{padding:.35rem 0}
+.small{font-size:1rem;color:#5c5041}.controls button{padding:.5rem .25rem}
+#feedback{min-height:1.6rem;margin-top:.65rem}
+#read,#used{margin-top:.35rem;width:100%;border:1px dashed var(--gold);background:transparent;color:var(--rust)}
+#read[aria-pressed=true],#used[aria-pressed=true]{background:#e3efdf;border-color:var(--pine);color:var(--pine)}
+#storyList{display:grid;gap:.48rem}
+#storyList button{display:grid;gap:.65rem;align-items:center;grid-template-columns:auto 1fr auto;text-align:left;padding:.63rem .8rem;font-weight:400}
+#storyList button[aria-current=true]{border-color:var(--pine);background:#e3efdf;box-shadow:inset 4px 0 var(--pine)}
+#storyList span{color:var(--rust);font-size:1rem;font-variant-numeric:tabular-nums}
+#storyList small{color:#62533e;text-align:right;font-size:.88rem}
+#cards,#how{max-width:42rem;margin:auto}
+.leather{outline:1px dashed var(--gold);outline-offset:-.5rem;padding:1.75rem 1.5rem;margin-bottom:1rem}
+#cardTitle{font-size:1.25rem;font-weight:400;font-style:italic}#question{font-size:1.55rem;line-height:1.38;text-wrap:pretty;margin:1.35rem auto}
+#answer{padding-top:1rem;margin-top:1rem;border-top:1px solid var(--edge);text-align:left}
+#cardHint:not(:empty){margin:.7rem auto}#reveal{min-width:9rem}
+#how{text-align:left}#how p{margin:1rem 0}#how p:last-child{margin-bottom:0}#how strong{color:var(--rust)}
+footer{border-top:1px solid var(--rule);margin-top:2rem;padding:1rem 0 2rem;text-align:center;font-size:1rem;color:var(--pine)}
+@media(max-width:740px){main,header,footer{width:92%}.layout{grid-template-columns:1fr}.hero{gap:.6rem;padding:.72rem 0 .28rem}.hero svg{width:4.9rem}header em{display:block}.brand{font-size:.9rem}.brand b{font-size:.8rem}.pair{gap:.3rem;margin:.88rem auto .66rem}h2{font-size:1.45rem}.pair p{font-size:.94rem}#gate{display:grid;gap:.55rem;padding:.65rem .78rem}#gate label{font-size:1.06rem}#code{flex:1;width:4rem}#hint{font-size:1rem}nav{margin:.88rem auto;gap:.32rem}header{padding:.7rem 0 .85rem}header p{font-size:1.04rem;text-wrap:balance}.panel{padding:1.25rem .88rem}#storyTitle{font-size:1.5rem}#minutes{gap:.42rem}.leather{padding:1.6rem 1.25rem}.controls{gap:.35rem}.controls button{font-size:1.04rem}#storyList button{gap:.48rem}}
+@media(max-width:350px){#gate .flex{flex-wrap:wrap}#gate label{width:100%}.brand b{letter-spacing:.04em}nav button,.controls button{font-size:.95rem}.hero svg{width:3.6rem}h1{font-size:2.15rem}#storyList button{padding:.58rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><b>WREN &amp; REASON</b><span>READ · Volume 66</span></div>
+<div class="hero"><svg viewBox="0 0 160 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 64Q9 42 14 22Q18 17 27 22Q48 36 67 12L74 11Q83 29 114 40C131 45 149 39 154 56Q158 68 119 70L61 64L51 68Z" fill="#e3c29a"/>
+<path d="M10 58C42 60 50 54 78 60S145 66 154 56M10 65L10 73L51 74L53 66Q61 64 80 71T139 73Q152 70 154 63L154 56M17 24Q41 55 73 16M62 21L82 37Q78 49 58 56M102 62Q101 43 117 41M15 36Q37 41 38 57"/>
+<path d="M70 22L81 19M75 27L86 24M81 32L92 28M87 36L98 32M10 79L146 79"/><path stroke-dasharray="2 4" d="M20 62C56 60 60 61 83 66S141 70 151 61M106 63Q105 44 124 43"/>
+</svg><h1>New Soles</h1></div>
+<p>A Reading Companion to <em>The Shoemaker's Front Window</em></p>
+</header>
+<main>
+<div id="lockarea">
+<div id="gate"><div class="flex"><label for="code">Book code</label><input id="code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····" aria-describedby="hint msg"><button class="primary" id="unlock">Unlock</button></div>
+<p id="hint">Enter the book code printed in your copy to unlock all ten timers and all 20 cards.</p></div>
+<p id="msg" role="status" aria-live="polite"></p><p id="storage" role="status"></p></div>
+<nav role="tablist" aria-label="Reading companion"><button role="tab" id="tt" aria-selected="true" aria-controls="timers">Timers</button><button role="tab" id="tc" aria-selected="false" aria-controls="cards">Cards</button><button role="tab" id="th" aria-selected="false" aria-controls="how">How to Use</button></nav>
+<section id="timers" role="tabpanel" aria-labelledby="tt">
+<div class="pair"><h2 id="timerTitle">10 Story Timers</h2><p id="timed" aria-live="polite">0 of 10 stories timed</p></div>
+<div class="layout"><div id="now" class="panel">
+<p id="number" class="eyebrow">Story 1 of 10</p><h3 id="storyTitle" aria-live="polite">The Window Shelf</h3>
+<div id="clock" role="timer" aria-label="Time remaining">12:00</div>
+<p class="small">Minutes · 12 recommended</p>
+<div id="minutes" role="group" aria-label="Choose minutes"></div>
+<div class="flex controls"><button class="primary" id="start">Start</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button></div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<button id="read" aria-pressed="false">Mark as read</button>
+</div><div id="storyList" role="group" aria-label="Choose a story"></div></div>
+</section>
+<section id="cards" role="tabpanel" aria-labelledby="tc" hidden>
+<div class="pair"><h2 id="cardsTitle">Leather Cards</h2><p id="usedCount" aria-live="polite">0 of 20 cards used</p></div>
+<div class="panel leather"><div aria-live="polite"><p class="eyebrow" id="cardNo">Card 1 of 20</p><h3 id="cardTitle"></h3><p id="question"></p></div>
+<button id="reveal" class="primary" aria-expanded="false" aria-controls="answer">Reveal</button>
+<div id="answer" hidden><p id="reply"></p></div><p id="cardHint" aria-live="polite"></p></div>
+<div class="flex controls"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<button id="used" aria-pressed="false">Mark as used</button>
+</section>
+<section id="how" class="panel" role="tabpanel" aria-labelledby="th" hidden>
+<h2>How to Use</h2>
+<p><strong>Pick a story.</strong> New Soles goes with the ten stories in <em>The Shoemaker's Front Window</em>. Try the Story 1 timer and the first two Leather Cards right away.</p>
+<p><strong>Settle in.</strong> Choose a title and press Start. Allow twelve minutes or choose a different length. Pause when you like. Changing stories or minutes resets the clock. A finished timer counts once per story. Mark as read keeps a separate check beside the title.</p>
+<p><strong>Turn a card.</strong> Each story has two questions. Try one aloud or share it with a friend. Reveal opens a thought to get you started. Mark as used to keep your place.</p>
+<p><strong>Open the full set.</strong> Look for the QR square and four-digit book code on the page titled <em>Your Reading Companion</em> in your copy. Scan the square to find New Soles, then enter the code above to open all ten timers and all 20 cards.</p>
+<p><strong>Keep a copy.</strong> Save this page as an HTML file to use it offline. Your place and check marks stay in this browser on this device when local storage is available.</p>
+</section>
+</main><footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+'use strict';
+const stories = ["The Window Shelf", "The Last and the Hammer", "The Traced Sole", "The Shoe Anvil", "The Curved Needle", "Scuffed Toes", "The Brass Bell", "The Photograph Above the Bench", "Morning on the Floor", "In the Paper Bag"];
+const cards = [["Gladys wants to buy the brown shoes in the window. How could Eddie show a passerby what he actually sells?", "Look for the little boxes that once held rubber heels. Eddie props the lids at an angle so a passerby can see the work on the bottom of a shoe."], ["By noon the shelf is bare. What would you tell Eddie over that egg sandwich?", "All eight pairs have gone home, just as Lou promised the customers. Russ has a good question about which customer Eddie might have sent home in socks."], ["Which two borrowed tools go up the stairs in Hal’s laundry satchel?", "A last holds Hal’s old shoe in shape. A small hammer supplies the sound of a father working downstairs."], ["How could you let a radio audience hear a father listening to his daughter play the cornet?", "Try tapping along with the scale and holding still just before the high note. Hal lets the hammer wait along with everyone listening at home."], ["What two jobs does a green paper sole do on Frances’s walk?", "Turn it over to see the route, then give it a wave. The visitors can find the canoe landing and fan themselves on the way."], ["What does Frances learn by carrying a basket meant for four?", "The handle leaves a red line on her arm well before lunch. The gravel drive to the porch means the hotel can bring the baskets right to the table."], ["Which of Bess’s shoes makes the racket in the alley, and why?", "The right heel has lost its bottom piece of rubber. All that hard leather announces her arrival well before she gets to a row of seats."], ["What can Ray teach his mother about a customer who walks slowly?", "Watch where he puts the beam of the flashlight. The light belongs on the carpet, and Bess learns to walk at the other person’s pace."], ["When Frank’s shoe catches on the rug, what does Eddie find along the edge?", "A few stitches have worn through at the welt. With his awl and curved needle, Eddie works along the old row of holes."], ["How does a bandleader get to dance with his wife while his band plays?", "Four musicians can carry a waltz while Frank takes Bea out on the floor. The harder part for Frank is letting them play it their own way."], ["Why would a girl need shiny shoes for a night in a backyard tent?", "Kit has taken on quite a job at Hotel Hoyt. She wants to look the part when the bellhop meets the guest at the gate."], ["What has happened to Ruth’s loafers by morning, and where did the idea come from?", "The children have polished her loafers. Ruth told them about the hotel on her wedding trip, and Eddie showed Kit how to give a shoe a shine."], ["With six parcels and no hand to spare, how does Ida manage the shop door?", "She starts with a big square shoebox at the bottom of her stack. An elbow opens the door and a hip catches it on the way back."], ["What do Pearl’s beans have to do with the extra space Ida wants on a sales slip?", "Eddie picks up their conversation the moment Pearl walks in. Ida leaves room to carry a personal message along with the price of a repair."], ["Why does Eddie like the glass over Lou’s photograph at just that angle?", "Look at the dark apron in the portrait. It makes a good background for a reflection of the front counter while Eddie is at work."], ["What used to tell Lou that someone had reached the counter, and what changed?", "A loose board once gave him a signal. Lou put a nail through it when he was getting the shop ready for Eddie."], ["Why move four green shoes away from the window and onto a white sheet of paper?", "The window picks up color from an awning and a car. In the sunlight against white paper, two shoes show a little blue and two a little yellow."], ["What does Dulcie ask Stan at the lunch counter, and what do they try out on Wednesday?", "Dulcie asks him to marry her. A trial run to the depot leaves time for coffee and even a look at the garden."], ["What would you pack a round loaf in to get it home on the school bus?", "Picture the crease in the dome of the bread. Walter tries a shallow pie box, and Mrs. Voss gives it a test with a jar of apple butter."], ["Which pair of shoes should Walter have measured for a bag?", "The fishing boots are the pair he has to carry out. A long corn sack leaves plenty of paper above them for a good grip."]];
+const key='wr_read_vol66_v1', $=id=>document.getElementById(id);
+let state={open:false,story:0,read:[],used:[],timed:[],card:0};
+const alertStorage=()=>{$('storage').textContent='This browser can keep changes for this visit only.'};
+try{
+ const s=JSON.parse(localStorage.getItem(key)||'{}');
+ state.open=s.open===true;
+ const valid=(n,m)=>Number.isInteger(n)&&n>=0&&n<m;
+ for(const k of ['read','timed','used'])if(Array.isArray(s[k]))state[k]=[...new Set(s[k].filter(i=>valid(i,(state.open?10:1)*(k==='used'?2:1))))];
+ if(valid(s.story,state.open?10:1))state.story=s.story;
+ if(valid(s.card,state.open?20:2))state.card=s.card;
+}catch(e){alertStorage()}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){alertStorage()}}
+function toggle(k,n){state[k]=state[k].includes(n)?state[k].filter(i=>i!==n):[...state[k],n];save()}
+function active(el,yes){el.setAttribute('aria-pressed',String(yes))}
+function unlock(){
+ const entry=$('code').value;
+ $('code').value='';
+ if(entry.length!==4||![10-5,3-3,2*3,9-3].every((d,i)=>entry[i]===String(d))){
+ $('msg').textContent="That code didn't work. Check the four digits printed in your book.";$('code').focus();return}
+ state.open=true;save();$('gate').hidden=true;$('msg').textContent='Unlocked. All ten timers and all 20 cards are ready.';drawStories();drawCard();document.querySelector('nav [aria-selected=true]').focus()
+}
+$('unlock').onclick=unlock;
+$('code').onkeydown=e=>{if(e.key==='Enter')unlock()};
+const tabs=['tt','tc','th'];
+function tab(i){tabs.forEach((id,j)=>{const t=$(id);t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;$(t.getAttribute('aria-controls')).hidden=i!==j})}
+tabs.forEach((id,i)=>{$(id).onclick=()=>tab(i);$(id).onkeydown=e=>{const n={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key];if(n!==undefined){tab(n);$(tabs[n]).focus()}}});
+let minutes=12,ms=720000,run=null,deadline=0;
+function time(){const v=Math.ceil(ms/1000);$('clock').textContent=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');$('pause').disabled=run===null;$('start').disabled=run!==null}
+function stop(){clearInterval(run);run=null}
+function tick(){if(run===null)return;ms=Math.max(0,deadline-Date.now());if(!ms){stop();if(!state.timed.includes(state.story))state.timed.push(state.story);save();drawStories();$('feedback').textContent="Time's up for Story "+(state.story+1)+"."}time()}
+function reset(){stop();ms=minutes*60000;time();$('feedback').textContent='';[...$('minutes').children].forEach(el=>active(el,Number(el.textContent)===minutes))}
+$('start').onclick=()=>{if(run!==null||(!state.open&&state.story!==0))return;if(!ms)ms=minutes*60000;deadline=Date.now()+ms;run=setInterval(tick,200);time();$('feedback').textContent='Timer running.'};
+$('pause').onclick=()=>{tick();if(ms){stop();time();$('feedback').textContent='Paused. Press Start to continue.'}};
+$('reset').onclick=reset;
+document.addEventListener('visibilitychange',tick);
+[5,10,12,15,20].forEach(n=>{let b=document.createElement('button');b.textContent=n;b.setAttribute('aria-label',n+' minutes');b.onclick=()=>{minutes=n;reset()};$('minutes').append(b)});
+function drawStories(){
+ $('number').textContent='Story '+(state.story+1)+' of 10';$('storyTitle').textContent=stories[state.story];$('timed').textContent=state.timed.length+' of 10 stories timed';
+ const done=state.read.includes(state.story);active($('read'),done);$('read').textContent=done?'Read ✓ · Undo':'Mark as read';
+ stories.forEach((title,i)=>{
+ let b=$('storyList').children[i];if(!b){b=document.createElement('button');$('storyList').append(b)}
+ const locked=i>0&&!state.open;const status=locked?'Locked':(state.read.includes(i)?'Read ✓':state.timed.includes(i)?'Timed':'12 min');
+ b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+title+'<small>'+status+'</small>';
+ b.setAttribute('aria-current',String(i===state.story));
+ b.onclick=()=>{if(locked){$("msg").textContent="Story "+(i+1)+" is locked.";$('code').focus();return}
+ if(state.story!==i){state.story=i;minutes=12;reset();save();drawStories()}
+ $('start').disabled?$('pause').focus():$('start').focus();$('now').scrollIntoView({block:'nearest'})}
+ })
+}
+$('read').onclick=()=>{toggle('read',state.story);drawStories()};
+function cardLocked(){return state.card>1&&!state.open}
+function drawCard(){
+ const i=state.card,n=Math.floor(i/2),locked=cardLocked(),used=state.used.includes(i);$('cardNo').textContent='Card '+(i+1)+' of 20';$('cardTitle').textContent='Story '+(n+1)+' — '+stories[n];
+ $('question').textContent=locked?'Locked':cards[i][0];$('reply').textContent=locked?'':cards[i][1];$('answer').hidden=true;$('reveal').textContent='Reveal';$('reveal').setAttribute('aria-expanded','false');$('reveal').disabled=locked;
+ $('cardHint').textContent=locked?$('hint').textContent:'';$('used').disabled=locked;$('used').textContent=used?'Used ✓ · Undo':'Mark as used';active($('used'),used);$('usedCount').textContent=state.used.length+' of 20 cards used'
+}
+$('reveal').onclick=()=>{if(cardLocked())return;const show=$('answer').hidden;$('answer').hidden=!show;$('reveal').setAttribute('aria-expanded',String(show));$('reveal').textContent=show?'Hide':'Reveal'};
+function move(i){state.card=(i+20)%20;save();drawCard()}
+$('prev').onclick=()=>move(state.card-1);$('next').onclick=()=>move(state.card+1);
+$('shuffle').onclick=()=>move(state.open?state.card+1+Math.floor(Math.random()*19):state.card===0?1:0);
+$('used').onclick=()=>{if(cardLocked())return;toggle('used',state.card);const used=state.used.includes(state.card);active($('used'),used);$('used').textContent=used?'Used ✓ · Undo':'Mark as used';$('usedCount').textContent=state.used.length+' of 20 cards used'};
+$('gate').hidden=state.open;tab(0);drawStories();reset();drawCard();
+</script>
+</body>
+</html>
