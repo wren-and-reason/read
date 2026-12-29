@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>The Skate Counter · READ · Volume 68</title>
+<style>
+:root{--paper:#F7F1E3;--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--rule:#c9b994;--line:#d6c8aa;--white:#fffcf4;--rust:#82441e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.5 Georgia,"Times New Roman",serif}
+main,header,footer{max-width:66rem;margin:auto;padding:0 clamp(.875rem,4vw,2.7rem)}
+header{text-align:center}
+.mast,.heading,.row,#gate,#minutes,nav{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.mast{color:var(--pine);border-bottom:1px solid var(--gold);padding:.9rem 0 .65rem;font-size:.94rem}
+.mast strong{font-size:.82rem;letter-spacing:.12em}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.13;color:var(--pine)}
+h1{font-size:clamp(2.1rem,5.5vw,3.7rem);letter-spacing:-.04em;margin:.3em 0 .1em}
+header p{max-width:31em;margin:0 auto;font-size:1.04rem}
+#lockarea{margin:1rem auto .9rem;padding:.85rem 1rem;background:var(--white);border-block:1px solid var(--rule)}
+#gate{justify-content:center;flex-wrap:wrap}
+label{font-weight:bold;color:var(--pine)}
+input,button{font:inherit;line-height:1.16;color:var(--pine);border:1px solid var(--rule);border-radius:.42rem;background:var(--white);min-height:48px;padding:.6rem .9rem;max-width:100%;min-width:0}
+button{cursor:pointer;touch-action:manipulation}
+button:hover:enabled{box-shadow:inset 0 0 0 2px var(--gold)}
+button:disabled{opacity:.67;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+input{width:7rem;text-align:center;letter-spacing:.24em;border-color:var(--green)}
+.primary,nav [aria-selected=true],button[aria-pressed=true]{background:var(--pine);color:var(--white);border-color:var(--pine)}
+#hint,#msg,#cardHint,#storage,.progress,.minor{font-size:1rem}
+#hint{flex-basis:100%;text-align:center;line-height:1.38}
+#msg,#cardHint,#storage{color:var(--rust);text-align:center;font-weight:bold}
+#msg:not(:empty),#cardHint:not(:empty){margin-top:.45rem}
+#gate[hidden]+#msg{margin:0;color:var(--pine)}
+#lockarea:has(#gate[hidden]):has(#msg:empty){display:none}
+nav{border-bottom:1px solid var(--pine);gap:0;margin-top:.6rem}
+nav button{border:0;flex:1 1 auto;background:none;border-radius:.48rem .48rem 0 0;padding:.55rem .3rem}
+.heading{margin:1.15rem 0 .85rem;flex-wrap:wrap;gap:.25rem}
+h2{font-size:1.6rem;letter-spacing:-.02em}
+.progress{color:var(--rust)}
+.grid{display:grid;gap:1.4rem;align-items:start;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+#now,.lace{border:1px solid var(--rule);background:var(--white);border-radius:.85rem;overflow:hidden;text-align:center;box-shadow:0 4px 0 #e9dfca}
+.dial{background:var(--pine);color:var(--white);padding:1.2rem .7rem 1rem;border-bottom:4px double var(--rule)}
+#number,#cardNo,.minor{font-variant-numeric:tabular-nums;letter-spacing:.045em}
+#number,#cardNo{display:flex;gap:.8rem;align-items:center;justify-content:center;font-size:1rem}
+#number:before,#number:after,#cardNo:before,#cardNo:after{content:"";width:2.6rem;height:4px;border-block:1px solid var(--rule)}
+#number{color:#f6d4a2}
+#storyTitle{color:var(--white);margin-top:.35rem;font-size:1.62rem}
+#clock{font-size:clamp(3.6rem,16vw,5.3rem);font-variant-numeric:tabular-nums;line-height:1.18}
+.controls,.lace{padding:1.1rem}
+#minutes,.row{margin:.65rem 0;gap:.45rem}
+#minutes button,.row button{flex:1;padding:.55rem .2rem}
+#minutes button{border-radius:2rem}
+#read,#used,#reveal{width:100%}
+#feedback:not(:empty){margin-top:.6rem;color:var(--rust)}
+#storyList{display:grid;gap:.35rem}
+#storyList button{display:grid;grid-template-columns:1.45em minmax(0,1fr) auto;align-items:center;text-align:left;gap:.32rem;padding:.78rem .6rem;line-height:1.35;border:0;border-radius:.2rem;border-bottom:1px solid var(--line);background:none}
+#storyList button[aria-current=true]{font-weight:bold;background:var(--white);box-shadow:inset 4px 0 var(--gold)}
+#storyList span:first-child,#storyList small{font-size:.92rem;color:var(--rust)}
+#storyList small{text-align:right}
+.lace,#how{max-width:40rem;margin:auto}
+.lace{padding:clamp(.95rem,3vw,2rem);border-top:5px solid var(--gold)}
+#cardNo{color:var(--rust)}
+#cardTitle{font-size:1.22rem;margin:.6rem 0 1.3rem}
+#question{font-size:1.55rem;line-height:1.35;margin:1rem auto 1.3rem}
+#answer,#how p{margin:1rem 0;text-align:left}
+#answer{border-left:3px solid var(--gold);padding:.35rem .9rem;background:var(--paper)}
+#how h2{margin-top:1.25rem}
+footer{margin:2rem auto 1.2rem;color:var(--green);text-align:center;font-size:.9rem}
+footer:before{display:block;content:"";border-top:1px solid var(--rule);margin-bottom:.9rem}
+@media(max-width:47rem){.grid{grid-template-columns:minmax(0,1fr)}.controls{padding:.85rem}.mast{font-size:.89rem}.mast strong{font-size:.76rem}.heading h2{font-size:1.39rem}#lockarea{padding:.75rem .3rem}#code{width:5.5rem}#unlock{padding:.6rem .7rem}#now{position:static}#hint{font-size:.96rem;max-width:28em}#storyList{gap:.1rem}}
+@media(max-width:24rem){.heading{display:block}.progress{margin-top:.18rem}.row button{font-size:1rem}.mast strong{letter-spacing:.06em}}
+@media(min-width:47.01rem){#now{position:sticky;top:1rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="mast"><strong>WREN &amp; REASON</strong><span>READ · Volume 68</span></div>
+<h1>The Skate Counter</h1>
+<p>A Reading Companion to <em>The Roller Rink on Route 6</em></p>
+</header>
+<main>
+<div id="lockarea"><div id="gate">
+<label for="code">Book code</label><input id="code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="hint msg"><button class="primary" id="unlock">Unlock</button>
+<p id="hint">Enter the book code printed in your copy to unlock all ten timers and all 20 cards.</p></div>
+<p id="msg" role="status" aria-live="polite"></p></div>
+<p id="storage" role="status"></p>
+<nav aria-label="Reading tools" role="tablist">
+<button role="tab" aria-controls="timers" aria-selected="true" id="tt">Timers</button>
+<button role="tab" aria-controls="cards" aria-selected="false" id="tc">Cards</button>
+<button role="tab" aria-controls="how" aria-selected="false" id="th">How to Use</button></nav>
+<section id="timers" role="tabpanel" aria-labelledby="tt">
+<div class="heading"><h2 id="timerTitle">10 Story Timers</h2><span id="timed" class="progress" aria-live="polite">0 of 10 stories timed</span></div>
+<div class="grid">
+<div id="now">
+<div class="dial"><div id="number">Story 1 of 10</div><h3 id="storyTitle" tabindex="-1">The Rental Wall</h3>
+<div id="clock" role="timer">12:00</div></div>
+<div class="controls">
+<div class="minor">Minutes · 12 recommended</div>
+<div id="minutes" role="group" aria-label="Set minutes"></div>
+<div class="row"><button id="start" class="primary">Start</button><button id="pause">Pause</button><button id="reset">Reset</button></div>
+<button id="read" aria-pressed="false">Mark as read</button>
+<div id="feedback" aria-live="polite" role="status"></div>
+</div></div>
+<div id="storyList" role="group" aria-label="Choose a story"></div>
+</div>
+</section>
+<section id="cards" role="tabpanel" aria-labelledby="tc" hidden>
+<div class="heading"><h2 id="cardsTitle">Skate Lace Cards</h2><span id="usedCount" class="progress" aria-live="polite">0 of 20 cards used</span></div>
+<article class="lace">
+<div aria-live="polite" aria-atomic="true"><div id="cardNo">Card 1 of 20</div>
+<h3 id="cardTitle"></h3><p id="question"></p></div>
+<button id="reveal" class="primary" aria-controls="answer" aria-expanded="false">Reveal</button>
+<div id="answer" aria-live="polite" hidden><p id="reply"></p></div>
+<p id="cardHint" role="status"></p>
+<div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<button id="used" aria-pressed="false">Mark as used</button>
+</article></section>
+<section id="how" role="tabpanel" tabindex="0" aria-labelledby="th" hidden>
+<h2>How to Use</h2>
+<p>Join the skaters for a few minutes at a time. The Skate Counter pairs a timer and two conversation cards with each of the ten stories in <em>The Roller Rink on Route 6</em>.</p>
+<p>Choose a story under Timers. Start with 12 minutes, or pick a length that suits you. Pause for a break and press Start to carry on. Reset returns to the time you chose. Switching stories resets the clock. A finished timer marks the story as read. You can also mark it yourself.</p>
+<p>In Cards, try a question on your own or share it with a friend. Reveal offers one way to answer. Mark the card as used when you’re ready to move on.</p>
+<p>The Story 1 timer and cards 1 and 2 are open to everyone. In your book, find <em>Your Reading Companion</em>. Scan the QR code to open this page, then enter the four-digit book code to unlock all ten timers and all 20 cards.</p>
+<p>A saved copy of this file works offline. Progress stays in this browser on this device. Clearing the browser’s site data clears your progress and unlock setting.</p>
+</section>
+</main>
+<footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+"use strict";
+const stories = ["The Rental Wall", "The First Lap", "The Disco Ball", "The Slow Turn", "The Half-Time Lights", "The Guard's Whistle", "The Snack Window", "The Opening Photograph", "The Neon on the Gravel", "The Door Left Open"];
+const cards = [["How would you pick Walt out of June’s pencil portrait if you could see only his shoes?", "Look for a bow as big as a butterfly on one shoe and an ordinary knot on the other. When a lace snapped in May, Walt used a long skate lace and doubled it back through the eyelets."], ["Why might Annie recognize June from a single penny beside Walt’s big bow?", "June and Annie once sorted through a jar at the store for four shiny pennies from 1967, the year June was born. Annie has two of them. June takes one of hers out of a new loafer and fastens it to the drawing with four little photo corners."], ["On the sisters’ first try at a lap, which detail of a passing blouse costs them another trip around?", "Evie notices the finish on a pink sleeve. Two petals overlap under a covered button, and soon Irene is talking about cutting the sleeve on the fold. Their sundaes depend on making a lap without talking shop."], ["If you joined Irene and Evie on the riverboat, which side would you pick for your first ride?", "Evie wants to see the man with a toaster on his dock. The other side offers a view of the islands, including a ball field where a boy in a canoe can make a little money selling balls back to the players."], ["What do a chicken pie and a piece of watermelon have to do with Cal’s request for floor music?", "They were on the menu the night Dot and Cal first tried the new maple floor while their father ate supper. He listened to the sounds they made on skates and asked for more of that floor music."], ["How does Dot play a duet with Cal from inside the record booth?", "Cal sets a skate down on the maple, leaving room for Dot to answer. She lays the microphone near the edge of the counter and plays her part with the heels of her hands. Soon the boys have picked up both parts."], ["What would you find if you got off Toby’s bus at the little red triangle on his map?", "That depends on the passenger. For Art it’s the lunchroom with the yellow chairs, for his wife it’s a place that sells colored glass, and for Toby it’s the boat dock."], ["How could Art tell that Toby was slowing down from his spot on the carpet?", "Look for the pale streak on one wheel. At first Art sees a ring, then separate flashes of white, and finally a mark he could touch with his finger."], ["Why does a little girl taking a bow at the padded rail make Hal laugh?", "She reminds him of Pete at the end of the dining room concert. Eddie played the recorder, but Pete figured he deserved a bow for thinking up the music."], ["What did Eddie tuck into an envelope for Vera and Hal’s night out, and how might they use it?", "Eddie sent a dollar and a note reminding them to leave a tip. By the time they’re skating backward and forward together, Vera has a use for it at the hamburger stand."], ["How did Florence try to skate for exactly a minute, and what put her seven seconds over?", "She sang her wedding song to herself. She usually stops a little way into the second verse, but this time she sang all the way through it."], ["Why does Ray write about six seconds on the brothers’ score card when he’s the one who hit sixty?", "The brothers used to run around the block in fifty-eight seconds and sixty-four. Tonight Ray takes sixty and Len takes fifty-four, so the gap is the same even though Len finishes first."], ["Which of Bea’s sound effects would you try first, the windshield wipers or the truck horn?", "For the wipers, rub two squares of sandpaper together a little slower on the way back. Bea gets her deep truck horn out of an empty paper cup. Which sound would give away the trip with your eyes closed?"], ["Why does it matter when Vivian opens an imaginary car door for Bea?", "As a girl, Bea sat under a tablecloth making sounds while her sister had the audience in view. Now Bea gets to drive, and two people at the snack window help with the weather."], ["Compare the back row in the newspaper with the one on the wall. Who has traded places?", "Frank finds his own face in the framed picture where Jean appears in the newspaper. They took turns with the camera, and each got a picture of the other."], ["Would you straighten Vivian’s instant picture of Jean and Frank or leave it just as it is?", "The lines are off by a quarter inch, but the hat is in midair between them. Even Frank, who once carried a little level for his camera, loves it that way."], ["Why does June’s father have an order for one ounce of a color with an unusually long name?", "Annie wants to paint a stone for June in the color of the gravel after skating. Her order is tucked behind his fishing license. What name would you give the glow outside the rink?"], ["How does June switch the light back on in her picture after the real neon goes out?", "She folds a red cinnamon wrapper together with a yellow butterscotch wrapper. A little twist of cellophane gives her father a handle to lift and lower over the drawing."], ["What gives away the contents of the yellow cake carrier before Kit even takes off the lid?", "Think of the way you would carry a cake. Kit has to hold this one out in front like a drum because there’s a heavy glass bowl of potato salad inside."], ["Why do Kit and Nell roll down the windows and sit in one car when they have two cars to drive home?", "The two of them used to talk all the way home and keep going in the driveway. With Kit in her own apartment, they’ve lost that little stretch of time. Now Kit has a question about pie."]];
+const key="wr_read_vol68_v1", $=id=>document.getElementById(id);
+const state={open:false,last:0,read:[],used:[],card:0};
+const valid=(n,limit)=>Number.isInteger(n)&&n>=0&&n<limit;
+const picks=(a,l)=>Array.isArray(a)?Array.from(new Set(a.filter(x=>valid(x,l)))):[];
+function warn(){$("storage").textContent="Storage is unavailable. Your progress lasts for this visit only."}
+try {
+ const saved=JSON.parse(localStorage.getItem(key)||"{}")||{};
+ state.open=saved.open===true;
+ const size=state.open?10:1;
+ state.last=valid(saved.last,size)?saved.last:0;
+ state.card=valid(saved.card,size*2)?saved.card:0;
+ state.read=picks(saved.read,size);state.used=picks(saved.used,2*size);
+} catch(e){warn()}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){warn()}}
+const tabs=["tt","tc","th"];
+function tab(n){tabs.forEach((id,i)=>{const b=$(id);b.setAttribute("aria-selected",String(i===n));b.tabIndex=i===n?0:-1;$(b.getAttribute("aria-controls")).hidden=i!==n})}
+tabs.forEach((id,i)=>{const b=$(id);b.onclick=()=>tab(i);b.onkeydown=e=>{const n=({ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2})[e.key];if(Number.isInteger(n)){tab(n);$(tabs[n]).focus()}}});
+function unlock(){
+ const entry=$("code").value;
+ $("code").value="";
+ if(entry.length!==4||![8-3,4-4,3+3,2*4].every((d,i)=>entry[i]===String(d))){
+ $("msg").textContent="That code didn't work. Check the four digits printed in your book.";
+ $("code").focus();return}
+ state.open=true;save();$("gate").hidden=true;
+ $("msg").textContent="Unlocked. All ten timers and all 20 cards are ready.";
+ renderStories();renderCard();$(tabs.find(id=>$(id).getAttribute("aria-selected")==="true")).focus();
+}
+$("unlock").onclick=unlock;
+$("code").onkeydown=e=>{if(e.key==="Enter")unlock()};
+function gate(){$("msg").textContent="This story is locked.";$("code").focus()}
+function toggle(list,i){let p=list.indexOf(i);if(p<0)list.push(i);else list.splice(p,1);save()}
+const presets=[5,10,12,15,20];
+let lengthMin=12,left=720000,end=0,handle=null;
+function display(){
+ const s=Math.ceil(left/1000);
+ $("clock").textContent=[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,"0")).join(":");
+ $("start").disabled=handle!==null;$("pause").disabled=handle===null;
+}
+function stop(){clearInterval(handle);handle=null}
+function tick(){
+ if(handle===null)return;
+ left=Math.max(0,end-Date.now());
+ if(!left){stop();if(!state.read.includes(state.last))toggle(state.read,state.last);
+ $("feedback").textContent="Time's up for Story "+(state.last+1)+".";renderStories()}
+ display();
+}
+function reset(m=lengthMin){
+ stop();lengthMin=m;left=m*60000;$("feedback").textContent="";
+ Array.from($("minutes").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(presets[i]===m)));display()
+}
+$("start").onclick=()=>{if(handle!==null||(!state.open&&state.last!==0))return;if(!left)reset();$("feedback").textContent="";end=Date.now()+left;handle=setInterval(tick,200);display()};
+$("pause").onclick=()=>{tick();if(handle!==null){stop();display();$("feedback").textContent="Paused."}};
+$("reset").onclick=()=>reset();
+document.addEventListener("visibilitychange",tick);
+presets.forEach(m=>{const b=document.createElement("button");b.textContent=String(m);b.setAttribute("aria-label",m+" minutes");b.onclick=()=>reset(m);$("minutes").append(b)});
+stories.forEach((title,i)=>{
+ const b=document.createElement("button");
+ const no=document.createElement("span"),name=document.createElement("span"),label=document.createElement("small");
+ no.textContent=String(i+1).padStart(2,"0");name.textContent=title;b.append(no,name,label);
+ b.onclick=()=>{
+ if(!state.open&&i>0){gate();return}
+ if(state.last!==i){state.last=i;save();reset(12);renderStories()}
+ $("storyTitle").focus();$("now").scrollIntoView({block:"nearest"});
+ };$("storyList").append(b);
+});
+function renderStories(){
+ $("number").textContent="Story "+(state.last+1)+" of 10";$("storyTitle").textContent=stories[state.last];
+ $("timed").textContent=state.read.length+" of 10 stories timed";
+ const read=state.read.includes(state.last);
+ $("read").textContent=read?"Read ✓ · Undo":"Mark as read";$("read").setAttribute("aria-pressed",String(read));
+ Array.from($("storyList").children).forEach((b,i)=>{
+ b.setAttribute("aria-current",String(i===state.last));
+ b.lastChild.textContent=i&&!state.open?"Locked":state.read.includes(i)?"Read ✓":"12 min";
+ })
+}
+$("read").onclick=()=>{toggle(state.read,state.last);renderStories();$("feedback").textContent=""};
+function renderUsage(){
+ const marked=state.used.includes(state.card);
+ $("used").setAttribute("aria-pressed",String(marked));
+ $("used").textContent=marked?"Used ✓ · Undo":"Mark as used";
+ $("usedCount").textContent=state.used.length+" of 20 cards used"
+}
+function renderCard(){
+ const n=state.card,i=Math.floor(n/2),locked=!state.open&&n>=2;
+ $("cardNo").textContent="Card "+(n+1)+" of 20";
+ $("cardTitle").textContent="Story "+(i+1)+" — "+stories[i];
+ $("answer").hidden=true;$("reveal").setAttribute("aria-expanded","false");$("reveal").textContent="Reveal";
+ $("question").textContent=locked?"Locked":cards[n][0];
+ $("reply").textContent=locked?"":cards[n][1];
+ $("reveal").disabled=$("used").disabled=locked;
+ $("cardHint").textContent=locked?$("hint").textContent:"";renderUsage()
+}
+function move(n){state.card=(n+20)%20;save();renderCard()}
+$("next").onclick=()=>move(state.card+1);
+$("prev").onclick=()=>move(state.card-1);
+$("shuffle").onclick=()=>move(state.open?state.card+1+Math.floor(Math.random()*19):state.card===0?1:0);
+$("used").onclick=()=>{if(state.open||state.card<2){toggle(state.used,state.card);renderUsage()}};
+$("reveal").onclick=()=>{if(!state.open&&state.card>1)return;const show=$("answer").hidden;$("answer").hidden=!show;
+ $("reveal").setAttribute("aria-expanded",String(show));$("reveal").textContent=show?"Hide":"Reveal"};
+$("gate").hidden=state.open;
+tab(0);reset();renderStories();renderCard();
+</script>
+</body>
+</html>
