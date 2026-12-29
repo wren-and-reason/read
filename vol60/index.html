@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>The Bee Yard · READ · Volume 60</title>
+<style>
+:root{--page:#F7F1E3;--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--rule:#c9b994;--line:#d6c8aa;--white:#fffcf4;--rust:#82441e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:1.125rem/1.5 Georgia,"Times New Roman",serif}
+main,header,footer{max-width:60rem;margin:auto;padding:0 1.2rem}
+header{text-align:center}
+.brand,nav,.row,.group,.summary,#minutes,#storyList button{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.brand{font-size:.91rem;letter-spacing:.04em;border-bottom:1px solid var(--rule);height:3.55rem;color:var(--pine)}
+.brand b{letter-spacing:.11em;font-size:.79rem}
+.brand span{white-space:nowrap}
+.bee{width:3.2rem;height:2.7rem;flex-shrink:0}
+h1,h2,h3,p{margin:0}h1,h2,h3{color:var(--pine);line-height:1.13}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);letter-spacing:-.04em;font-weight:normal;margin:.85rem 0 .14rem}
+header p{font-size:1.12rem;line-height:1.34}
+header p em{white-space:nowrap}
+h2{font-weight:normal;font-size:1.85rem;letter-spacing:-.025em}
+h3{font-size:1.67rem;margin:.22rem auto .6rem}
+button,input{font:inherit;min-height:48px;min-width:0;display:inline-block;border:1px solid var(--rule);border-radius:.46rem;color:var(--pine);padding:.4rem .8rem;background:var(--white);line-height:1.17}
+button{cursor:pointer;touch-action:manipulation}
+button:enabled:hover{border-color:var(--pine);background:#eee6d1}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.59;cursor:default}
+button:focus-visible,input:focus{outline:3px solid var(--rust);outline-offset:3px}
+button.main,button[aria-pressed=true],button[aria-selected=true]{font-weight:bold;border-color:var(--pine);background:var(--pine);color:var(--white)}
+button.main:hover,button[aria-pressed=true]:hover,button[aria-selected=true]:hover{background:var(--green)}
+#gate{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+#gate .row{flex:1 1 19rem}#gate label{white-space:nowrap;font-weight:bold;color:var(--pine)}
+#code{width:5rem;flex:auto;text-align:center;font-weight:bold;letter-spacing:.24em}
+#hint{flex:1 1 23rem;font-size:1.01rem;line-height:1.32}
+#lockarea{margin:1.25rem auto 1rem}#msg,#cardHint,#feedback,#storage{color:var(--rust);font-weight:600;text-align:center;font-size:1rem}
+#msg:not(:empty),#feedback:not(:empty),#storage:not(:empty),#cardHint:not(:empty){margin-top:.68rem}
+nav{gap:0;border:1px solid var(--green);border-radius:.6rem;background:var(--white)}
+nav button{flex:1;border:0;white-space:nowrap;padding:.35rem .22rem}
+nav button+button{border-left:1px solid var(--line);border-radius:0}
+nav button:first-child{border-radius:.46rem 0 0 .46rem}nav button:last-child{border-radius:0 .46rem .46rem 0}
+.summary{margin:1.5rem auto 1rem;flex-wrap:wrap;gap:.28rem}
+.summary p{font-size:1.02rem;color:var(--rust)}
+.sheet{background:var(--white);border:1px solid var(--line);border-radius:1rem;padding:1.55rem;text-align:center;box-shadow:0 .22rem .6rem #5135030d;min-width:0}
+.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:1.4rem;align-items:start}
+#number,#cardNo{font-size:1rem;letter-spacing:.07em;color:var(--rust);font-style:italic}
+#number:before,#number:after,#cardNo:before,#cardNo:after{content:"";display:inline-block;vertical-align:middle;width:2.1rem;height:1px;background:var(--rule);margin:0 .8rem}
+#clock{font-size:clamp(4.9rem,11vw,6rem);font-variant-numeric:tabular-nums;line-height:1.05;color:var(--pine);letter-spacing:-.04em}
+.bar{height:.32rem;border-radius:20px;background:#eae3d4;margin:1rem auto;overflow:hidden}
+#fill{background:var(--gold);height:100%}
+#minutes{margin:.3rem auto 1.1rem}
+#minutes button,.group button{flex:1;padding:.32rem .12rem}
+#minutes button{border-radius:2rem}
+#minutes button[aria-pressed=true]{background:var(--rust);border-color:var(--rust)}
+#read,#used{width:100%;margin-top:.75rem}
+#storyList{display:grid;gap:.5rem}
+#storyList button{width:100%;text-align:left;line-height:1.25;padding:.69rem .78rem}
+#storyList button[aria-current=true]{background:#e6eadc;border-color:var(--green);font-weight:bold}
+small,.unit{font-size:.94rem;color:var(--rust)}
+#cards .sheet,#how{max-width:42rem;margin:auto}
+#question{font-size:1.44rem;line-height:1.37;margin:1.2rem 0}
+#reveal{min-width:9rem}
+#answer{text-align:left;margin-top:1rem;border-left:3px solid var(--gold);padding:.75rem 1rem;background:var(--page)}
+#cards .group{border-top:1px solid var(--line);padding-top:1rem;margin-top:1.3rem}
+#how{margin-top:1.4rem;text-align:left}
+#how p{margin-top:1em}
+footer{font-size:.98rem;color:var(--green);margin:2rem auto;text-align:center}
+@media(max-width:47rem){main,header,footer{padding:0 .95rem}.layout{grid-template-columns:1fr;gap:1rem}.summary{display:block;margin:1.1rem auto .7rem}.summary p{margin-top:.22rem}.sheet{padding:1.1rem .95rem}#lockarea{margin:1rem 0}#gate{gap:.55rem}.brand{height:3.25rem}.brand b{font-size:.74rem;letter-spacing:.065em}header p em{display:block;white-space:normal}.bee{width:2.75rem}#now h3{font-size:1.54rem}.bar{margin:.75rem auto}#minutes{margin-bottom:.85rem}h2{font-size:1.68rem}}
+@media(max-width:22rem){.bee{display:none}.group,nav,.row{font-size:1rem}.group,.row{gap:.3rem}main,header{padding:0 .65rem}}
+header,main{container-type:inline-size}
+@container (max-width:18.6rem){
+ .brand{height:auto;justify-content:center;flex-wrap:wrap;padding:.6rem 0;gap:.1rem .8rem}
+ .brand b,.brand span{white-space:normal}
+ .bee{display:none}
+ #gate .row{display:grid;grid-template-columns:minmax(0,1fr) auto;flex-basis:100%;max-width:100%}
+ #gate label{grid-column:1/-1}
+ #code{width:100%;min-width:0;padding:.2rem;letter-spacing:.04em}
+ .group button,nav button,#minutes button{overflow-wrap:anywhere;white-space:normal}
+ nav button{align-self:stretch}
+ .sheet{padding:.85rem .53rem;overflow-wrap:anywhere}
+ #number:before,#number:after,#cardNo:before,#cardNo:after{display:none}
+ #clock{font-size:min(4.5rem,35cqw)}
+ .group{flex-wrap:wrap}
+ .group button{flex:1 1 4rem}
+ #cards .group button{flex-basis:5rem}
+ #reveal{min-width:0;max-width:100%}
+}
+@container (max-width:14.4rem){
+ nav,.group{display:grid;grid-template-columns:1fr}
+ nav button,.group button{width:100%;border:0;border-radius:.4rem!important}
+ .group button{border:1px solid var(--line)}
+ #gate .row{grid-template-columns:1fr}
+ #minutes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #storyList button{flex-wrap:wrap;overflow-wrap:anywhere}
+ header p,h1,h2{overflow-wrap:anywhere}
+}
+</style></head>
+<body>
+<header>
+<div class="brand"><b>WREN &amp; REASON</b>
+<svg class="bee" aria-hidden="true" viewBox="0 0 90 70" stroke="#163e35" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M42 31C23 3 8 7 7 19C6 34 28 37 42 31ZM48 31C67 3 82 7 83 19C84 34 62 37 48 31Z" fill="#fffcf4"/>
+<path d="M42 30 17 19m31 11 25-11M42 17Q40 8 34 6m14 11q2-9 8-11M34 38l-9 9m31-9 9 9M36 47l-5 11m23-11 5 11"/>
+<path d="M45 64Q23 44 38 27L45 25 52 27Q67 44 45 64" fill="#d99d45"/>
+<path d="M34 37Q45 42 56 37M35 47Q45 52 55 47M40 56Q45 59 50 56" stroke-width="5"/><circle cx="45" cy="22" r="8" fill="#163e35"/>
+</svg>
+<span>READ · Volume 60</span></div>
+<h1>The Bee Yard</h1>
+<p>A Reading Companion to <em>The Hives at Hollow Creek</em></p>
+</header>
+<main>
+<div id="lockarea">
+<div id="gate"><div class="row"><label for="code">Book code</label><input id="code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="hint msg"><button class="main" id="unlock">Unlock</button></div>
+<p id="hint">Enter the book code printed in your copy to unlock all ten timers and all 20 cards.</p></div>
+<p id="msg" role="status" aria-live="polite"></p><p id="storage" role="status"></p>
+</div>
+<nav aria-label="Reading tools" role="tablist"><button role="tab" id="tt" aria-controls="timers" aria-selected="true">Timers</button><button role="tab" id="tc" aria-controls="cards" aria-selected="false">Cards</button><button role="tab" id="th" aria-controls="how" aria-selected="false">How to Use</button></nav>
+<section role="tabpanel" id="timers" aria-labelledby="tt">
+<div class="summary"><h2 id="timerTitle">10 Story Timers</h2><p id="timed" aria-live="polite">0 of 10 stories timed</p></div>
+<div class="layout">
+<article id="now" class="sheet">
+<p id="number">Story 1 of 10</p><h3 id="storyTitle">The Painted Boxes</h3>
+<p id="clock" role="timer" aria-label="Time remaining">12:00</p>
+<div class="bar" aria-hidden="true"><div id="fill"></div></div>
+<div class="unit">Minutes · 12 suggested</div>
+<div id="minutes" role="group" aria-label="Minutes"></div>
+<div class="group"><button class="main" id="start">Start</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button></div>
+<button id="read" aria-pressed="false">Mark as read</button>
+<p id="feedback" role="status" aria-live="polite"></p>
+</article>
+<div id="storyList" role="group" aria-label="Choose a story"></div>
+</div></section>
+<section role="tabpanel" id="cards" aria-labelledby="tc" hidden>
+<div class="summary"><h2 id="cardsTitle">Honeycomb Cards</h2><p id="usedCount" aria-live="polite">0 of 20 cards used</p></div>
+<article class="sheet">
+<div aria-live="polite"><p id="cardNo"></p><h3 id="cardTitle"></h3><p id="question"></p></div>
+<button id="reveal" class="main" aria-expanded="false" aria-controls="answer">Reveal</button>
+<div id="answer" hidden><p id="reply"></p></div>
+<div class="group"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<button id="used" aria-pressed="false">Mark as used</button><p id="cardHint" aria-live="polite"></p>
+</article></section>
+<section role="tabpanel" class="sheet" id="how" aria-labelledby="th" hidden><h2>How to Use</h2>
+<p>Open <em>The Hives at Hollow Creek</em> to any one of its ten stories. Choose the matching title under Timers. Try twelve minutes, or pick a different length and press Start. Switching stories resets the clock.</p>
+<p>Pause for a break or reset to begin again. When time is up, the story gets a check mark. You can also mark it as read yourself, or undo the mark.</p>
+<p>Each story has two Honeycomb Cards. Take a moment with a question, alone or with a friend. Choose Reveal for one possible answer, then mark the card as used if you like.</p>
+<p>Story 1 and the first two cards are open to everyone. The QR code on the book’s <em>Your Reading Companion</em> page takes you here. Enter the four-digit book code from that page to open all ten timers and all 20 cards.</p>
+<p>A saved copy works offline. Your place, check marks and unlock status stay in this browser on this device. If storage is turned off, they last only until you close or reload the page.</p>
+</section>
+</main>
+<footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+"use strict";
+const stories = ["The Painted Boxes", "The Smoker", "The Frame Held to the Light", "The Extractor on the Porch", "The Swarm on the Branch", "The Jar Next Door", "Over the Fence", "The Queen in the Corner", "Straw Around the Hives", "First Flight of Spring"];
+const cards = [["How could selling a black stove make a white beehive disappear from the window at Duff’s?", "Picture Ed rolling a white kitchen cabinet into the space the stove left behind. From the sidewalk, Nell’s white paint blended right into the enamel."], ["Which little detail would you keep in Nell’s painting, the green under the handhold or the dent in the lid?", "The grass lends the hive a little green. The dent starts as a buckle in Nell’s paper, and Walt recognizes the mark his wheelbarrow made."], ["What did the tip of Walt’s hat mean to Nell? What did he mean by it when Pearl was down at the creek?", "Nell had been told to give the bees a little smoke at that signal. Walt was saying good morning to the cow."], ["Louise knew something about the way Walt picked out tomatoes. How did that come in handy in the bee yard?", "When his hand went around in a circle, Walt was making up his mind. That gave Louise a minute to put the wagon where she wanted it."], ["What could Nell see through the gap between the comb and the wood? Which part did she save for Walt?", "A freight train went by on the ridge. Walt got a look at the caboose and a fellow waving his cap."], ["How did Nell get several shades of honey out of one scrap of mustard linen?", "She pinched the cloth into pleats so the light came through in different ways. Picture walking around Louise’s kitchen table before dawn to see the effect."], ["What noise would you have asked Doris Pike to record on the porch?", "Listen for the drop in pitch as Nell lets go of the crank. Doris also catches the ring of jars touching down and a dog out by the road."], ["How can Nell pick out her own jar in that long row on the folding table?", "Walt has put aside a jar with a bubble in the glass. Behind the honey it looks like a silver fish, and a turn of the jar can make it swim the other way."], ["How does a cardboard carton with Nell’s name on it end up in the apple orchard?", "Flora saved a box for Nell’s straw sailor. Nell still has the long dress box she took the hat home in, so Walt can use the new one for the swarm."], ["Would you have taken the cherries off Nell’s hat or left every bunch in place?", "The cherries are what drew Nell to the hat in the first place. When she finally wears it to church, Flora ends up taking orders for more."], ["What has each neighbor been giving up for nine years when they share a loaf of bread?", "Nell longs for the high heel with its brown curl. Walt would much prefer the soft end, and each has been giving the other the wrong half."], ["Which would you like to see up close, the lid on Nell’s honey jar or the bottom of her blue cup?", "Louise sews a tiny copy of Walt’s bee hat, right down to the netting. The cup has a painted boat that comes into view as Walt drinks his coffee."], ["What makes a bee a player for the Oranges or the Yellows in June and Kit’s game?", "Watch what the bees carry on their hind legs. The children call the bundles of pollen pants, and the color decides which team gets the run."], ["What would you use to make a big crowd cheer from behind a line of wash?", "Kit shakes dry peas in a pie tin. Nell thinks the trick works best from a little distance. Try to picture how different it sounds from the other side of the sheets."], ["What finally catches Nell’s eye as she looks for the queen on the second side of the frame?", "She draws her head back just enough to see the whole pattern. A little opening in the crowd keeps moving, and she follows it to the lower right corner."], ["Why does a dinner fork in an empty basket send Nell straight to Walt’s kitchen?", "Walt has described the pleasure of sitting down while someone else fries the squash and serves it over his shoulder. Nell takes the fork as an invitation. Which seat would you want for the first round?"], ["What tells Nell that Walt has passed by while she was down in the meadow?", "The stars on the toe of his boot have left a print right across one of her own tracks. The new trail leads past the shed toward his kitchen."], ["How many men might Nell and Walt have been waving to from their straw seats?", "Walt has seen six red shirts in different sizes at the station. All fall the two neighbors have been looking for one familiar shirt, and the men on the train have a name for them, too."], ["Which detail lets Nell pick up the little bee’s flight again after the sunlight catches her wings?", "Follow Walt’s finger toward the fence. Against the dark boards, Nell catches sight of the bee again. A moment later she hears the buzz just above her shoulder."], ["What would you send through Nell and Walt’s new gate first, and why?", "Nell has hot gravy in mind. Walt has measured her wheelbarrow handles and has plans for six loads of good black dirt. Think of a trip you make often that could use a shortcut."]];
+const key="wr_read_vol60_v1";
+const $=id=>document.getElementById(id);
+const state={open:false,last:0,read:[],used:[]};
+function store(){
+ try{localStorage.setItem(key,JSON.stringify(state))}
+ catch{$("storage").textContent="Storage is off. Your marks will last for this visit only."}
+}
+function valid(a,n){return Array.isArray(a)?[...new Set(a.filter(i=>Number.isInteger(i)&&i>=0&&i<n))]:[]}
+try{
+ const s=JSON.parse(localStorage.getItem(key))||{};
+ state.open=s.open===true;
+ state.last=state.open&&valid([s.last],10).length?s.last:0;
+ state.read=valid(s.read,state.open?10:1);
+ state.used=valid(s.used,state.open?20:2);
+}catch{store()}
+const tabs=["tt","tc","th"];
+function tab(id){for(const t of tabs){
+ const button=$(t), selected=t===id;
+ button.setAttribute("aria-selected",String(selected));button.tabIndex=selected?0:-1;
+ $(button.getAttribute("aria-controls")).hidden=!selected;
+}}
+tabs.forEach((id,i)=>{
+ $(id).onclick=()=>tab(id);
+ $(id).onkeydown=e=>{const j={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key];if(j!==undefined){tab(tabs[j]);$(tabs[j]).focus()}};
+});
+function unlock(){
+ const entry=$("code").value;
+ $("code").value="";
+ if(entry.length!==4||![10-5,4-4,3*2,1-1].every((d,i)=>entry[i]===String(d))){
+ $("msg").textContent="That code didn't work. Check the four digits printed in your book.";
+ $("code").focus();return;
+ }
+ state.open=true;store();$("gate").hidden=true;
+ $("msg").textContent="Unlocked. All ten timers and all 20 cards are ready.";
+ renderList();renderCard();document.querySelector('[aria-selected="true"]').focus()
+}
+$("unlock").onclick=unlock;
+$("code").onkeydown=e=>{if(e.key==="Enter")unlock()};
+$("code").oninput=()=>{$("msg").textContent=""};
+$("gate").hidden=state.open;
+const lengths=[5,10,12,15,20];
+let minutes=12,left=720000,deadline=0,job=null,index=0;
+function paint(){
+ const sec=Math.ceil(left/1000);
+ $("clock").textContent=[Math.floor(sec/60),sec%60].map(n=>String(n).padStart(2,"0")).join(":");
+ $("fill").style.width=(left/(minutes*600))+"%";
+ $("start").disabled=job!==null;$("pause").disabled=job===null;
+}
+function stop(){if(job!==null)clearInterval(job);job=null}
+function reset(){
+ stop();left=minutes*60000;$("feedback").textContent="";
+ [...$("minutes").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(lengths[i]===minutes)));
+ paint()
+}
+function tick(){
+ if(job===null)return;
+ left=Math.max(0,deadline-Date.now());
+ if(left===0){
+ stop();if(!state.read.includes(state.last))state.read.push(state.last);
+ store();renderList();$("feedback").textContent="Time's up for Story "+(state.last+1)+"."
+ }
+ paint()
+}
+$("start").onclick=()=>{
+ if(job!==null||(!state.open&&state.last>0))return;
+ if(left===0)reset();
+ deadline=Date.now()+left;job=setInterval(tick,200);$("feedback").textContent="";paint()
+};
+document.addEventListener("visibilitychange",tick);
+$("pause").onclick=()=>{tick();stop();paint()};
+$("reset").onclick=reset;
+function toggle(list,n){const k=list.indexOf(n);if(k<0)list.push(n);else list.splice(k,1);store()}
+$("read").onclick=()=>{toggle(state.read,state.last);renderList()};
+for(const m of lengths){
+ const b=document.createElement("button");b.textContent=m;b.setAttribute("aria-label",m+" minutes");
+ b.onclick=()=>{minutes=m;reset()};$("minutes").appendChild(b)
+}
+stories.forEach((title,i)=>{
+ const b=document.createElement("button"),label=document.createElement("span"),mark=document.createElement("small");
+ label.textContent=(i+1)+". "+title;b.append(label,mark);
+ b.onclick=()=>{
+ if(!state.open&&i>0){$("msg").textContent=$("hint").textContent;$("code").focus();return}
+ if(i!==state.last){state.last=i;minutes=12;reset();renderList();store()}
+ $("storyTitle").tabIndex=-1;$("storyTitle").focus();$("now").scrollIntoView({block:"nearest"})
+ };
+ $("storyList").append(b)
+});
+function renderList(){
+ $("number").textContent="Story "+(state.last+1)+" of 10";$("storyTitle").textContent=stories[state.last];
+ $("timed").textContent=state.read.length+" of 10 stories timed";
+ const done=state.read.includes(state.last);$("read").textContent=done?"Read ✓ · Undo":"Mark as read";
+ $("read").setAttribute("aria-pressed",String(done));
+ [...$("storyList").children].forEach((b,i)=>{
+ b.setAttribute("aria-current",String(state.last===i));
+ b.lastChild.textContent=!state.open&&i>0?"Locked":state.read.includes(i)?"Read ✓":"12 min"
+ })
+}
+function renderCard(){
+ const locked=!state.open&&index>=2,story=Math.floor(index/2),used=state.used.includes(index);
+ $("cardNo").textContent="Card "+(index+1)+" of 20";
+ $("cardTitle").textContent="Story "+(story+1)+" — "+stories[story];
+ $("question").textContent=locked?"Locked":cards[index][0];
+ $("answer").hidden=true;$("reply").textContent=locked?"":cards[index][1];
+ $("reveal").setAttribute("aria-expanded","false");$("reveal").textContent="Reveal";
+ $("usedCount").textContent=state.used.length+" of 20 cards used";
+ $("used").setAttribute("aria-pressed",String(used));
+ $("used").textContent=used?"Used ✓ · Undo":"Mark as used";
+ $("reveal").disabled=locked;$("used").disabled=locked;
+ $("cardHint").textContent=locked?$("hint").textContent:state.open?"":"Cards 1 and 2 are open. The next 18 need the book code."
+}
+$("reveal").onclick=()=>{
+ $("answer").hidden=!$("answer").hidden;$("reveal").textContent=$("answer").hidden?"Reveal":"Hide";
+ $("reveal").setAttribute("aria-expanded",String(!$("answer").hidden))
+};
+$("prev").onclick=()=>{index=(index+19)%20;renderCard()};
+$("next").onclick=()=>{index=(index+1)%20;renderCard()};
+$("shuffle").onclick=()=>{const n=state.open?20:2;index=(index+1+Math.floor(Math.random()*(n-1)))%n;renderCard()};
+$("used").onclick=()=>{if(state.open||index<2){toggle(state.used,index);renderCard()}};
+tab("tt");renderList();reset();renderCard()
+</script>
+</body></html>
