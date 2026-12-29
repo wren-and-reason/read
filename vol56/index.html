@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>The Porch Swing · READ Volume 56</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#F7F1E3;--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--edge:#c9b994;--line:#d6c8aa;--white:#fffcf4;--rust:#82441e}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.5 Georgia,"Times New Roman",serif}
+main,header,footer{width:min(94%,53rem);margin:auto}
+header{text-align:center;color:var(--pine)}
+.brand,.summary,#gate,.tabrow,.row,#minutes,.codebar{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.brand{border-bottom:1px solid var(--edge);padding:1.1rem 0 .7rem;font-size:1rem}
+.brand strong,.label{letter-spacing:.09em;font:bold .83rem/1.4 Arial,sans-serif}
+.brand strong{letter-spacing:.13em}
+.mast{display:flex;align-items:center;justify-content:center;gap:1.3rem}
+.mast svg{width:5.6rem;align-self:start;color:var(--rust);flex-shrink:0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,6vw,3.65rem);font-weight:500;letter-spacing:-.035em;line-height:1.12;margin:1rem 0 .4rem}
+h2,h3{color:var(--pine);line-height:1.2;font-weight:500}
+h2{font-size:1.85rem}h3{font-size:1.6rem}
+.sub{margin:0 auto 1.1rem;line-height:1.35;color:var(--ink)}
+#gate{background:#efe6cf;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:.85rem 1rem;gap:1.3rem;text-align:left}
+#hint{font-size:1rem;line-height:1.4}
+.codebar{flex-shrink:0}
+input,button{font:inherit;color:var(--pine);min-height:48px;border:1px solid var(--edge);border-radius:.42rem;background:var(--white);padding:.52rem .9rem;line-height:1.2}
+input{width:6rem;text-align:center;letter-spacing:.22em}
+button{cursor:pointer;touch-action:manipulation}
+button:hover:not(:disabled){border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+button:disabled{cursor:default;background:#f4efe3;color:#635f54}
+button.primary,button[aria-pressed=true],button[aria-selected=true]{background:var(--pine);color:var(--white);border-color:var(--pine)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+#msg,#feedback,#cardHint,#storage{text-align:center;color:var(--rust);font-weight:bold}
+#msg:not(:empty),#feedback:not(:empty),#cardHint:not(:empty),#storage:not(:empty){margin:.7rem auto}
+.tabrow{margin:1rem auto 1.2rem;gap:.3rem;background:#e9e0ca;border-radius:.65rem;padding:.24rem}
+.tabrow button{background:transparent;border-color:transparent;flex:1;padding:.4rem .2rem;white-space:nowrap}
+.tabrow button[aria-selected=true]{background:var(--pine)}
+.summary{margin:0 0 1rem;flex-wrap:wrap}
+.summary p{font-size:1rem;color:var(--rust)}
+.label{color:var(--rust)}
+.board{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.panel{background:var(--white);border:1px solid var(--edge);border-radius:.65rem;padding:1.5rem;text-align:center;box-shadow:0 4px 0 #b89a6322}
+#now{padding:1.4rem 1rem}
+#storyTitle,#cardTitle{margin:.55rem auto .35rem;text-wrap:balance}
+#clock{font-size:clamp(4rem,15vw,6rem);line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.045em;color:var(--pine)}
+.caption{font-size:1rem;margin:0 auto .6rem;color:var(--rust)}
+.row,#minutes{gap:.4rem;margin:.75rem auto;justify-content:center}
+.row button,#minutes button{flex:1;min-width:0;padding:.45rem .22rem}
+#read,#used{width:100%}
+#storyList{display:grid;gap:.48rem}
+#storyList button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:.6rem;padding:.8rem;font-size:1.06rem}
+#storyList button[aria-current=true]{border:2px solid var(--green);background:#e6eddf}
+#storyList small{font:normal .85rem Arial,sans-serif;color:var(--rust)}
+#storyList span{flex:1}
+#storyList b{color:var(--rust);font-size:.98rem}
+#cards .panel,#how{max-width:39rem;margin:auto}
+#question{font-size:1.47rem;line-height:1.4;margin:1.2rem auto}
+#reveal{min-width:50%}
+#reply{margin-top:1.1rem;padding:1rem;background:var(--paper);border-left:3px solid var(--gold);text-align:left}
+#how{text-align:left}
+#how p{margin-top:1rem}
+footer{margin:2rem auto;padding:1.2rem 0 2rem;text-align:center;border-top:1px solid var(--edge);font-size:.98rem;color:var(--pine)}
+@media(max-width:45rem){
+.board{display:block}#storyList{margin-top:1.4rem}
+#gate{flex-direction:column;padding:.75rem;align-items:stretch;gap:.65rem}
+.codebar{justify-content:center}.brand{font-size:.94rem}.brand strong{font-size:.76rem}
+.mast{gap:.6rem}.mast svg{width:3.65rem}.sub{font-size:1rem;max-width:21rem}
+h2{font-size:1.45rem}h3{font-size:1.4rem}
+.summary{justify-content:center;gap:.18rem .8rem}.summary p{font-size:.98rem}
+.codebar input{width:5rem;padding:.3rem}.codebar button{padding:.5rem .7rem}
+.panel{padding:1rem .8rem}#now{padding:1rem .75rem}
+.tabrow{margin:.85rem auto}.tabrow button{font-size:1.04rem}
+}
+@media(max-width:22.4rem){.mast svg{display:none}.codebar{flex-wrap:wrap}.row button{font-size:1rem}h1{font-size:1.9rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><strong>WREN &amp; REASON</strong><span>READ · Volume 56</span></div>
+<div class="mast">
+<svg viewBox="0 0 90 82" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M18 0v34L9 60m9-26 6 23M72 0v34l9 26m-9-26-6 23M16 40q29-5 58 0v16H16Z" fill="#efe0bc"/>
+<path d="M21 44q24-4 48 0M21 50q24-4 48 0M8 59l8-3h58l8 3v6H8zM8 60h74M7 51h11M72 51h11M13 52v7M77 52v7M14 31h7m48 0h7M26 73q19 5 38 0"/>
+</svg>
+<h1>The Porch Swing</h1>
+</div>
+<p class="sub">A Reading Companion to <em>The Porch Swing at Maple Street</em></p>
+</header>
+<main>
+<div id="lockarea">
+<div id="gate">
+<div class="codebar"><label for="code">Book code</label><input id="code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="hint msg"><button id="unlock" class="primary">Unlock</button></div>
+<p id="hint">Enter the book code printed in your copy to unlock all ten timers and all 20 cards.</p>
+</div>
+<p id="msg" role="status" aria-live="polite"></p><p id="storage" role="status"></p>
+</div>
+<div class="tabrow" role="tablist" aria-label="Reading tools">
+<button id="tt" role="tab" aria-controls="timers" aria-selected="true">Timers</button>
+<button id="tc" role="tab" aria-controls="cards" aria-selected="false">Cards</button>
+<button id="th" role="tab" aria-controls="how" aria-selected="false">How to Use</button>
+</div>
+<section id="timers" role="tabpanel" aria-labelledby="tt">
+<div class="summary"><h2 id="timerTitle">10 Story Timers</h2><p id="timed" aria-live="polite">0 of 10 stories timed</p></div>
+<div class="board">
+<article id="now" class="panel">
+<p class="label" id="number">Story 1 of 10</p>
+<h3 id="storyTitle" tabindex="-1"></h3>
+<div id="clock" role="timer" aria-label="Time remaining" aria-live="off">12:00</div>
+<p class="caption">Minutes · 12 recommended</p>
+<div id="minutes" role="group" aria-label="Set minutes"></div>
+<div class="row"><button class="primary" id="start">Start</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button></div>
+<button id="read" aria-pressed="false">Mark as read</button><p id="feedback" aria-live="polite" role="status"></p>
+</article>
+<div id="storyList" role="group" aria-label="Choose a story"></div>
+</div></section>
+<section id="cards" role="tabpanel" aria-labelledby="tc" hidden>
+<div class="summary"><h2 id="cardsTitle">Lemonade Cards</h2><p id="usedCount" aria-live="polite">0 of 20 cards used</p></div>
+<article class="panel">
+<p class="label" id="cardNo">Card 1 of 20</p><h3 id="cardTitle"></h3>
+<p id="question" aria-live="polite" aria-atomic="true"></p><p id="cardHint" role="status"></p>
+<button class="primary" id="reveal" aria-controls="answer" aria-expanded="false">Reveal</button>
+<div id="answer" hidden><p id="reply" aria-live="polite"></p></div>
+<div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<button id="used" aria-pressed="false">Mark as used</button>
+</article></section>
+<section id="how" class="panel" role="tabpanel" aria-labelledby="th" hidden>
+<h2>How to Use</h2>
+<p>Choose one of the ten stories in <em>The Porch Swing at Maple Street</em>. Under Timers, pick its title and press Start. Allow twelve minutes to begin, or choose another length. Pause whenever you like.</p>
+<p>When the clock reaches zero, the story counts as timed. Keep reading at your own pace. Mark as read when you finish. Reset starts the clock over without changing your reading record.</p>
+<p>Under Cards, use Next or Previous to find the two Lemonade Cards for your story. Take a moment to think or share a thought with a friend. Reveal opens a suggestion. Mark as used keeps your place.</p>
+<p>The first timer and the first two cards are open. Find the QR image and four-digit book code on the Your Reading Companion page of your book. Enter the code above to open all ten timers and all twenty cards.</p>
+<p>A saved copy of this page works offline. Your place and progress stay only in this browser on this device. Clearing browser data clears your record.</p>
+</section>
+</main>
+<footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+"use strict";
+const stories = ["The Swing Ropes Are Replaced","The Neighbor Who Stops at the Steps","The Glass of Lemonade on the Rail","The Radio Through the Screen Door","The Fireflies Over the Lawn","The Porch Light and the Moths","The Story of the Swing","The Crickets on the Walk","The Last Evening in August","The Swing Keeps Rocking"];
+const cards = [["What had Nell been using as a footrest, and how does Sam make it unnecessary?","A thick mail-order catalog had been doing the job. Sam brings the front of the swing down from twenty inches to seventeen so Nell can rest her stocking heels on the boards."],["You’ve paid Sam a nickel for a show. At what point do you find out you’re in it?","He opens the screen door with a flourish and waits. The lady is supposed to come out carrying the newspaper, and Nell has to go inside to get it."],["Which little gift is waiting for June when she stops at the steps on her way back from the mailbox?","Look in the toe of Nell’s shoe. There’s a choice pea pod waiting for June, who asks if she can eat her wages."],["June goes home and comes straight back. How would you settle the sisters’ bet about the corn?","June reports the whole affair, including the second visit. Her sister awards all forty-eight ears and has a question about a visit of her own."],["Where would you put the lemonade if you wanted company but felt all talked out?","The porch rail is the place for a quiet visit. Put the glass on the table if you feel like talking."],["What could you draw around two damp circles on a grocery sack?","Nell and June turn the rings into bicycle wheels. Try picturing the same circles as a pair of spectacles or the eyes of an owl."],["What might help you remember which hand goes where in a waltz?","Nell gives June a little white bow on her left wrist. It helps June tell which foot to move first. Before long she’s ready to try without it."],["What can June’s aunt see through the geraniums once June takes the lead?","She gets a good look at Nell dancing with Sam’s hat. Think about how much of the room you get to see when somebody else is doing the steering."],["How does Kit know exactly where each customer should sit for the evening show?","She matches half a playing card to its mate on the steps. The little teeth along the cut edge come from pinking shears."],["Who shows the usher to her seat, and what does he use?","Eddie has their father’s silver flashlight. He lights the way for Kit and gives her time to settle beside him for the fireflies."],["Which part of the moth would you borrow for Bea’s blouse?","Look for the two bands across the wings. The lines give Bea and Nell an idea for the trim on a pair of pockets."],["What belongs in Bea’s book that might never go into a record of gas and oil?","For a start, there’s a house crossing the river on a barge. Think of a sight from a trip that you’d want to keep on paper."],["How would you put a price on the swing if you had to reckon in sewing?","Nell’s old photograph gives you a measure. Nine navy skirts and alterations paid for the swing and the freight, with a quarter to spare."],["Which part of Kit’s picture gives away the fact that the swing was moving?","Look all the way down at the bottom of the print. June thought they were sitting still, but all four feet came out a little blurry."],["If you were playing a cricket, what would you do with a comb, a playing card and a shoe box?","Sam holds the box against his shirt and uses it to carry the sound. He draws the card across the comb and gets an answer from the grass."],["Which part of the train would you rather play, the whistle or the steam?","Sam has made a maple whistle, and Eddie can do several kinds of steam. Listen to the train fade away as Eddie heads for the pantry."],["What do Frances and June say to each other with the toes of their shoes?","Watch for the moment when peach pie comes up. As girls in church, they used that touch to say there was something worth seeing."],["Which of the six porch lights would you want to see come on last if you were June?","Nell has a key for the ferns. She uses it to give June the pleasure of coming home to her own light from the far end of the block."],["What discovery makes Kit move the audience off the steps?","From down there you can miss nearly the whole performance below the waist. The new seats give everybody a good look at the actors’ feet."],["Which member of the audience supplies the ending to the newspaper act?","Four shoe soles carry a request to turn the page. Eddie reaches up and does exactly that, without a rehearsal."]];
+const key="wr_read_vol56_v1";
+const el=id=>document.getElementById(id);
+const say=(id,t)=>el(id).textContent=t;
+const notice=()=>say("storage","This browser can keep your progress only until you close or reload this page.");
+let old={};
+try{old=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{notice()}
+const valid=(x,n)=>Array.isArray(x)?[...new Set(x.filter(i=>Number.isInteger(i)&&i>=0&&i<n))]:[];
+const state={open:old.open===true,last:old.open===true&&Number.isInteger(old.last)&&old.last>=0&&old.last<10?old.last:0,timed:valid(old.timed,10),read:valid(old.read,10),used:valid(old.used,20)};
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{notice()}}
+function flip(a,n){const i=a.indexOf(n);if(i<0)a.push(n);else a.splice(i,1);save()}
+function toggle(id,yes,on,off){el(id).setAttribute("aria-pressed",String(yes));say(id,yes?on:off)}
+const hint=el("hint").textContent;
+function promptCode(){say("msg","This choice is locked.");el("code").focus()}
+function unlock(){
+ const entry=el("code").value;
+ el("code").value="";
+ if(entry.length!==4||![10-5,2-2,2+3,3*2].every((d,i)=>entry[i]===String(d))){
+ say("msg","That code didn't work. Check the four digits printed in your book.");el("code").focus();return;
+ }
+ state.open=true;save();el("gate").hidden=true;
+ say("msg","Unlocked. All ten timers and all 20 cards are ready.");drawList();showCard();
+ document.querySelector('[aria-selected="true"]').focus();
+}
+el("code").oninput=()=>{el("code").value=el("code").value.replace(/[^0-9]/g,"").slice(0,4)};
+el("code").onkeydown=e=>{if(e.key==="Enter")unlock()};
+el("unlock").onclick=unlock;
+const tabs=["tt","tc","th"];
+function tab(id){for(const t of tabs){const b=el(t);b.setAttribute("aria-selected",String(id===t));b.tabIndex=id===t?0:-1;el(b.getAttribute("aria-controls")).hidden=id!==t}}
+tabs.forEach((id,i)=>{el(id).onclick=()=>tab(id);el(id).onkeydown=e=>{
+ const next={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key];
+ if(next!==undefined){tab(tabs[next]);el(tabs[next]).focus()}
+}});
+let minutes=12,remain=720000,end=0,job=null,index=0;
+function drawList(){
+ say("number","Story "+(state.last+1)+" of 10");say("storyTitle",stories[state.last]);
+ say("timed",state.timed.length+" of 10 stories timed");
+ toggle("read",state.read.includes(state.last),"Read ✓ · Undo","Mark as read");
+ el("storyList").replaceChildren();
+ stories.forEach((title,i)=>{
+ const b=document.createElement("button");
+ b.setAttribute("aria-current",String(i===state.last));
+ const label=!state.open&&i?"Locked":state.read.includes(i)?"Read ✓":state.timed.includes(i)?"Timed":"";
+ for(let [tag,txt] of [["b",String(i+1).padStart(2,"0")],["span",title],["small",label]]){
+ let node=document.createElement(tag);node.textContent=txt;b.append(node)}
+ b.onclick=()=>{
+ if(!state.open&&i){promptCode();return}
+ if(state.last!==i){state.last=i;save();reset(12);drawList()}
+ el("storyTitle").focus();el("now").scrollIntoView({block:"nearest"});
+ };el("storyList").append(b)
+ })
+}
+function display(){
+ let sec=Math.ceil(remain/1000);
+ say("clock",String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"));
+ el("start").disabled=job!==null;el("pause").disabled=job===null
+}
+function stop(){clearInterval(job);job=null}
+function tick(){
+ if(job===null)return;
+ remain=Math.max(0,end-Date.now());
+ if(!remain){
+ stop();if(!state.timed.includes(state.last))state.timed.push(state.last);save();
+ say("feedback","Time's up for Story "+(state.last+1)+".");drawList()
+ }
+ display()
+}
+function reset(m){
+ stop();minutes=m;remain=m*60000;say("feedback","");
+ for(const b of el("minutes").children)b.setAttribute("aria-pressed",String(Number(b.textContent)===m));
+ display()
+}
+for(let n of [5,10,12,15,20]){
+ let b=document.createElement("button");b.textContent=n;b.setAttribute("aria-label",n+" minutes");b.onclick=()=>reset(n);el("minutes").append(b)
+}
+el("start").onclick=()=>{
+ if(job!==null||(!state.open&&state.last>0))return;
+ if(!remain)remain=minutes*60000;
+ end=Date.now()+remain;job=setInterval(tick,200);display();say("feedback","Timer running.")
+};
+el("pause").onclick=()=>{tick();stop();display();if(remain)say("feedback","Paused.")};
+el("reset").onclick=()=>reset(minutes);
+el("read").onclick=()=>{flip(state.read,state.last);drawList()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
+function showCard(){
+ const locked=index>=2&&!state.open;
+ const i=Math.floor(index/2);
+ say("cardNo","Card "+(index+1)+" of 20");say("cardTitle","Story "+(i+1)+" — "+stories[i]);
+ say("usedCount",state.used.length+" of 20 cards used");
+ say("question",locked?"Locked":cards[index][0]);say("reply","");
+ el("answer").hidden=true;el("reveal").setAttribute("aria-expanded","false");say("reveal","Reveal");
+ el("reveal").disabled=el("used").disabled=locked;
+ say("cardHint",locked?hint:"");toggle("used",state.used.includes(index),"Used ✓ · Undo","Mark as used")
+}
+el("reveal").onclick=()=>{
+ if(!state.open&&index>=2)return;
+ const open=el("answer").hidden;el("answer").hidden=!open;say("reply",open?cards[index][1]:"");
+ el("reveal").setAttribute("aria-expanded",String(open));say("reveal",open?"Hide":"Reveal")
+};
+el("prev").onclick=()=>{index=(index+19)%20;showCard()};
+el("next").onclick=()=>{index=(index+1)%20;showCard()};
+el("shuffle").onclick=()=>{index=state.open?(index+1+Math.floor(Math.random()*19))%20:index===0?1:0;showCard()};
+el("used").onclick=()=>{
+ if(!state.open&&index>=2)return;
+ flip(state.used,index);toggle("used",state.used.includes(index),"Used ✓ · Undo","Mark as used");say("usedCount",state.used.length+" of 20 cards used")
+};
+el("gate").hidden=state.open;tab("tt");drawList();reset(12);showCard();
+</script>
+</body>
+</html>
