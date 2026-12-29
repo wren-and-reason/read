@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>One Scoop or Two · READ · Volume 45</title>
+<style>
+:root{--paper:#F7F1E3;--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--rule:#c9b994;--line:#d6c8aa;--white:#fffcf4;--rust:#82441e;font:100% Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font-size:1.125rem;line-height:1.5;border-top:6px solid var(--pine)}
+main,header,footer{width:min(92%,60rem);margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{color:var(--pine);line-height:1.13;font-weight:normal;text-wrap:balance}
+h1{font-size:clamp(2.12rem,9vw,4rem);letter-spacing:-.04em;margin:.25rem 0}
+h2{font-size:clamp(1.6rem,4.8vw,2rem);letter-spacing:-.025em}
+h3{font-size:1.62rem;text-wrap:balance}
+header{text-align:center;padding:1.15rem 0 1rem}
+header p{font-size:1.075rem;line-height:1.38;text-wrap:balance}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:.3rem;color:var(--pine);font-size:.92rem;letter-spacing:.065em}
+.brand strong{font-size:.84rem;letter-spacing:.12em}
+.rule{flex:1;height:4px;border-block:1px solid var(--rule)}
+.brand svg{height:2.55rem;flex:0 1 3.6rem;min-width:2.1rem;color:var(--rust)}
+button,input,select{font:inherit;border:1px solid var(--rule);border-radius:.35rem;min-width:0;min-height:48px;background:var(--white);color:var(--pine);padding:.44rem .85rem}
+button{cursor:pointer;line-height:1.2;touch-action:manipulation}
+button:disabled{color:#5d655f;border-color:#cec3a9;cursor:default}
+select{max-width:100%;width:100%;padding:.44rem;color:var(--pine);font-size:1rem}
+.jumper{margin-bottom:1.1rem;text-align:left}
+.jumper label{display:block;margin-bottom:.3rem;color:var(--rust);font-size:1rem}
+button:enabled:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset}
+button:enabled:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.solid,#minutes [aria-pressed=true],#read[aria-pressed=true],#used[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:var(--white)}
+.solid:enabled:hover{background:var(--green)}
+#gate{border:1px solid var(--rule);background:var(--white);padding:.85rem 1rem;border-radius:.5rem}
+.codeRow{display:flex;gap:.65rem;align-items:center;justify-content:center}
+.codeRow label{color:var(--pine);font-weight:bold}
+input{width:6rem;text-align:center;letter-spacing:.2rem;background:var(--paper);font-size:1.3rem}
+#hint,#cardHint,#msg,#feedback,#storage{font-size:1rem;line-height:1.35;text-align:center;color:var(--rust);text-wrap:pretty}
+#hint,#cardHint:not(:empty),#msg:not(:empty),#feedback:not(:empty),#storage:not(:empty){margin-top:.62rem}
+#msg,#feedback{font-weight:bold}
+nav{display:flex;align-items:end;gap:.2rem;margin:.85rem 0 1.2rem;border-bottom:1px solid var(--rule)}
+nav button{border:0;border-bottom:4px solid transparent;flex:1;padding:.45rem .2rem;background:transparent;border-radius:0;min-height:52px}
+nav button[aria-selected=true]{border-color:var(--pine);font-weight:bold}
+.heading{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.28rem 1.1rem}
+.heading p{color:var(--rust);font-size:1.04rem}
+.track{height:.26rem;background:var(--line);margin:.72rem 0 1.05rem}
+.track span{display:block;background:var(--green);height:100%;width:0}
+.layout{display:grid;grid-template-columns:1.05fr 1fr;gap:1.5rem;align-items:start}
+.panel{position:relative;text-align:center;background:var(--white);border:1px solid var(--rule);border-radius:.55rem;padding:1.25rem;box-shadow:0 4px 0 #e8dfc9}
+.eyebrow{color:var(--rust);font-size:.95rem;font-weight:bold;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.28rem}
+.dial:before,.dial:after{content:""}.eyebrow:after,.eyebrow:before{content:"";display:inline-block;width:1.65em;vertical-align:middle;border-top:1px solid var(--gold);margin:0 .65em}
+.dial{display:flex;align-items:center;justify-content:center;width:100%;margin:.8rem 0 .66rem;color:var(--pine)}
+.dial:before,.dial:after{content:"";width:2.55rem;height:1rem;border-block:3px double var(--rule);margin:0 1.05rem}
+#clock{font-size:clamp(4rem,15vw,5.2rem);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+#minutes,.actions{display:flex;justify-content:center;gap:.48rem}
+#minutes button,.actions button{flex:1;padding:.35rem .26rem}
+#minutes{margin:.36rem 0 .78rem}
+.caption{font-size:1rem;font-style:italic;color:#554e41}
+.stub{border-top:1px dashed var(--rule);margin-top:1.15rem;padding-top:.95rem}
+#read,#used,#reveal{width:100%}
+#storyList{display:grid;gap:.38rem}
+#storyList button{display:grid;grid-template-columns:1.55rem 1fr auto;align-items:center;gap:.5rem;text-align:left;background:transparent;border-color:transparent;border-bottom-color:var(--line);border-radius:0;min-height:55px;padding:.6rem .4rem}
+#storyList button[aria-current=true]{background:var(--white);border:1px solid var(--rule);border-inline-start:4px solid var(--green);border-radius:.32rem}
+.idx,.flag{font-size:.94rem;color:var(--rust)}
+.flag{text-align:right}
+#cards .panel,#how{margin:auto;max-width:40rem}
+#question{font-size:clamp(1.4rem,4vw,1.8rem);line-height:1.35;padding:1.45rem .35rem;text-wrap:pretty}
+#answer{text-align:left;padding:1rem;border-left:3px solid var(--gold);background:var(--paper);margin-top:1rem}
+#answer strong{color:var(--rust);font-size:1.05rem}
+#cards .actions{margin-bottom:.75rem}
+#how p{margin:.95rem 0;line-height:1.62}
+footer{border-top:3px double var(--rule);color:var(--pine);text-align:center;margin-top:2rem;padding:1.2rem 0 2rem;font-size:.97rem;text-wrap:balance}
+[hidden]{display:none!important}
+@media(max-width:48rem){.layout{grid-template-columns:1fr}.panel{padding:1.05rem}.brand strong{letter-spacing:.06em;font-size:.77rem}.brand{letter-spacing:.025em;font-size:.875rem}.rule{max-width:12rem}.brand svg{height:2.1rem;flex-basis:2.6rem}header{padding:.75rem 0 .93rem}#gate{padding:.75rem .85rem}.codeRow{gap:.52rem}.heading{gap:.16rem .9rem}nav{margin:.65rem 0 1rem}#storyList button{padding:.75rem .28rem}.track{margin:.58rem 0 .95rem}.dial{margin:.5rem 0}.dial:before,.dial:after{width:.72rem;height:.72rem;margin:0 1rem}input{width:5.35rem}}
+@media(max-width:23rem){#gate,.panel{padding:.68rem}.codeRow{gap:.38rem;flex-wrap:wrap}.brand{gap:.12rem}.brand svg{flex-basis:2rem}.brand strong{letter-spacing:.025em}.codeRow button{padding-inline:.58rem}.actions{gap:.28rem}nav button{font-size:1.04rem}.flag{font-size:.88rem}}
+@media(forced-colors:active){button[aria-selected=true],button[aria-pressed=true]{border:3px solid Highlight}}
+.dial:before,.dial:after{content:"";width:.63rem;height:.63rem;transform:rotate(45deg);border:1px solid var(--gold);background:var(--gold);box-shadow:inset 0 0 0 3px var(--white);margin:0 1.15rem}
+.panel{border-radius:.18rem;box-shadow:0 3px 0 var(--line),inset 0 0 0 .28rem var(--white),inset 0 0 0 .34rem var(--line)}
+#cards .panel{border-top:4px solid var(--pine)}
+#cards .eyebrow{margin-top:.8rem}
+@media(max-width:365px){.dial:before,.dial:after{margin:0 .5rem}}
+.panel::before{content:"";display:block;position:absolute;inset:.42rem .42rem auto;height:.35rem;background:repeating-linear-gradient(90deg,var(--rust) 0 .7rem,var(--paper) .7rem 1.4rem);opacity:.68}
+h1{letter-spacing:-.025em;font-style:italic;font-size:clamp(1.76rem,8.3vw,3.6rem)}
+.dial::after,.dial::before{border-radius:50%;box-shadow:inset 0 0 0 2px var(--white),0 0 0 4px var(--paper)}
+.panel{padding-top:1.45rem}
+#storyList .flag{font-variant-numeric:tabular-nums}
+@media(max-width:365px){.panel{padding-top:1.25rem}}
+header p {text-wrap:balance}
+@media(max-width:42rem){header p em{display:block} header p{line-height:1.33}.flag{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><strong>WREN &amp; REASON</strong><i class="rule"></i>
+<svg viewBox="0 0 86 66" fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#163e35" stroke-width="2.5">
+<path d="M29 35Q20 31 27 25Q23 19 34 15Q42 12 41 4Q54 8 53 15Q65 18 59 25Q67 31 57 35Z" fill="#fffcf4"/>
+<path d="M28 25Q51 26 57 20M34 16Q44 17 51 13M32 36L43 62L54 36Z" fill="#f0d6a4"/>
+</g>
+<path d="M37 38L48 48M46 38L38 46M51 40L42 52M9 23H18M68 23H77M12 12L20 16M67 16L75 12M12 34L20 30M67 30L75 34" stroke="#82441e" stroke-width="2.4"/></svg>
+<i class="rule"></i><span>READ · Volume 45</span></div>
+<h1>One Scoop or Two</h1>
+<p>A Reading Companion to <em>The Custard Stand Opens for the Season</em></p>
+</header>
+<main>
+<div id="lockarea">
+<div id="gate">
+<div class="codeRow"><label for="code">Book code</label><input id="code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="hint msg"><button class="solid" id="unlock">Unlock</button></div>
+<p id="hint">Enter the book code printed in your copy to unlock all ten timers and all 30 cards.</p>
+</div>
+<p id="msg" role="status" aria-live="polite"></p><p id="storage" role="status"></p>
+</div>
+<nav role="tablist" aria-label="Reading tools">
+<button id="tt" role="tab" aria-controls="timers" aria-selected="true">Timers</button>
+<button id="tc" role="tab" aria-controls="cards" aria-selected="false" tabindex="-1">Cards</button>
+<button id="th" role="tab" aria-controls="how" aria-selected="false" tabindex="-1">How to Use</button>
+</nav>
+<section id="timers" role="tabpanel" aria-labelledby="tt">
+<div class="heading"><h2 id="timerTitle">10 Story Timers</h2><p id="timed" aria-live="polite">0 of 10 stories timed</p></div>
+<div class="track" aria-hidden="true"><span id="timeBar"></span></div>
+<div class="layout">
+<article id="now" class="panel" aria-labelledby="storyTitle">
+<p class="eyebrow" id="number">Story 1 of 10</p>
+<h3 id="storyTitle" aria-live="polite">The Board Comes Down</h3>
+<div class="dial"><span id="clock" role="timer" aria-label="Time remaining">12:00</span></div>
+<p class="caption">Minutes · 12 recommended</p>
+<div id="minutes" role="group" aria-label="Choose minutes"></div>
+<div class="actions"><button id="start" class="solid">Start</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button></div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<div class="stub"><button id="read" aria-pressed="false">Mark as read</button></div>
+</article>
+<div id="storyList" role="group" aria-label="Choose a story"></div>
+</div>
+</section>
+<section id="cards" hidden role="tabpanel" aria-labelledby="tc">
+<div class="heading"><h2 id="cardsTitle">Cone Cards</h2><p id="usedCount" aria-live="polite">0 of 30 cards used</p></div>
+<div class="track" aria-hidden="true"><span id="cardBar"></span></div>
+<article class="panel" aria-labelledby="cardTitle">
+<div class="jumper"><label for="jump">Cards by story</label><select id="jump"></select></div>
+<div aria-live="polite" aria-atomic="true"><p id="cardNo" class="eyebrow">Card 1 of 30</p>
+<h3 id="cardTitle"></h3><p id="question"></p></div>
+<button id="reveal" class="solid" aria-expanded="false" aria-controls="answer">Reveal</button>
+<div id="answer" hidden aria-live="polite"><strong>Something to consider</strong><p id="reply"></p></div>
+<p id="cardHint" aria-live="polite"></p>
+<div class="stub"><div class="actions"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<button id="used" aria-pressed="false">Mark as used</button></div>
+</article>
+</section>
+<section id="how" hidden role="tabpanel" aria-labelledby="th">
+<h2>How to Use</h2>
+<p>Use <em>One Scoop or Two</em> with any of the ten stories in <em>The Custard Stand Opens for the Season</em>. Choose the matching title under <strong>Timers</strong>. Try twelve minutes or pick a different length and press Start. Take all the time you like.</p>
+<p>Pause keeps your place on the timer. Reset returns it to the full interval. Choosing a different story starts you off with a fresh twelve minutes. When the time runs out, the story counts toward your progress. You can also mark a story as read yourself or undo that mark.</p>
+<p>Under <strong>Cards</strong>, choose a story to find its three questions. Read one aloud or think it over on your own. Reveal opens a suggestion. Mark the cards you use, or shuffle for a surprise. If you’re reading with a partner, take turns going first. Which moment made you both laugh?</p>
+<p>The first timer and the first two cards are open to everyone. Look for the QR image and four-digit book code on the <em>Your Reading Companion</em> page in your book. Scan the image to open this page, then enter the code at the top to open all ten timers and all 30 cards.</p>
+<p>Save a copy of this page to use it offline. Your progress stays in this browser on this device. Clearing browser storage clears your progress and the unlock setting.</p>
+</section>
+</main>
+<footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+"use strict";
+const stories = ["The Board Comes Down", "The First Cone of the Year", "The Flavor of the Week", "The Twist in a Paper Cup", "The Boy Who Counts Change", "The Line That Winds Around", "The Picnic Table", "The Rainy Opening Night", "The Last Cone Before Dark", "The Window Goes Dark"];
+const cards = [["What made the boy on the bicycle think Peg had been away on vacation?", "He’d read the message Peg painted on the bottom board for the winter. She even put a yellow sun in the crook of the Y in May."], ["When Robin was growing up, what did Peg and Robin do after the state smoothed out the dip on the lake road?", "They supplied the lift themselves. Whenever they came to that stretch of blacktop, they both rose an inch off their seats."], ["What does Peg learn about the crumbs she used to put on baked apples?", "From the bench facing the stand, Peg gets a private juggling show with paper cups. Robin used to do the trick with empty cones, and some of those cones ended up on the apples."], ["How did a dab of chocolate on one vanilla cone turn into a job for Grant?", "Kay tipped two cones together so Ginny could taste chocolate. Soon all three girls wanted a dab, and their father had to measure out three equal shares with a wooden spoon."], ["The girls count four cones for five people. Which part did their father get?", "They used to pass him the bottoms, with melted custard down in the little squares. This year they get him to the window first so he can have the top, too."], ["Whose toe gets caught at the first stoplight on the ride home?", "Grant used to reach back from the front seat and catch one of the girls’ toes. This time he puts his bare foot up and Ginny catches him."], ["Which detail on the chalkboard sends Dot in for a closer look?", "The peach looks fuzzy enough to rub on a shirt. Up close, Dot can see how a dusting of white chalk does the trick."], ["Clayton asks about peach and orders chocolate. Who else does the same thing?", "Dot asks what Peg would choose. Peg recommends a small peach cone in the sunshine, and Dot orders a regular chocolate in a cup."], ["What does the click of Neil’s tiny lock have to do with Thursday lunch?", "The cafeteria tables were too noisy for a quiet talk about how a lock worked. While Neil took his time choosing between peaches and pudding, he had twelve minutes to talk with his mother at the counter."], ["Why did Vivian’s uncle have six boxes of perfectly good cards to give away?", "His carpet company moved two doors down the street. That left him with the wrong address on the front of every card and Vivian with a beautiful drawing surface on the back."], ["Would you rather see the hat go on the boatman’s head or come off again?", "Nell could make it go either way by flipping the cards. She wished the local theater would let her run a picture backward, too."], ["How does a maple seed get Nell and Vivian back out on the lake?", "Nell pictures the wing of the seed sticking up out of a custard cone. A breeze sends the cone spinning into the air, and she draws their old friend in the rowboat waiting below."], ["How far does Felix get with his first three coins, and what does he use for the rest?", "Two dimes and a nickel bring him to a quarter. Nine more quarters cover the rest of his small chocolate cone."], ["Which gives Annie away first at the window, her voice or her hands?", "Watch the tip of her finger as she turns each coin faceup. Miles has seen his mother do that at the kitchen table, and then he hears her voice coming out of Annie."], ["If you had a ticket to the porch show, what would you see Uncle Len get out of the car to look at?", "Felix plays his father in a winter hat tied under the chin. He has a tomato coming along that the whole family simply has to see."], ["What did Pauline say Jean might have to do outdoors at the new apartment?", "She might give the doormat a shake. After forty years of growing and putting up tomatoes, Jean likes the sound of that."], ["Which would you keep on Art’s porch shelves, the books or the plants?", "Art built the shelves for his books and wants the porch back for breakfast. Then he tells Jean what the light looks like coming through the leaves in April."], ["Why does Jean study a loaf of bread while she’s trying out a lawn chair?", "Maxine says the pink tomatoes can grow as big as a luncheon plate. Jean is working out how to cut a slice of bread that will do one justice."], ["Why might a girl at the picnic table hope to see an open truck go by?", "In the sisters’ game, she gets to build a house out of whatever the truck is carrying. One August Dinah got a head start with half a house, right down to the brass knocker."], ["What does a pair of green silk pants have to do with Dinah’s plans for August?", "Last August a bucket of little fish interrupted Lucy’s story about the pants. Dinah has waited all winter to hear the ending. Two days alone with her sister sound just about right."], ["For your first night at the little cottage, would you pick the double bed or the cot?", "Lucy offers to take the cot to give Dinah a turn in the bed. Then she learns where the cot is. With a view of the stars from the screened porch, it’s worth playing for."], ["Which costs Lorraine more time in line, sharing Walt’s umbrella or bringing him up to her spot?", "She gives up a dozen places to stand with him. Walt has just asked if she’s in much of a hurry to get home."], ["How can Walt tell where the man in the balloon lands if he misses the end of the movie?", "Walt is busy carrying mugs of hot chocolate to his unexpected audience. He hears a cow, which gives him a pretty good idea about the barn."], ["Would you have expected a meat platter with turkeys on it to bring Walt to Lorraine’s door?", "Lorraine thinks Walt will come right over to ask about it while her peach pie is baking. He’s never cooked a turkey, and she’s only just bought the platter."], ["Where does Barbara’s father sit when she picks the bus home from the zoo, and where does she sit on his first drive?", "He sits three rows back with the sports pages. Years later she rides in the back seat with a whole magazine full of ways to grill chicken."], ["Why does Barbara ask how many pairs of shoes it took to see the horses?", "Her father learns where to go from people who come into the shoe store. The girl who feeds the horses bought white pumps for a wedding."], ["What clues to tomorrow’s drive turn up before Barbara takes a bite of the last cone?", "Her mother has a striped beach towel over her arm that morning. At the window her father announces a trip down the shore, and the blue wagon is already parked behind the store."], ["What does Robin move out of her first picture that Peg wants back in it?", "Robin has wrestled a concrete squirrel out of the way. When Peg shows her the wheels at the back of its base, the two of them can take it for a walk."], ["How could a first grader tell the trombone player and the catcher were the same boy?", "Look down at the knees of their pants. Peg cut out those two patches shaped like Ohio, and Gene took them with him on his bicycle to the other end of the bleachers."], ["If you got one of the three special postcards, where would you look for the dip in the road?", "Look for a sliver of pink between Peg and the picnic bench. On the right side of the picture the women have traded their aprons for sunglasses and taken the old bump on the road to the lake together."]];
+const key="wr_read_vol45_v1";
+const el=id=>document.getElementById(id);
+let state={open:false,last:0,read:[],used:[]};
+function warn(){el("storage").textContent="Storage is unavailable. Your choices will last for this session."}
+try{
+ const saved=JSON.parse(localStorage.getItem(key)||"{}")||{};
+ const safe=(list,n)=>Array.isArray(list)?[...new Set(list.filter(i=>Number.isInteger(i)&&i>=0&&i<n))]:[];
+ state.open=saved.open===true;
+ state.last=safe([saved.last],state.open?10:1)[0]||0;
+ state.used=safe(saved.used,state.open?30:2);
+ state.read=safe(saved.read,state.open?10:1);
+}catch(e){warn()}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){warn()}}
+const tabs=["tt","tc","th"].map(el);
+function selectTab(tab){
+ for(const b of tabs){const yes=b===tab;b.tabIndex=yes?0:-1;b.setAttribute("aria-selected",String(yes));el(b.getAttribute("aria-controls")).hidden=!yes}
+ tab.focus()
+}
+tabs.forEach((b,i)=>{
+ b.onclick=()=>selectTab(b);
+ b.onkeydown=evt=>{
+ const k=evt.key;
+ if(k==="ArrowRight"||k==="ArrowLeft")selectTab(tabs[(i+(k==="ArrowRight"?1:2))%3]);
+ if(k==="Home")selectTab(tabs[0]);
+ if(k==="End")selectTab(tabs[2])
+ }
+});
+function toggle(list,n){let pos=list.indexOf(n);if(pos===-1)list.push(n);else list.splice(pos,1);save()}
+function label(id,value){el(id).textContent=value}
+function requestCode(){el("code").focus();label("msg","This story is locked.")}
+function unlock(){
+ const entry=el("code").value;
+ el("code").value="";
+ if(entry.length!==4||![10-5,2-2,8/2,7-2].every((d,i)=>entry[i]===String(d))){
+ label("msg","That code didn't work. Check the four digits printed in your book.");el("code").focus();return
+ }
+ state.open=true;save();el("gate").hidden=true;
+ label("msg","Unlocked. All ten timers and all 30 cards are ready.");
+ updateList();showCard();tabs.find(b=>b.tabIndex===0).focus()
+}
+el("code").addEventListener("input",()=>{el("code").value=el("code").value.replace(/[^0-9]/g,"");label("msg","")});
+el("code").onkeydown=e=>{if(e.key==="Enter")unlock()};
+el("unlock").onclick=unlock;
+let duration=12, remaining=720000, interval=null, until=0;
+const locked=i=>i>0&&!state.open;
+const pad=n=>String(n).padStart(2,"0");
+function drawTime(){
+ const seconds=Math.ceil(remaining/1000);
+ label("clock",pad(Math.floor(seconds/60))+":"+pad(seconds%60));
+ el("start").disabled=interval!==null;el("pause").disabled=interval===null
+}
+function stopTimer(){if(interval!==null)clearInterval(interval);interval=null}
+function tick(){
+ if(interval===null)return;
+ remaining=Math.max(0,until-Date.now());
+ if(!remaining){
+ stopTimer();
+ label("feedback","Time's up for Story "+(state.last+1)+".");
+ if(!state.read.includes(state.last))toggle(state.read,state.last);
+ updateList()
+ }
+ drawTime()
+}
+function reset(){stopTimer();remaining=duration*60000;label("feedback","");drawTime()}
+function choose(n){
+ duration=n;
+ for(const b of el("minutes").children)b.setAttribute("aria-pressed",String(+b.textContent===n));
+ reset()
+}
+for(const n of [5,10,12,15,20]){
+ const btn=document.createElement("button");btn.textContent=n;btn.setAttribute("aria-label",n+" minutes");btn.onclick=()=>choose(n);
+ el("minutes").append(btn)
+}
+el("start").onclick=()=>{
+ if(locked(state.last)||interval!==null)return;
+ if(remaining===0)reset();
+ until=Date.now()+remaining;interval=setInterval(tick,200);label("feedback","");drawTime()
+};
+el("pause").onclick=()=>{tick();if(remaining>0){stopTimer();drawTime();label("feedback","Timer paused.")}};
+el("reset").onclick=reset;
+el("read").onclick=()=>{if(!locked(state.last)){toggle(state.read,state.last);updateList()}};
+document.addEventListener("visibilitychange",tick);
+stories.forEach((title,i)=>{
+ const b=document.createElement("button");
+ b.innerHTML='<span class="idx">'+pad(i+1)+'</span><span></span><span class="flag"></span>';
+ b.children[1].textContent=title;
+ b.onclick=()=>{
+ if(locked(i)){requestCode();return}
+ if(i!==state.last){state.last=i;choose(12);updateList();save()}
+ el("now").scrollIntoView({block:"nearest"})
+ };
+ el("storyList").append(b)
+});
+function updateList(){
+ label("number","Story "+(state.last+1)+" of 10");label("storyTitle",stories[state.last]);
+ label("timed",state.read.length+" of 10 stories timed");el("timeBar").style.width=(10*state.read.length)+"%";
+ const done=state.read.includes(state.last);
+ el("read").setAttribute("aria-pressed",String(done));label("read",done?"Read ✓ · Undo":"Mark as read");
+ Array.from(el("storyList").children).forEach((b,i)=>{
+ b.setAttribute("aria-current",String(i===state.last));
+ b.lastElementChild.textContent=locked(i)?"Locked":state.read.includes(i)?"Read ✓":"12 min"
+ })
+}
+let at=0;
+stories.forEach((title,i)=>{const option=document.createElement("option");option.value=i;option.textContent=(i+1)+". "+title;el("jump").append(option)});
+el("jump").onchange=()=>{at=3*Number(el("jump").value);showCard()};
+function closed(){return at>=2&&!state.open}
+function usedCount(){
+ label("usedCount",state.used.length+" of 30 cards used");
+ el("cardBar").style.width=(100*state.used.length/30)+"%";
+ const marked=state.used.includes(at);
+ el("used").setAttribute("aria-pressed",String(marked));label("used",marked?"Used ✓ · Undo":"Mark as used")
+}
+function showCard(){
+ let story=Math.floor(at/3);el("jump").value=story;
+ label("cardNo","Card "+(at+1)+" of 30");label("cardTitle","Story "+(story+1)+" — "+stories[story]);
+ el("answer").hidden=true;el("reveal").setAttribute("aria-expanded","false");
+ label("reveal","Reveal");label("question",closed()?"Locked":cards[at][0]);label("reply",closed()?"":cards[at][1]);
+ el("reveal").disabled=el("used").disabled=closed();
+ label("cardHint",closed()?el("hint").textContent:"");usedCount()
+}
+el("reveal").onclick=()=>{
+ if(closed())return;
+ const open=el("answer").hidden;el("answer").hidden=!open;
+ el("reveal").setAttribute("aria-expanded",String(open));label("reveal",open?"Hide":"Reveal")
+};
+el("prev").onclick=()=>{at=(at+29)%30;showCard()};
+el("next").onclick=()=>{at=(at+1)%30;showCard()};
+el("shuffle").onclick=()=>{const count=state.open?30:2;at=closed()?Math.floor(Math.random()*count):(at+1+Math.floor(Math.random()*(count-1)))%count;showCard()};
+el("used").onclick=()=>{if(!closed()){toggle(state.used,at);usedCount()}};
+el("gate").hidden=state.open;choose(12);updateList();showCard();
+</script>
+</body>
+</html>
