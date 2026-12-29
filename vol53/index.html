@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Small Sails · The Model Boat Club</title>
+<style>
+:root{--paper:#F7F1E3;--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--edge:#c9b994;--line:#d6c8aa;--white:#fffcf4;--rust:#82441e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0 auto;max-width:56rem;padding:0 clamp(.9rem,4vw,2.4rem);color:var(--ink);background:var(--paper);font:1.125rem/1.5 Georgia,"Times New Roman",serif}
+button,input{font:inherit;font-size:1.08rem;min-height:48px;border:1px solid #957f54;border-radius:.38rem;padding:.5rem .78rem;background:var(--white);color:var(--pine);min-width:0}
+button{cursor:pointer;touch-action:manipulation;font-weight:bold}
+button:disabled{cursor:default;background:transparent;color:#65665c;border-color:var(--line)}
+button:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--gold)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:normal;color:var(--pine);line-height:1.12}
+.brand,.small,#number,#cardNo,.stamp{font:700 .78rem/1.35 system-ui,sans-serif;letter-spacing:.095em;color:var(--rust)}
+.brand,.heading,.head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.brand{color:var(--pine);padding:1.15rem 0 .85rem;border-bottom:1px solid var(--edge)}
+.brand span:last-child{letter-spacing:.045em}
+.head{padding:1.4rem 0;position:relative;flex-wrap:nowrap}
+h1{font-size:clamp(3rem,8vw,4.65rem);letter-spacing:-.052em}
+.head p{max-width:24rem;color:#435748;margin-top:.35rem;line-height:1.3}
+.head p em{white-space:normal}
+.head svg{width:27%;flex:none;max-height:8rem}
+#gate{border:1px solid var(--edge);background:#f2e9d3;padding:1rem 1.25rem;border-radius:.55rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+#hint{max-width:24rem;font-size:1.035rem;line-height:1.38}
+.key{display:flex;align-items:center;gap:.62rem;flex:none}
+.key label{color:var(--pine);font-weight:bold}
+input{width:6rem;text-align:center;letter-spacing:.26em;font-size:1.22rem}
+.primary,button[aria-selected=true],#minutes [aria-pressed=true]{background:var(--pine);color:var(--white);border-color:var(--pine)}
+#msg:not(:empty),#feedback:not(:empty),#cardHint:not(:empty),#storage:not(:empty){margin-top:.6rem;color:var(--rust)}
+[role=tablist]{display:grid;grid-template-columns:1fr 1fr 1.26fr;border-bottom:2px solid var(--pine);gap:.32rem;margin:1.15rem 0}
+[role=tab]{background:transparent;border:0;padding:.5rem .25rem;border-radius:.42rem .42rem 0 0}
+.heading{margin:1.3rem 0 1rem;align-items:baseline}
+h2{font-size:clamp(1.55rem,4.8vw,2.15rem);letter-spacing:-.025em}
+.progress{font: .94rem/1.4 system-ui,sans-serif;color:var(--green)}
+#now,.paper{background:var(--white);border:1px solid var(--edge);border-radius:.65rem;text-align:center;padding:1.55rem clamp(.85rem,3vw,2rem);box-shadow:0 4px 0 #e8dec6}
+#number,#cardNo{text-transform:uppercase;display:flex;justify-content:center;gap:.8rem;align-items:center;margin-bottom:.65rem}
+#number:before,#number:after,#cardNo:before,#cardNo:after{content:"";display:block;width:2.15rem;height:1px;background:var(--edge)}
+h3{font-size:clamp(1.48rem,4.7vw,1.94rem);text-wrap:balance}
+#clock{font:normal clamp(4rem,14vw,6.3rem)/1.12 Georgia,serif;font-variant-numeric:tabular-nums;color:var(--green);margin:.65rem 0;letter-spacing:-.035em}
+#minutes,.actions{display:flex;gap:.5rem;max-width:29rem;margin:.7rem auto;justify-content:center}
+#minutes button,.actions button{flex:1;padding:.4rem .18rem}
+#minutes{max-width:21rem}
+.note{font-size:1rem;color:#4a5b51;margin:.85rem 0 .3rem}
+#read,#used{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+#read[aria-pressed=true],#used[aria-pressed=true]{color:var(--rust)}
+#storyList{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1.6rem auto}
+#storyList button{display:flex;align-items:center;gap:.75rem;text-align:left;font-weight:normal;border-color:var(--edge);line-height:1.25;padding:.95rem .7rem}
+#storyList b{font-size:1.3rem;color:var(--rust);font-weight:normal;font-style:italic}
+#storyList small{font:.82rem system-ui,sans-serif;margin-left:auto;color:var(--rust)}
+#storyList [aria-current=true]{border-color:var(--pine);box-shadow:inset 4px 0 var(--pine)}
+#question{max-width:34rem;margin:1.6rem auto 1.25rem;font-size:1.3rem;line-height:1.48;text-wrap:pretty}
+#reveal{min-width:9rem}
+#answer{border-block:1px solid var(--line);margin:1.3rem auto;padding:1.15rem 0;max-width:31rem;text-align:left}
+#reply{margin-top:.5rem}
+#how{max-width:38rem;margin:auto}#how p{margin:1rem 0}
+footer{color:var(--pine);text-align:center;border-top:1px solid var(--edge);padding:1.15rem 0 2.2rem;font-size:.97rem;margin-top:1.8rem}
+@media(max-width:760px){
+#gate{display:block;padding:.85rem .95rem}.key{margin-top:.72rem;justify-content:space-between}
+#storyList{grid-template-columns:1fr}
+.head{padding:1.2rem 0}.head p{font-size:1.04rem;max-width:15rem}.head p em{display:block}.head svg{width:28%}
+.brand{font-size:.69rem}.key label{font-size:1rem}#hint{font-size:1rem}
+.heading{margin-top:1.25rem;gap:.35rem}#now,.paper{padding-top:1.38rem}
+#code{flex:1;max-width:8.5rem;width:4.4rem}
+}
+@media(max-width:410px){.actions{gap:.34rem}.actions button{font-size:1rem}#minutes{gap:.35rem}.head{gap:0}.brand{letter-spacing:.07em}}
+@media(max-width:345px){h1{font-size:2.64rem}.key{flex-wrap:wrap}.key label{width:100%}#storyList button{gap:.4rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span>WREN &amp; REASON</span><span>READ · Volume 53</span></div>
+<div class="head"><div><h1>Small Sails</h1><p>A Reading Companion to <em>The Model Boat Club</em></p></div>
+<svg aria-hidden="true" viewBox="0 0 190 135" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="130" cy="48" r="37" fill="#edd4a0"/>
+<path d="M102 13L97 99M39 92L98 100L166 92" stroke="#163e35" stroke-width="3"/>
+<path d="M96 22Q85 51 38 84L93 92Q86 66 96 22" fill="#1e5145" stroke="#163e35" stroke-width="2.4"/>
+<path d="M109 33L105 92L158 86Q139 71 109 33Z" fill="#fffcf4" stroke="#163e35" stroke-width="2.5"/>
+<path d="M103 13q12 4 29-1l-8 7 7 5q-13 3-29 0Z" fill="#9e4b25"/>
+<path d="M28 94Q77 105 174 94L149 111H55Z" fill="#994821" stroke="#663d20" stroke-width="2"/>
+<path d="M7 111Q23 108 32 112T56 112T80 112T104 112T128 112T152 112T183 112M40 120h43m17 0h63m-98 8h57" stroke="#1e5145" stroke-width="3"/>
+<path d="M17 38q8-3 14 3 4-9 12-9M49 22q6-1 10 3 3-6 10-7" stroke="#163e35" stroke-width="2.6"/>
+</svg></div>
+</header>
+<main>
+<div id="lockarea">
+<div id="gate"><p id="hint">Enter the book code printed in your copy to unlock all ten timers and all 30 cards.</p>
+<div class="key"><label for="code">Book code</label><input id="code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="hint msg"><button class="primary" id="unlock">Unlock</button></div></div>
+<p id="msg" role="status" aria-live="polite"></p><p id="storage" role="status"></p></div>
+<div role="tablist" aria-label="Reading tools">
+<button role="tab" id="tt" aria-controls="timers" aria-selected="true">Timers</button>
+<button role="tab" id="tc" aria-controls="cards" aria-selected="false" tabindex="-1">Cards</button>
+<button role="tab" id="th" aria-controls="how" aria-selected="false" tabindex="-1">How to Use</button>
+</div>
+<section id="timers" role="tabpanel" aria-labelledby="tt">
+<div class="heading"><h2 id="timerTitle">10 Story Timers</h2><span class="progress" id="timed" aria-live="polite"></span></div>
+<div id="now">
+<div id="number">Story 1 of 10</div>
+<h3 id="storyTitle"></h3>
+<div id="clock" role="timer" aria-label="Time remaining">12:00</div>
+<p class="note">Minutes · 12 recommended</p>
+<div id="minutes" role="group" aria-label="Choose minutes"></div>
+<div class="actions"><button class="primary" id="start">Start</button><button id="pause">Pause</button><button id="reset">Reset</button></div>
+<p id="feedback" aria-live="polite"></p><button id="read" aria-pressed="false">Mark as read</button>
+</div>
+<div id="storyList" role="group" aria-label="Choose a story"></div>
+</section>
+<section id="cards" role="tabpanel" aria-labelledby="tc" hidden>
+<div class="heading"><h2 id="cardsTitle">Sail Cards</h2><span class="progress" id="usedCount" aria-live="polite"></span></div>
+<div class="paper"><div aria-live="polite" aria-atomic="true"><div id="cardNo"></div><h3 id="cardTitle"></h3><p id="question"></p><p id="cardHint"></p></div>
+<button id="reveal" aria-controls="answer" aria-expanded="false" class="primary">Reveal</button>
+<div id="answer" hidden><div class="small">A THOUGHT TO SHARE</div><p id="reply"></p></div>
+<div class="actions"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<button id="used" aria-pressed="false">Mark as used</button></div>
+</section>
+<section id="how" role="tabpanel" aria-labelledby="th" tabindex="0" hidden>
+<h2>How to Use</h2>
+<p>Each of the ten stories in <em>The Model Boat Club</em> has its own timer and three Sail Cards. Start with the first timer and the first two cards whenever you like.</p>
+<p>Scan the QR image on the <em>Your Reading Companion</em> page in your book to open Small Sails. Enter the four-digit book code from that page to unlock the whole set.</p>
+<p>Choose a story below the clock. Try twelve minutes or pick another length. Pause for a break and press Start to continue. A finished timer counts once per story. Mark a story as read whenever you reach the end.</p>
+<p>Open Cards and pick a question to talk over or think about on your own. Reveal offers one possible answer. Mark a card as used if you’d like to keep track.</p>
+<p>Save this page on your device to use it offline. Your choices stay in this browser on this device when local storage is available.</p>
+</section>
+</main>
+<footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+"use strict";
+const stories = ["The Box of Balsa Wood", "The Hull That Leaks", "The Sail Cut from a Curtain", "The Old Man's Tugboat", "The Boy Who Wants to Race", "The Wind That Drops at Noon", "The Rescue Stick", "The Woman Who Paints Boats", "The Regatta on Sunday", "The Boats Go Back in Their Boxes"];
+const cards = [
+  [
+    "Can you picture Len on the bus with his box? What would make you offer him your seat?",
+    "A box full of wood and tools sounds like quite a load. Len can lift his by one end with a thumb and two fingers, a little trick he shows Mae."
+  ],
+  [
+    "You have Harry’s straw hat on your head and a boat coming your way. What does Len feel when it reaches his hand?",
+    "The bow presses into his palm with the whole breeze behind it. Try holding out a hand the way Harry showed him."
+  ],
+  [
+    "Which line would get you down to the pond, “Spectators Welcome” or “Or come catch one of ours”?",
+    "Len has a good seat on the grass available to him, but Harry needs somebody on the far shore. You might pick one of those two spots for your own first visit."
+  ],
+  [
+    "If you’d seen the puddle in the middle of Len’s boat, where would you have looked first?",
+    "Len and Harry study the long seam along the bottom. Dot’s story about the bakery and the tailor suggests looking farther afield."
+  ],
+  [
+    "What does Dot bring with the cinnamon rolls that turns out to be just the right size for the boat?",
+    "She lends Len the teaspoon she used for the butter. Its tip fits into the narrow space beside the strip of wood."
+  ],
+  [
+    "Which would you trust more to find the leak, Harry’s magnifying glass or Len’s pink paper squares?",
+    "A dark spot on one square points to the corner by the pencil mark. The glass lets them see the scrap of kitchen string caught in the joint."
+  ],
+  [
+    "What does Irene Marsh know about Len’s kitchen curtain that Len himself has never noticed?",
+    "She can judge the wind by how high the blue stripe rises. A small lift might mean a straw hat with yellow cherries, while a view of the kitchen clock suggests the red scarf."
+  ],
+  [
+    "How would you save the blue stripe after cutting the cloth exactly the size of the sail?",
+    "Len has left himself nothing to turn under. He folds a narrow white silk ribbon over the cut edge, with a little sewing advice from the man next door."
+  ],
+  [
+    "Where would you put the little flag Len makes from the other corner of his curtain?",
+    "He suggests a place among the pink geraniums across the alley. From there the flag gives Mrs. Marsh the weather on her own side, and Len can watch the stripe over coffee."
+  ],
+  [
+    "Would you have sanded the red chair smooth after the fly walked across it?",
+    "Walt leaves the tiny tracks in place. He can picture a little fellow standing on the seat to get his hat, and the marks suit that fellow just fine."
+  ],
+  [
+    "Why does Walt look through a hole in a sheet of paper? What can he see in the last drawing?",
+    "Lois wants to know how her drawings will look in a narrow strip of the calendar. Even at that size, Walt can pick out his cap, his mustache and the set of his chin."
+  ],
+  [
+    "Which load would you rather have seen on the pond, the pine full of pebbles or the lily leaf?",
+    "The pebbles all slide off together. The leaf has a handy notch for the bow, and it even folds itself on arrival. Either trip would be worth watching."
+  ],
+  [
+    "What does Kit want Mae to put on the envelope that the white handkerchief can’t tell him?",
+    "A wave can tell him who came in first. Kit wants the distance too, right down to the inches, the way he knows how far he jumped at the track meet."
+  ],
+  [
+    "What can Kit tell Eddie about the paper sack after their first race? What did he miss?",
+    "He can picture just how the sack tumbles along the grass. He ran so fast to get to the finish that he missed seeing how his own boat turned in the breeze."
+  ],
+  [
+    "If you were keeping the results, would you put both races under the glass at the filling station?",
+    "Kit wants the three feet seven on Eddie’s copy along with the close finish. A customer looking down at that desk could get a good story out of either set of figures."
+  ],
+  [
+    "When the wind gives out, which small detail can Len see twice?",
+    "He can see the loose thread at the top of his sail and its reflection in the pond. The water is smooth enough to show the whole boat."
+  ],
+  [
+    "What does Mrs. Foley hear at the other end of the line on Saturday mornings?",
+    "She pictures a canary at the print shop. When Len goes through the motions of answering a call, he can account for the little bird with a wheel under his desk drawer."
+  ],
+  [
+    "Would the words Kit reads aloud on the new menu make you order Wednesday’s special?",
+    "The words are “Your own chicken pie.” Len has guessed the brown dish and the crust hanging over the edge. Kit wants to know whether each person gets a whole pie."
+  ],
+  [
+    "Why does Ray want to give up a job he can do so well?",
+    "His brother finally has Saturdays off, and they want a whole day on the reservoir. His brother has already bought a second lunch box."
+  ],
+  [
+    "Would you rather handle the bamboo or stand at the stone step?",
+    "From the step Mae can see a strip of water between the wire and the boat. I’d take that spot and get to call out when the strip disappears."
+  ],
+  [
+    "What turns Ray’s little map into a fish?",
+    "He draws an eye at the end of an oval pond to show where somebody should stand. Kit sees a fish, and Ray obliges him with a tail."
+  ],
+  [
+    "Which purchase lets Mae take home a color sample she can have on toast?",
+    "The sunlight in a dairy store catches a pound of butter on the scales. That’s the yellow she wants on her boat."
+  ],
+  [
+    "Why send Harry all the way to the step with two dabs of paint?",
+    "Mae wants to see what the greens will look like from a distance. Only the dark one holds its own in the sun, once they sort out whose left is whose."
+  ],
+  [
+    "What does Harold add after he turns the corner of the border?",
+    "He signs his name. I’d love to see how big he makes the letters, after practicing those long stripes with his brush."
+  ],
+  [
+    "Why would the man with the best seat in the park want to trade places with someone on a crate?",
+    "To judge the finish, Walt has to keep two red sticks lined up. He’d love to see what people do at the start, especially in those last seconds before a race."
+  ],
+  [
+    "What does Nell notice about the man with the Sunday paper that makes Walt take out his pencil again?",
+    "She sees the white boat’s red sail fill when the man lowers his paper. The white boat makes such a fine late run that Walt gives it a line of its own on his score sheet."
+  ],
+  [
+    "If you were Kit, would you want to inspect the buckle end of Walt’s watchband or the end with the holes?",
+    "Mae wins by about the width of that band. Kit takes a good look, and he and Walt settle on the part with the holes. Which household object would you use to describe such a close finish?"
+  ],
+  [
+    "Would you put Mae’s ribbon inside the lid or tuck it where she finally decides to keep it?",
+    "Mae lays the ribbon under the keel so she’ll come across it when she takes out her boat. Think of a small pleasure you could set aside for your future self."
+  ],
+  [
+    "How do you give a wooden box a trip down a brick street without leaving the bench?",
+    "Len gives the box a brisk jiggle to see how the boat and sail will ride in Dot’s bicycle basket. A small knock leads them to the missing thimble."
+  ],
+  [
+    "What would you watch from the step while Len waits on the far bank on Monday morning?",
+    "Dot wants to see her boat getting smaller as it sails away. Len is already picturing the white rail she’ll see when he turns the boat around. You could try telling the story of that crossing from either shore."
+  ]
+];
+const key = "wr_read_vol53_v1";
+const $=id=>document.getElementById(id);
+const show=(id,s)=>{$(id).textContent=s};
+const state={open:false,last:0,read:[],used:[],timed:[]};
+const unavailable=()=>show('storage','Progress will last only while this page stays open.');
+try{
+ const saved=JSON.parse(localStorage.getItem(key)||'{}');
+ state.open=saved.open===true;
+ if(state.open&&Number.isInteger(saved.last)&&stories[saved.last])state.last=saved.last;
+ for(const name of ['read','used','timed']){
+ const limit=name==='used'?(state.open?30:2):(state.open?10:1);
+ if(Array.isArray(saved[name]))state[name]=[...new Set(saved[name].filter(i=>Number.isInteger(i)&&i>=0&&i<limit))];
+ }
+}catch(e){unavailable()}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){unavailable()}}
+function flip(list,i){const j=list.indexOf(i);if(j<0)list.push(i);else list.splice(j,1);save()}
+const tabs=['tt','tc','th'];
+function tab(i,focus=false){tabs.forEach((id,j)=>{
+ const b=$(id);b.tabIndex=i===j?0:-1;b.setAttribute('aria-selected',String(i===j));$(b.getAttribute('aria-controls')).hidden=i!==j;
+});if(focus)$(tabs[i]).focus()}
+tabs.forEach((id,i)=>{$(id).onclick=()=>tab(i);$(id).onkeydown=e=>{const pos={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key];if(pos!==undefined)tab(pos,true)}})
+function unlock(){
+ const entry=$('code').value;
+ $('code').value='';
+ if(entry.length!==4||![10-5,7-7,2+3,9-6].every((d,i)=>entry[i]===String(d))){
+ show('msg',"That code didn't work. Check the four digits printed in your book.");$('code').focus();return}
+ state.open=true;save();$('gate').hidden=true;
+ show('msg','Unlocked. All ten timers and all 30 cards are ready.');drawStories();drawCard();document.querySelector('[role=tab][aria-selected=true]').focus()
+}
+$('gate').hidden=state.open;$('unlock').onclick=unlock;$('code').onkeydown=e=>{if(e.key==='Enter')unlock()};
+const options=[5,10,12,15,20];
+let duration=12,remaining=720000,end=0,loop=null,card=0;
+function drawTime(){
+ const secs=Math.ceil(remaining/1000);
+ show('clock',String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0'));
+ $('start').disabled=loop!==null;$('pause').disabled=loop===null;
+}
+function halt(){clearInterval(loop);loop=null;end=0}
+function tick(){
+ if(!end)return;
+ remaining=Math.max(0,end-Date.now());
+ if(!remaining){
+  halt();if(!state.timed.includes(state.last))state.timed.push(state.last);
+  save();drawStories();show('feedback',"Time's up for Story "+(state.last+1)+".");
+ }
+ drawTime()
+}
+function reset(m=duration){
+ halt();duration=m;remaining=m*60000;drawTime();show('feedback','');
+ for(const b of $('minutes').children)b.setAttribute('aria-pressed',String(+b.textContent===duration))
+}
+for(const m of options){
+ const b=document.createElement('button');b.textContent=m;b.setAttribute('aria-label',m+' minutes');b.onclick=()=>reset(m);$('minutes').append(b)
+}
+$('start').onclick=()=>{if(loop!==null||(!state.open&&state.last!==0))return;if(!remaining)reset();end=Date.now()+remaining;loop=setInterval(tick,200);drawTime();show('feedback','Timer running.')};
+$('pause').onclick=()=>{tick();if(remaining){halt();drawTime();show('feedback','Paused. Press Start to continue.')}};
+$('reset').onclick=()=>reset();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+function choose(i){
+ if(i&&!state.open){show('msg','');$('code').focus();return}
+ if(i!==state.last){state.last=i;save();reset(12);drawStories()}
+ $('storyTitle').tabIndex=-1;$('storyTitle').focus();$('now').scrollIntoView({block:'nearest'})
+}
+stories.forEach((s,i)=>{const b=document.createElement('button');b.onclick=()=>choose(i);$('storyList').append(b)});
+function drawStories(){
+ const n=state.last,r=state.read.includes(n);
+ show('number','Story '+(n+1)+' of 10');show('storyTitle',stories[n]);show('timed',state.timed.length+' of 10 stories timed');
+ $('read').setAttribute('aria-pressed',String(r));show('read',r?'Read ✓ · Undo':'Mark as read');
+ stories.forEach((s,i)=>{
+ const b=$('storyList').children[i],locked=i>0&&!state.open;
+ const num=document.createElement('b'),title=document.createElement('span'),tag=document.createElement('small');
+ num.textContent=String(i+1).padStart(2,'0');title.textContent=s;
+ tag.textContent=locked?'Locked':state.read.includes(i)?'Read ✓':state.timed.includes(i)?'Timed':'12 min';
+ b.setAttribute('aria-current',String(i===n));b.replaceChildren(num,title,tag)
+ })
+}
+$('read').onclick=()=>{flip(state.read,state.last);drawStories()};
+function markCard(){
+ const done=state.used.includes(card);show('usedCount',state.used.length+' of 30 cards used');
+ show('used',done?'Used ✓ · Undo':'Mark as used');$('used').setAttribute('aria-pressed',String(done))
+}
+function reveal(on){$('answer').hidden=!on;$('reveal').setAttribute('aria-expanded',String(on));show('reveal',on?'Hide':'Reveal')}
+function drawCard(){
+ const i=Math.floor(card/3),locked=card>=2&&!state.open;
+ show('cardNo','Card '+(card+1)+' of 30');show('cardTitle','Story '+(i+1)+' — '+stories[i]);
+ show('question',locked?'':cards[card][0]);show('reply',locked?'':cards[card][1]);
+ show('cardHint',locked?'Locked. '+$('hint').textContent:'');$('question').hidden=locked;
+ $('reveal').hidden=$('used').hidden=locked;reveal(false);markCard()
+}
+$('reveal').onclick=()=>{if(state.open||card<2)reveal($('answer').hidden)};
+$('used').onclick=()=>{if(state.open||card<2){flip(state.used,card);markCard()}};
+$('next').onclick=()=>{card=(card+1)%30;drawCard()};
+$('prev').onclick=()=>{card=(card+29)%30;drawCard()};
+$('shuffle').onclick=()=>{card=state.open?(card+1+Math.floor(Math.random()*29))%30:card===0?1:0;drawCard()};
+reset();drawStories();drawCard();
+</script>
+</body>
+</html>
