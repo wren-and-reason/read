@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>The Pantry Shelf · READ · Volume 59 · Wren &amp; Reason</title>
+<style>
+:root{--paper:#F7F1E3;--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--rule:#c9b994;--line:#d6c8aa;--white:#fffcf4;--russet:#82441e;--honey:#f4d394;--soft:#e3e9d8;--small:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:0 1.5rem;background:var(--paper);color:var(--ink);font:1.125rem/1.5 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+header,main,footer{margin:auto;max-width:63rem}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:normal;color:var(--pine);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(3.2rem,7vw,4.6rem);letter-spacing:-.047em}
+h2{font-size:2rem;letter-spacing:-.025em}
+h3{font-size:1.8rem}
+svg{flex-shrink:0;vertical-align:middle;overflow:visible}
+button,input,select{color:var(--pine);font:inherit;margin:0;min-height:48px;min-width:0;background:var(--white);border:1px solid #82775e;border-radius:.45rem;padding:.4rem .85rem}
+button{cursor:pointer;font-weight:bold;line-height:1.25;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.68}
+button:not(:disabled):active{transform:translateY(1px)}
+button.primary{background:var(--pine);color:var(--white);border-color:var(--pine)}
+@media (hover:hover){
+ button:not(:disabled):hover{background:var(--soft);color:var(--pine)}
+ button.primary:hover:not(:disabled){background:var(--green);color:white}
+}
+:focus-visible{outline:.19rem solid var(--russet);outline-offset:.2rem}
+#now :focus-visible{outline-color:var(--honey)}
+.kicker,.brand,.progress,.small,.choice,.flag{font-family:var(--small)}
+.kicker,.brand{font-weight:bold;font-size:.8rem;letter-spacing:.135em;line-height:1.45}
+.kicker{text-transform:uppercase;color:var(--russet)}
+.brand,.sectionHead,.tools,.choice{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.brand{color:var(--pine);padding:1rem 0 .6rem;border-bottom:3px double var(--rule);position:relative}
+.brand span:last-child{letter-spacing:.07em}
+.brand:after{position:absolute;bottom:-.36rem;left:50%;width:.52rem;height:.52rem;content:"";transform:translateX(-50%) rotate(45deg);background:var(--gold);box-shadow:0 0 0 .24rem var(--paper)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 13.5rem;column-gap:1rem;padding:1.25rem 0 1.05rem;align-items:center}
+.hero h1{align-self:end}
+.hero p{align-self:start;margin:.35rem 0 0;font-size:1.2rem;line-height:1.35}
+.hero em{color:var(--russet)}
+.hero p,#hint{text-wrap:balance}
+.hero svg{grid-row:1/3;grid-column:2;width:100%;height:auto}
+#gate{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding:.9rem 0;border-top:1px solid var(--line)}
+.field{display:flex;align-items:center;gap:.65rem;min-width:0}
+label{font-weight:bold;color:var(--pine)}
+#code{width:7.4rem;text-align:center;letter-spacing:.35em;padding:.2rem .25rem .2rem .6rem;font:1.45rem/1.35 var(--small);color:var(--ink);border-color:var(--gold)}
+#code::placeholder{color:#73674d;letter-spacing:.23em}
+#hint{font-size:1.05rem;line-height:1.35;max-width:32rem}
+#msg,#persistence,#status{font-size:1.04rem;line-height:1.35;font-weight:bold;color:var(--russet)}
+#msg:not(:empty),#persistence:not(:empty),#status:not(:empty){padding:0 0 .75rem}
+#msg.ok{color:var(--pine)}
+nav{display:flex;align-items:stretch;gap:.75rem;border-block:1px solid var(--rule)}
+nav button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:0;border-radius:0;min-height:54px;padding:.6rem 1.35rem;background:none;font-weight:normal}
+nav button[aria-selected="true"]{box-shadow:inset 0 -.25rem var(--pine);font-weight:bold;background:#e9e7d6}
+#status:not(:empty){padding:.65rem 0 0}
+.sectionHead{margin:1.5rem 0 1rem;flex-wrap:wrap}
+.progress{color:var(--green);font-size:1rem;line-height:1.35}
+.work{display:grid;grid-template-columns:1fr 1.04fr;gap:1.85rem;align-items:start}
+#now{border-radius:.9rem;padding:2rem 1.6rem 1.15rem;background:var(--pine);color:var(--white);text-align:center;position:relative;box-shadow:0 4px 8px #4234151c}
+#now:after{position:absolute;inset:.42rem;content:"";border:1px solid #d3bb8588;border-radius:.57rem;pointer-events:none}
+#now .kicker{color:var(--honey);display:flex;gap:.8rem;align-items:center;justify-content:center}
+#now .kicker:after,#now .kicker:before{content:"";display:block;width:2.1rem;height:1px;background:#e4bf7eaa}
+#storyTitle{margin:.47rem 0 0;color:var(--white);font-size:clamp(1.8rem,3.1vw,2.35rem);letter-spacing:-.015em}
+#clock{font-variant-numeric:tabular-nums;font-size:clamp(4.8rem,9.4vw,7.6rem);line-height:1.08;letter-spacing:-.035em;margin:.25rem 0 .5rem}
+.track{background:#ffffff36;height:.25rem;border-radius:1rem;overflow:hidden;width:87%;margin:0 auto}
+#bar{display:block;height:100%;background:var(--honey);width:100%}
+.choice{font-size:.98rem;line-height:1.4;margin:1.35rem auto .55rem;justify-content:center;color:var(--white)}
+#minutes,.row{display:grid;gap:.5rem}
+#minutes{grid-template-columns:repeat(5,minmax(0,1fr))}
+#minutes button,#now .row button{border-color:#ceceac;background:none;color:var(--white);padding:.25rem .15rem}
+#minutes button{font-weight:normal;font-size:1.25rem}
+#minutes button[aria-pressed="true"]{background:var(--honey);color:var(--pine);border-color:var(--honey);font-weight:bold}
+.row{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1rem}
+#now .row #start{background:var(--white);color:var(--pine)}
+.tools{margin-top:1rem;border-top:1px solid #d8c59566;gap:.4rem;justify-content:space-evenly;flex-wrap:wrap;padding-top:.3rem}
+.tools button{color:var(--white);border:0;text-decoration:underline;text-underline-offset:.3em;text-decoration-color:#d8c595;background:none;font-weight:normal;padding:.25rem}
+.tools button[aria-pressed="true"]{color:var(--honey);font-weight:bold}
+@media (hover:hover){
+ #minutes button:hover:not(:disabled):not([aria-pressed="true"]),#now .row button:hover:not(:disabled),#now .tools button:hover{background:#285c4e}
+ #now .row #start:hover:not(:disabled){background:var(--soft)}
+}
+#feedback:not(:empty){margin:.8rem auto 0;font-weight:bold;color:var(--honey)}
+#storyList{border-top:1px solid var(--rule)}
+#storyList button{display:grid;grid-template-columns:1.75rem 1fr auto;align-items:center;gap:.45rem;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.89rem .55rem;font-weight:normal;background:none;color:var(--ink)}
+#storyList button[aria-current="true"]{background:var(--soft);font-weight:bold;color:var(--pine);box-shadow:inset .21rem 0 var(--green)}
+#storyList button:focus-visible{position:relative}
+.idx{color:var(--russet);font:1rem/1.2 var(--small);font-variant-numeric:tabular-nums}
+.flag{font-size:.9rem;display:inline-flex;align-items:center;gap:.28rem;justify-content:end;color:#645333;font-weight:normal}
+.flag.done{color:var(--green);font-weight:bold}
+@media (hover:hover){#storyList button:hover{background:#eae7d5}}
+#cards,#how{max-width:46rem;margin:0 auto}
+#cards .jump{display:flex;align-items:center;gap:.8rem;margin:.8rem 0 1.3rem}
+#jump{flex:1;width:1rem}
+#slip{position:relative;padding:1.5rem 2rem 1.5rem 3.1rem;background:var(--white);border:1px solid var(--rule);border-radius:.45rem;box-shadow:0 .28rem 0 -.12rem var(--white),0 .28rem 0 -.05rem var(--rule),0 .58rem 1rem #4c331915}
+#slip:before{position:absolute;content:"";left:1.66rem;top:0;bottom:0;border-left:1px solid #c09079}
+#cardTitle{margin:.45rem 0 1rem;padding-bottom:.85rem;border-bottom:3px double var(--rule);line-height:1.25}
+#question{font-size:1.52rem;line-height:1.4;text-wrap:pretty}
+.cardActions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.3rem 0 0}
+#used[aria-pressed="true"]{background:var(--soft);border-color:var(--green)}
+#answer{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--rule)}
+#reply{font-size:1.2rem;line-height:1.5;margin:.4rem 0 0}
+#cardHint:not(:empty){margin-top:1rem;color:var(--russet)}
+#cards .row{margin-top:1.6rem}
+#cards .row button{padding-inline:.25rem}
+#how h2{margin:1.65rem 0 1rem}
+#how p{margin:.9em 0}
+#how strong{color:var(--pine)}
+footer{padding:1.25rem .25rem 1.9rem;margin-top:2rem;border-top:3px double var(--rule);text-align:center;color:var(--pine);font-size:1rem}
+@media (max-width:53rem){
+ .work{grid-template-columns:1fr 1fr;gap:1rem}
+ .hero{grid-template-columns:minmax(0,1fr) 10.5rem}
+ #now{padding-inline:1.15rem}
+ #gate{gap:.7rem}
+ .field{gap:.5rem}
+ #code{width:6.65rem}
+ #storyList button{padding-inline:.45rem}
+}
+@media (max-width:46rem){
+ body{padding-inline:1.05rem}
+ main,header,footer{max-width:35rem}
+ .work{grid-template-columns:minmax(0,1fr);gap:1.4rem}
+ .brand{font-size:.76rem;padding:.85rem 0 .53rem}
+ .hero{grid-template-columns:minmax(0,1fr) 25%;column-gap:.4rem;padding:.85rem 0 .9rem}
+ .hero svg{grid-row:1/2;align-self:center}
+ .hero h1{align-self:center;font-size:clamp(2rem,10vw,3.3rem)}
+ .hero em{display:block}
+ .hero p{grid-column:1/-1;margin-top:.25rem;font-size:1.11rem}
+ #gate{flex-direction:column;align-items:stretch;gap:.6rem;padding:.85rem 0 .9rem}
+ .field{display:grid;grid-template-columns:auto 1fr auto;gap:.65rem}
+ .field label{font-size:1.12rem}
+ #code{width:100%}
+ #hint{font-size:1.02rem}
+ nav{gap:0}
+ nav button{padding:.45rem .3rem;flex:1 1 auto;gap:.35rem;min-height:49px}
+ .sectionHead{margin:1.15rem 0 .8rem;gap:.4rem}
+ h2{font-size:1.72rem}
+ .progress{font-size:.91rem}
+ #now{padding:1.5rem 1.3rem .85rem}
+ #clock{font-size:clamp(4.6rem,21vw,6.3rem);margin:.1rem auto .4rem}
+ .choice{margin:.9rem 0 .45rem}
+ #minutes,.row{gap:.45rem}
+ .row,.tools{margin-top:.8rem}
+ #storyList button{padding-block:.9rem}
+ #slip{padding:1.12rem 1.12rem 1.2rem 1.65rem}
+ #slip:before{left:.84rem}
+ #cardTitle{font-size:1.5rem}
+ #question{font-size:1.34rem}
+ #reply{font-size:1.15rem}
+ .cardActions button{padding-inline:.65rem}
+ footer{font-size:.92rem;margin-top:1.6rem}
+}
+@media(max-width:24rem){
+ body{padding-inline:.75rem}
+ .field{gap:.45rem}
+ .brand{font-size:.7rem}
+ nav button{font-size:1.05rem;gap:.25rem}
+ nav svg{width:1.1rem}
+ #now{padding-inline:1.05rem}
+ h2{font-size:1.54rem}
+ .progress{font-size:.88rem}
+ .hero h1{font-size:10vw}
+ .cardActions button{padding-inline:.5rem}
+ #storyList button{grid-template-columns:1.42rem 1fr auto}
+}
+@media(max-width:21.75rem){
+ .brand{letter-spacing:.04em;gap:.2rem}
+ nav svg,.flag svg{display:none}
+ .field{grid-template-columns:minmax(0,1fr) auto}
+ .field label{grid-column:1/-1}
+ .row button{font-size:1rem}
+ h2{font-size:1.5rem}
+ #cards .jump{flex-wrap:wrap}
+ #jump{font-size:1rem}
+}
+main{container-type:inline-size}
+#now{container:watchface / inline-size}
+@container (max-width:43rem){
+ .work{grid-template-columns:minmax(0,1fr)}
+ #gate{flex-direction:column;align-items:stretch}
+}
+@container (max-width:18rem){
+ .field{display:grid;grid-template-columns:minmax(0,1fr)}
+ #code{width:100%}
+ nav{display:grid;grid-template-columns:1fr;gap:.1rem}
+ nav button{justify-content:start}
+ #storyList button{grid-template-columns:1.5rem 1fr}
+ #storyList .flag{justify-content:start;grid-column:2}
+ #storyList .flag:empty{display:none}
+ #cards .row,.cardActions,#cards .jump{display:grid;grid-template-columns:minmax(0,1fr)}
+ #jump{width:100%}
+ #slip{padding:1rem}
+ #slip:before{display:none}
+}
+@container watchface (max-width:14rem){
+ #clock{font-size:36cqw}
+ #minutes{display:flex;flex-wrap:wrap}
+ #minutes button{flex:1 0 2.5rem}
+ #now .row{grid-template-columns:1fr}
+ #now .kicker:before,#now .kicker:after{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span>WREN &amp; REASON</span><span>READ · Volume 59</span></div>
+ <div class="hero">
+  <h1>The Pantry Shelf</h1>
+  <p>A Reading Companion to <em>The Recipe Box on the Pantry Shelf</em></p>
+  <svg aria-hidden="true" viewBox="0 0 220 125" fill="none" stroke="#163e35" stroke-linejoin="round" stroke-linecap="round" stroke-width="2">
+   <path d="M9 114h202M44 119h65m19 0h43" stroke="#a36d2e" stroke-width="1.4"/>
+   <g transform="translate(1 4)">
+    <path d="M50 64 37 22Q36 16 42 15L146 3Q151 3 152 8L156 44" fill="#c1d1b6"/>
+    <path d="M43 20 147 8M45 27l2 14M123 14l19-2" stroke="#1e5145" stroke-width="1.4"/>
+    <path d="M57 53 51 26l45-4 5-5 29-2 4 4 29-2 6 38" fill="#fffcf4"/>
+    <path d="M64 54 62 28l37-1 4-4 28-1 4 4 39-1 2 32" fill="#d4ad68"/>
+    <path d="m77 53-6-19 26-1 2-3h42l3 3h32l4 24" fill="#fffcf4"/>
+    <path d="M74 63 72 43l39-1 4-5h30l3 4h32v29" fill="#e4cfac"/>
+    <path d="m66 55 20-9 94 1-14 11" fill="#5a715d"/>
+    <path d="M52 55h113l15-8v50l-15 12H57q-5 0-5-5Z" fill="#fffcf4"/>
+    <path d="m165 55 15-8v50l-15 12Z" fill="#c1d1b6"/>
+    <path d="M51 54q-2 2 0 6h114l16-8v-5l-16 8H51" fill="#b6c8ac"/>
+    <path d="m53 101 4 2h105l3-1 12-9" stroke-width="1.35"/>
+    <path d="M101 59h15v5h-15Z" fill="#a36d2e"/>
+    <path d="M78 90q20 6 31-9 15 15 34 6m-34 8V78M82 90q-9 1-12-5 9-1 12 5Zm10 1q-7-3-6-10 7 2 6 10Zm4 0q-7 0-10 7 8 0 10-7Zm29-2q0-7 9-9-1 7-9 9Zm-6 0q8 1 10 8-8-1-10-8Zm20 0q2-7 10-7-2 7-10 7Z" fill="#7b9579" stroke-width="1.3"/>
+    <path d="m104 81-8-8 6 1 1-6 5 4 3-6 2 7 6-4-2 7 4 1-8 5Z" fill="#617e87" stroke-width="1.5"/>
+    <path d="M32 108Q33 81 17 57m11 26Q29 66 38 61q4 14-10 22Zm-3-7Q7 74 8 64q14 0 17 12Zm6 19Q16 96 11 84q13-1 20 11Zm8 13q12-6 8-16-9 4-8 16Zm149 0q1-30 19-53m-12 18q-8-13-2-23 9 10 2 23Zm-5 16q6-17 22-17-4 13-22 17Zm-2 16q7-13 19-11-3 10-19 11Z" fill="#b3bf98" stroke-width="1.7"/>
+    <path d="M199 39q6-10 12-4 4 7-5 11m-8-6q-11-8-14 0-2 8 8 6m11-8q5-10-2-12-8-2-9 9m9 9q10 7 2 12-7 3-8-8m2-2q-9 7-12 0" fill="#d8a04a" stroke="#82441e" stroke-width="1.4"/>
+    <circle cx="198" cy="41" r="3.3" fill="#82441e" stroke="none"/>
+   </g>
+  </svg>
+ </div>
+</header>
+<main>
+ <div id="lockarea">
+  <div id="gate">
+   <div class="field">
+    <label for="code">Book code</label>
+    <input id="code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····" aria-describedby="hint msg">
+    <button class="primary" id="unlock">Unlock</button>
+   </div>
+   <p id="hint">Enter the book code printed in your copy to unlock all ten timers and all 30 cards.</p>
+  </div>
+  <p id="msg" role="status" aria-live="polite"></p>
+  <p id="persistence" role="status"></p>
+ </div>
+ <nav role="tablist" aria-label="Reading tools">
+  <button id="tt" role="tab" aria-selected="true" aria-controls="timers"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="13.5" r="8.5"/><path d="M9 2h6m-3 0v3m0 4v5l3 2m3-9 2-2"/></svg>Timers</button>
+  <button id="tc" role="tab" aria-selected="false" aria-controls="cards" tabindex="-1"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="17" height="13" rx="2"/><path d="M6 8V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10M6 12h9m-9 4h6"/></svg>Cards</button>
+  <button id="th" role="tab" aria-selected="false" aria-controls="how" tabindex="-1"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.8"/><path d="M9 9a3 3 0 1 1 4 2.8Q12 12 12 14m0 3h.05"/></svg>How to Use</button>
+ </nav>
+ <p id="status" aria-live="polite"></p>
+ <section role="tabpanel" aria-labelledby="tt" id="timers">
+  <div class="sectionHead"><h2 id="timerTitle">10 Story Timers</h2><p id="timed" class="progress" aria-live="polite">0 of 10 stories timed</p></div>
+  <div class="work">
+   <div id="now">
+    <div aria-live="polite" aria-atomic="true">
+     <p id="number" class="kicker">Story 1 of 10</p>
+     <h3 id="storyTitle" tabindex="-1">The Tin Box</h3>
+    </div>
+    <div id="clock" role="timer" aria-label="Time remaining">12:00</div>
+    <div class="track" aria-hidden="true"><span id="bar"></span></div>
+    <p class="choice" id="suggestion">Minutes · 12 suggested</p>
+    <div id="minutes" role="group" aria-labelledby="suggestion">
+     <button aria-label="5 minutes" aria-pressed="false">5</button><button aria-label="10 minutes" aria-pressed="false">10</button><button aria-label="12 minutes" aria-pressed="true">12</button><button aria-label="15 minutes" aria-pressed="false">15</button><button aria-label="20 minutes" aria-pressed="false">20</button>
+    </div>
+    <div class="row"><button id="start">Start</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button></div>
+    <p id="feedback" role="status" aria-live="polite"></p>
+    <div class="tools"><button id="read" aria-pressed="false">Mark as read</button><button id="openCards">Story cards →</button></div>
+   </div>
+   <div id="storyList" role="group" aria-label="Choose a story"></div>
+  </div>
+ </section>
+ <section role="tabpanel" id="cards" aria-labelledby="tc" hidden>
+  <div class="sectionHead"><h2 id="cardsTitle">Index Cards</h2><p id="usedCount" class="progress" aria-live="polite">0 of 30 cards used</p></div>
+  <div class="jump"><label for="jump">Story</label><select id="jump"></select></div>
+  <article id="slip" aria-labelledby="cardTitle">
+   <div aria-live="polite" aria-atomic="true">
+    <p id="cardNo" class="kicker">Card 1 of 30</p>
+    <h3 id="cardTitle"></h3>
+    <p id="question"></p>
+    <p id="cardHint"></p>
+   </div>
+   <div class="cardActions">
+    <button class="primary" id="reveal" aria-expanded="false" aria-controls="answer">Reveal</button>
+    <button id="used" aria-pressed="false">Mark as used</button>
+   </div>
+   <div id="answer" aria-live="polite" hidden><p class="kicker">At the table</p><p id="reply"></p></div>
+  </article>
+  <div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+ </section>
+ <section role="tabpanel" id="how" aria-labelledby="th" tabindex="0" hidden>
+  <h2>How to Use</h2>
+  <p><strong>Pull up a chair.</strong> The Pantry Shelf pairs a timer and three conversation cards with each of the ten stories in <em>The Recipe Box on the Pantry Shelf</em>. You can try the Story 1 timer and cards 1 and 2 without a code.</p>
+  <p><strong>Settle in.</strong> Choose a story under Timers and press Start. Try twelve minutes, or pick a different length. Switching stories pauses the clock. When time runs out, the story counts toward your total. You can also mark it as read yourself.</p>
+  <p><strong>Pass a card.</strong> When you finish a story, choose Story cards to find its first question. Consider your own answer or talk it over with a friend. Press Reveal for one way to look at it, then mark the card as used if you like.</p>
+  <p><strong>Open the whole box.</strong> Look for the QR image and the four-digit book code on the Your Reading Companion page in your book. Scan the image to open this page, then enter the code to unlock all ten timers and all 30 cards.</p>
+  <p><strong>Save your place.</strong> A downloaded copy works offline. Your progress stays in this browser on this device. Closing the page clears the countdowns, but your marked stories and cards stay here if storage is available.</p>
+ </section>
+</main>
+<footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+"use strict";
+const stories = ["The Tin Box","The Pressed Flower","Flour on the Counter","The Initials in the Corner","The Spice Jars","The Covered Dish","The Back Door Neighbor","Two Cards at the Table","The Pencil Copy","A New Card on Top"];
+const cards = [["At the print shop, what kind of writing does June ask to see after Kate shows her the fancy wedding letters?","June wants to see how her aunt writes when she’s on the phone. Whose everyday handwriting would you recognize on a shopping list?"],["Pancakes, gravy or peaches in syrup? Pick a dish you’d be happy to get at Kate’s drive-in.","The waitress has to close her eyes, so you might get a surprise. The fellow who fixed the blinds got the gravy and asked for a straw."],["What would you look for on the gravy recipe if you wanted to make the next dish pop up?","Look for a fold of yellow paper near the top on the front and another near the bottom on the back. The lower one hooks under a fold on the peaches as the gravy comes up."],["Why does Kate reach for a paintbrush when she finds a violet on Little Sugar Cookies and half a violet on Lemon Pie?","She thinks a petal might have come loose. The blue shape on Lemon Pie turns out to be a little color left on the paper."],["Try sketching two up, two out and one down. Where would you leave a little more room?","Take a look at the violet in the eggcup. The broad petal at the bottom needs more room than the other four."],["In the photograph of the two girls at tea, what would you notice first, the white gloves or the plate?","Look beside the teacup for a cookie tipped up just enough to show its pattern. Nell had her eye on the buckles on the photographer’s shoes."],["Where would you put a recipe to keep it out of the flour and butter while you worked?","Nell takes a clothespin off the shoulder of her apron. The rim of the white flour canister makes a handy place to clip June’s copy."],["What happened to the twelve violets in the oven, and how did Kate’s spoon give her a second chance?","The cookies puffed up and the flowers nearly vanished. The edge of the spoon left a clear curve while one cookie was still soft on the hot pan."],["If you were writing on the back of June’s recipe, which detail would you save for her?","Kate draws a hot pan on pads and a spoon pressing a flower after baking. She even finds room for the part about eating the broken cookie."],["If you could ask the woman on the train one more question, what would it be?","Kate has a fine recipe for onion dip and knows the woman carried a trumpet. The one thing she wishes she had asked for is her name."],["What makes the first letter on the coffee recipe look different from the ones on the rolls and the corn?","Try looking at the bottom loop through Kate’s glass. A little extra mark gives the B a leg it never had."],["Where would you return a blue dish with two green stripes if you’d brought it home from the supper?","Start at the middle table on the plan of the gym. The green strokes send you to the collection house on Maple Street."],["When Kate sniffs the nutmeg, she thinks of a punch bowl. What does Nell smell instead?","She thinks of spinach in cream sauce. There was even a bowl of it at the bowling alley good enough to earn a letter to the manager."],["Why would you save a spoonful of the crust for Nell instead of the very middle of the corn?","The edges were what she got at the supper, and she went back for more. A little spice in hot buttered crumbs gives her a much better taste to go by."],["Which part of the tiny brass plate gives Kate the best clue to the brown spice?","Look for the hollow where a thumb wore the middle letters smooth. The letters at either end of nutmeg still stand high enough to fit the paper."],["How would you divide an oval dish into sixteen fair shares with a pencil?","Kate tries wedges and then two rows of eight. Nell would take a good scoop from one end and see how far she could go."],["One ring for a parcel and two for a letter. What would you send across the peonies in the little bag?","Kate and her brother once put in an order for ice cream. A round wet spot on the bottom of the bag tells you how that delivery went."],["Which number belongs to the sewing club, and which two belong to the oven?","Sixteen counts the little molds meant for the club. The big oval gets forty minutes and the little cups get twenty."],["What would you expect to see under the lid of a baking dish that gives a musical rattle?","Ida’s dish holds four stacks of little fluted molds. There’s an envelope for June underneath the napkin, too."],["Why does Ida need sixteen molds for a luncheon where she serves just eight pink salads?","Some come out better than others. Ida likes to choose the eight she’d be willing to take out in public."],["If you could listen to the little hats one at a time, which sound would make you stop?","One gives a dull knock instead of a clear ring. Two molds fit so closely together that a pair of rubber bands comes in handy to get them apart."],["What did a jar of gooseberry jam teach Kate about looking at a word?","Her first boss turned the label upside down. Looking at the white space inside the G helped her find a match."],["Which two little details would you check before deciding the beans and the corn were written by the same person?","Look under the f for a white teardrop lying on its side. Then see where the dot over an i goes when the next letter is a tall l."],["What would you put on the shopping list if you could borrow Nell’s pen for a moment?","Ida has been adding chocolate ice cream every time she walks by. Nell uses her best lettering to put down five cartons."],["What can June do with the stubby yellow pencil that she can’t do as easily with her sharp one?","The flat side brushes gray across the surface and skips the little grooves underneath. June can read the white letters left by the pressure of Aunt Kate’s pen."],["If you were June, would you keep the card with the gray patches or start over on a clean one?","June keeps the first card. One small dent tells her exactly when her aunt looked up to see her coming through the gate."],["Why does June write “Butter the corners first” when the blue dish on the table is oval?","She’s already picturing the square pan at home. If she spends all her butter on the easy middle, the best bits of brown crust can stick in the corners."],["Did June’s drawing look more like dog biscuits or rolling pins to you? What finally gives it away?","Look for the curls between the two shapes. June’s dad brings in the telephone receiver from the hall and lays it right over Kate’s sketch."],["What kitchen job would you put on June’s invitation, and who would you like to call you?","Kate asks Nell to save her some potatoes to peel. The call gives her a chance to come over while there’s still work to share."],["Which seat does Kate ask her brother to save at the drive-in?","She takes the passenger seat beside him. When Kate ran the drive-in as a girl, she never got to go around the block with him."]];
+const key="wr_read_vol59_v1";
+const el=id=>document.getElementById(id);
+const say=(id,text)=>{el(id).textContent=text;};
+const tabButtons=["tt","tc","th"].map(el);
+const durationButtons=[...el("minutes").children];
+const state={open:false,story:0,card:0,done:[],used:[]};
+const clocks=stories.map(()=>({minutes:12,ms:720000}));
+const current=()=>clocks[state.story];
+const two=n=>String(n).padStart(2,"0");
+const locked=i=>!state.open&&i>=2;
+const tellStorage=()=>say("persistence","Storage is off. You can still use this page until you close it.");
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state));}catch(e){tellStorage();}
+}
+function restore(){
+ const valid=(i,n)=>Number.isInteger(i)&&i>=0&&i<n;
+ const list=(a,n)=>Array.isArray(a)?[...new Set(a.filter(i=>valid(i,n)))]:[];
+ try{
+  const s=JSON.parse(localStorage.getItem(key));
+  if(!s)return;
+  state.open=s.open===true;
+  const count=state.open?10:1, limit=state.open?30:2;
+  state.story=valid(s.story,count)?s.story:0;
+  state.card=valid(s.card,limit)?s.card:0;
+  state.done=list(s.done,count);
+  state.used=list(s.used,limit);
+ }catch(e){if(!(e instanceof SyntaxError))tellStorage();}
+}
+function toggle(a,n){const i=a.indexOf(n);if(i<0)a.push(n);else a.splice(i,1);}
+function tab(btn){
+ for(const t of tabButtons){
+  const chosen=t===btn;
+  t.setAttribute("aria-selected",String(chosen));t.tabIndex=chosen?0:-1;
+  el(t.getAttribute("aria-controls")).hidden=!chosen;
+ }
+ if(btn===el("tt"))say("status","");
+ btn.focus();
+}
+tabButtons.forEach((btn,i)=>{
+ btn.onclick=()=>tab(btn);
+ btn.onkeydown=e=>{
+  const next={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key];
+  if(Number.isInteger(next)){tab(tabButtons[next]);return false;}
+ };
+});
+function unlockAll(){
+ const entry=el("code").value;
+ el("code").value="";
+ if(entry.length!==4||![8-3,7-7,2+3,3*3].every((d,i)=>entry[i]===String(d))){
+  say("msg","That code didn't work. Check the four digits printed in your book.");
+  el("code").setAttribute("aria-invalid","true");el("code").focus();return;
+ }
+ state.open=true;save();
+ el("gate").hidden=true;
+ el("msg").className="ok";
+ say("msg","Unlocked. All ten timers and all 30 cards are ready.");
+ drawList();drawCard();tabButtons.find(t=>t.tabIndex===0).focus();
+}
+el("unlock").onclick=unlockAll;
+el("code").onkeydown=e=>{if(e.key==="Enter")unlockAll();};
+el("code").oninput=()=>{
+ el("code").value=el("code").value.replace(/\D/g,"");
+ el("code").removeAttribute("aria-invalid");say("msg","");
+};
+let interval=null,finish=0;
+function drawTime(){
+ const t=current();
+ const seconds=Math.ceil(t.ms/1000);
+ say("clock",two(Math.floor(seconds/60))+":"+two(seconds%60));
+ el("bar").style.width=(100*t.ms/(t.minutes*60000))+"%";
+}
+function controls(){
+ const running=interval!==null;
+ el("start").disabled=running;
+ el("pause").disabled=!running;
+ for(const b of durationButtons){
+  b.disabled=running;
+  b.setAttribute("aria-pressed",String(Number(b.textContent)===current().minutes));
+ }
+}
+function stop(){
+ if(interval!==null)clearInterval(interval);
+ interval=null;controls();
+}
+function drawList(){
+ const read=state.done.includes(state.story);
+ say("read",read?"Read ✓ · Undo":"Mark as read");
+ el("read").setAttribute("aria-pressed",String(read));
+ say("timed",state.done.length+" of 10 stories timed");
+ const buttons=el("storyList").children;
+ stories.forEach((title,i)=>{
+  const b=buttons[i],flag=b.lastElementChild;
+  b.setAttribute("aria-current",String(i===state.story));
+  const closed=!state.open&&i>0;
+  const done=state.done.includes(i);
+  flag.className=done?"flag done":"flag";
+  flag.textContent=closed?"Locked":done?"Read ✓":i===state.story?"Selected":"";
+  if(closed)flag.insertAdjacentHTML("afterbegin",'<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="7" width="11" height="8" rx="2"/><path d="M4 7V4a3 3 0 0 1 6 0v3M7 10v2"/></svg>');
+  el("jump").options[i].textContent=(i+1)+" · "+title+(closed?" (Locked)":"");
+ });
+}
+function showStory(){
+ say("number","Story "+(state.story+1)+" of 10");
+ say("storyTitle",stories[state.story]);
+ drawTime();drawList();controls();
+ say("feedback",current().ms===0?"Time's up for Story "+(state.story+1)+".":"");
+}
+function tick(){
+ if(interval===null)return;
+ current().ms=Math.max(0,finish-Date.now());
+ drawTime();
+ if(current().ms>0)return;
+ stop();
+ if(!state.done.includes(state.story))state.done.push(state.story);
+ save();drawList();
+ const note="Time's up for Story "+(state.story+1)+".";
+ say("feedback",note);
+ if(el("timers").hidden)say("status",note);
+}
+function selectStory(i){
+ if(!state.open&&i>0){
+  say("msg","");el("code").removeAttribute("aria-invalid");el("code").focus();return;
+ }
+ if(state.story!==i){
+  tick();stop();
+  state.story=i;save();showStory();
+ }
+ el("storyTitle").focus();
+ el("now").scrollIntoView({block:"nearest"});
+}
+stories.forEach((title,i)=>{
+ const b=document.createElement("button");
+ b.innerHTML='<span class="idx"></span><span></span><span class="flag"></span>';
+ b.children[0].textContent=two(i+1);b.children[1].textContent=title;
+ b.onclick=()=>selectStory(i);
+ el("storyList").appendChild(b);
+ el("jump").add(new Option(title,String(i)));
+});
+function reset(){
+ stop();current().ms=current().minutes*60000;
+ drawTime();say("feedback","");
+}
+for(const b of durationButtons)b.onclick=()=>{current().minutes=Number(b.textContent);reset();};
+el("start").onclick=()=>{
+ if(interval!==null||(!state.open&&state.story>0))return;
+ if(!current().ms)reset();
+ say("feedback","");finish=Date.now()+current().ms;
+ interval=setInterval(tick,200);controls();
+};
+el("pause").onclick=()=>{
+ tick();stop();
+ if(current().ms>0)say("feedback","Paused.");
+};
+el("reset").onclick=reset;
+el("read").onclick=()=>{toggle(state.done,state.story);save();drawList();};
+document.addEventListener("visibilitychange",tick);
+window.addEventListener("pageshow",tick);
+function drawUsed(){
+ const used=state.used.includes(state.card);
+ el("used").setAttribute("aria-pressed",String(used));
+ say("used",used?"Used ✓ · Undo":"Mark as used");
+ say("usedCount",state.used.length+" of 30 cards used");
+}
+function drawCard(){
+ const n=state.card,i=Math.floor(n/3),closed=locked(n);
+ el("jump").value=String(i);
+ say("cardNo","Card "+(n+1)+" of 30");
+ say("cardTitle","Story "+(i+1)+" — "+stories[i]);
+ say("question",closed?"Locked":cards[n][0]);
+ say("cardHint",closed?el("hint").textContent:"");
+ say("reply","");el("answer").hidden=true;
+ el("reveal").disabled=closed;el("used").disabled=closed;
+ el("reveal").setAttribute("aria-expanded","false");say("reveal","Reveal");
+ drawUsed();
+}
+function selectCard(n){
+ state.card=(n+30)%30;drawCard();save();
+}
+el("openCards").onclick=()=>{selectCard(3*state.story);tab(el("tc"));};
+el("jump").onchange=()=>selectCard(3*Number(el("jump").value));
+el("prev").onclick=()=>selectCard(state.card-1);
+el("next").onclick=()=>selectCard(state.card+1);
+el("shuffle").onclick=()=>{
+ const limit=state.open?30:2;
+ const pool=Array.from({length:limit},(_,i)=>i).filter(i=>i!==state.card);
+ selectCard(pool[Math.floor(Math.random()*pool.length)]);
+};
+el("used").onclick=()=>{
+ if(locked(state.card))return;
+ toggle(state.used,state.card);save();drawUsed();
+};
+el("reveal").onclick=()=>{
+ if(locked(state.card))return;
+ const show=el("answer").hidden;
+ el("answer").hidden=!show;
+ say("reply",show?cards[state.card][1]:"");
+ say("reveal",show?"Hide":"Reveal");
+ el("reveal").setAttribute("aria-expanded",String(show));
+};
+restore();el("gate").hidden=state.open;showStory();drawCard();
+</script>
+</body>
+</html>
