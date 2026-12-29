@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>The Waiting Room · READ · Volume 31</title>
+<style>
+:root{--paper:#F7F1E3;--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--rule:#c9b994;--line:#d6c8aa;--white:#fffcf4;--rust:#82441e;font:100% Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font-size:1.125rem;line-height:1.5;border-top:5px solid var(--pine)}
+main,header,footer{width:min(92%,60rem);margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{color:var(--pine);line-height:1.13;font-weight:normal;text-wrap:balance}
+h1{font-size:clamp(2.12rem,9vw,4rem);letter-spacing:-.04em;margin:.25rem 0}
+h2{font-size:clamp(1.6rem,4.8vw,2rem);letter-spacing:-.025em}
+h3{font-size:1.62rem}
+header{text-align:center;padding:1.15rem 0 1rem}
+header p{font-size:1.075rem;line-height:1.38;text-wrap:balance}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:.3rem;color:var(--pine);font-size:.92rem;letter-spacing:.065em}
+.brand strong{font-size:.84rem;letter-spacing:.12em}
+.rail{flex:1;height:4px;border-block:1px solid var(--rule)}
+.brand svg{height:2.55rem;flex:0 1 3.6rem;min-width:2.1rem;color:var(--rust)}
+button,input{font:inherit;border:1px solid var(--rule);border-radius:.35rem;min-width:0;min-height:48px;background:var(--white);color:var(--pine);padding:.44rem .85rem}
+button{cursor:pointer;line-height:1.2;touch-action:manipulation}
+button:disabled{color:#5d655f;border-color:#cec3a9;cursor:default}
+button:enabled:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset}
+button:enabled:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.solid,#minutes [aria-pressed=true],#read[aria-pressed=true],#used[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:var(--white)}
+.solid:enabled:hover{background:var(--green)}
+#gate{border:1px solid var(--rule);background:var(--white);padding:.85rem 1rem;border-radius:.5rem}
+.codeRow{display:flex;gap:.65rem;align-items:center;justify-content:center}
+.codeRow label{color:var(--pine);font-weight:bold}
+input{width:6rem;text-align:center;letter-spacing:.2rem;background:var(--paper);font-size:1.3rem}
+#hint,#cardHint,#msg,#feedback,#storage{font-size:1rem;line-height:1.35;text-align:center;color:var(--rust);text-wrap:pretty}
+#hint,#cardHint:not(:empty),#msg:not(:empty),#feedback:not(:empty),#storage:not(:empty){margin-top:.62rem}
+#msg,#feedback{font-weight:bold}
+nav{display:flex;align-items:end;gap:.2rem;margin:.85rem 0 1.2rem;border-bottom:1px solid var(--rule)}
+nav button{border:0;border-bottom:4px solid transparent;flex:1;padding:.45rem .2rem;background:transparent;border-radius:0;min-height:52px}
+nav button[aria-selected=true]{border-color:var(--pine);font-weight:bold}
+.heading{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.28rem 1.1rem}
+.heading p{color:var(--rust);font-size:1.04rem}
+.track{height:.26rem;background:var(--line);margin:.72rem 0 1.05rem}
+.track span{display:block;background:var(--green);height:100%;width:0}
+.layout{display:grid;grid-template-columns:1.05fr 1fr;gap:1.5rem;align-items:start}
+.ticket{position:relative;text-align:center;background:var(--white);border:1px solid var(--rule);border-radius:.55rem;padding:1.25rem;box-shadow:0 4px 0 #e8dfc9}
+.eyebrow{color:var(--rust);font-size:.95rem;font-weight:bold;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.28rem}
+.eyebrow:after,.eyebrow:before{content:"";display:inline-block;width:1.65em;vertical-align:middle;border-top:1px solid var(--gold);margin:0 .65em}
+.dial{display:flex;align-items:center;justify-content:center;width:100%;margin:.8rem 0 .66rem;color:var(--pine)}
+.dial:before,.dial:after{content:"";width:2.55rem;height:1rem;border-block:3px double var(--rule);margin:0 1.05rem}
+#clock{font-size:clamp(4rem,15vw,5.2rem);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+#minutes,.actions{display:flex;justify-content:center;gap:.48rem}
+#minutes button,.actions button{flex:1;padding:.35rem .26rem}
+#minutes{margin:.36rem 0 .78rem}
+.caption{font-size:1rem;font-style:italic;color:#554e41}
+.stub{border-top:1px dashed var(--rule);margin-top:1.15rem;padding-top:.95rem}
+#read,#used,#reveal{width:100%}
+#storyList{display:grid;gap:.38rem}
+#storyList button{display:grid;grid-template-columns:1.55rem 1fr auto;align-items:center;gap:.5rem;text-align:left;background:transparent;border-color:transparent;border-bottom-color:var(--line);border-radius:0;min-height:55px;padding:.6rem .4rem}
+#storyList button[aria-current=true]{background:var(--white);border:1px solid var(--rule);border-inline-start:4px solid var(--green);border-radius:.32rem}
+.idx,.flag{font-size:.94rem;color:var(--rust)}
+.flag{text-align:right}
+#cards .ticket,#how{margin:auto;max-width:40rem}
+#question{font-size:clamp(1.4rem,4vw,1.8rem);line-height:1.35;padding:1.45rem .35rem;text-wrap:pretty}
+#answer{text-align:left;padding:1rem;border-left:3px solid var(--gold);background:var(--paper);margin-top:1rem}
+#answer strong{color:var(--rust);font-size:1.05rem}
+#cards .actions{margin-bottom:.75rem}
+#how p{margin:.95rem 0;line-height:1.62}
+footer{border-top:3px double var(--rule);color:var(--pine);text-align:center;margin-top:2rem;padding:1.2rem 0 2rem;font-size:.97rem;text-wrap:balance}
+[hidden]{display:none!important}
+@media(max-width:48rem){.layout{grid-template-columns:1fr}.ticket{padding:1.05rem}.brand strong{letter-spacing:.06em;font-size:.77rem}.brand{letter-spacing:.025em;font-size:.875rem}.rail{max-width:12rem}.brand svg{height:2.1rem;flex-basis:2.6rem}header{padding:.75rem 0 .93rem}#gate{padding:.75rem .85rem}.codeRow{gap:.52rem}.heading{gap:.16rem .9rem}nav{margin:.65rem 0 1rem}#storyList button{padding:.75rem .28rem}.track{margin:.58rem 0 .95rem}.dial{margin:.5rem 0}.dial:before,.dial:after{width:2rem;margin:0 .72rem}input{width:5.35rem}}
+@media(max-width:23rem){#gate,.ticket{padding:.68rem}.codeRow{gap:.38rem;flex-wrap:wrap}.brand{gap:.12rem}.brand svg{flex-basis:2rem}.brand strong{letter-spacing:.025em}.codeRow button{padding-inline:.58rem}.actions{gap:.28rem}nav button{font-size:1.04rem}.flag{font-size:.88rem}}
+@media(forced-colors:active){button[aria-selected=true],button[aria-pressed=true]{border:3px solid Highlight}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><strong>WREN &amp; REASON</strong><i class="rail"></i>
+<svg aria-hidden="true" viewBox="0 0 56 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+<circle cx="28" cy="24" r="20"/><circle cx="28" cy="24" r="16.5" stroke-width="1"/>
+<path d="M28 10v2m0 24v2M14 24h2m24 0h2M28 24l-7-5m7 5 10-7" stroke-width="2.3"/><circle cx="28" cy="24" r="1.6" fill="currentColor"/>
+</svg>
+<i class="rail"></i><span>READ · Volume 31</span></div>
+<h1>The Waiting Room</h1>
+<p>A Reading Companion to <em>The Clock on the Depot Wall</em></p>
+</header>
+<main>
+<div id="lockarea">
+<div id="gate">
+<div class="codeRow"><label for="code">Book code</label><input id="code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="hint msg"><button class="solid" id="unlock">Unlock</button></div>
+<p id="hint">Enter the book code printed in your copy to unlock all ten timers and all 30 cards.</p>
+</div>
+<p id="msg" role="status" aria-live="polite"></p><p id="storage" role="status"></p>
+</div>
+<nav role="tablist" aria-label="Reading tools">
+<button id="tt" role="tab" aria-controls="timers" aria-selected="true">Timers</button>
+<button id="tc" role="tab" aria-controls="cards" aria-selected="false" tabindex="-1">Cards</button>
+<button id="th" role="tab" aria-controls="how" aria-selected="false" tabindex="-1">How to Use</button>
+</nav>
+<section id="timers" role="tabpanel" aria-labelledby="tt">
+<div class="heading"><h2 id="timerTitle">10 Story Timers</h2><p id="timed" aria-live="polite">0 of 10 stories timed</p></div>
+<div class="track" aria-hidden="true"><span id="timeBar"></span></div>
+<div class="layout">
+<article id="now" class="ticket" aria-labelledby="storyTitle">
+<p class="eyebrow" id="number">Story 1 of 10</p>
+<h3 id="storyTitle" aria-live="polite">The Morning Winding</h3>
+<div class="dial"><span id="clock" role="timer" aria-label="Time remaining">12:00</span></div>
+<p class="caption">Minutes · 12 recommended</p>
+<div id="minutes" role="group" aria-label="Choose minutes"></div>
+<div class="actions"><button id="start" class="solid">Start</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button></div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<div class="stub"><button id="read" aria-pressed="false">Mark as read</button></div>
+</article>
+<div id="storyList" role="group" aria-label="Choose a story"></div>
+</div>
+</section>
+<section id="cards" hidden role="tabpanel" aria-labelledby="tc">
+<div class="heading"><h2 id="cardsTitle">Timetable Cards</h2><p id="usedCount" aria-live="polite">0 of 30 cards used</p></div>
+<div class="track" aria-hidden="true"><span id="cardBar"></span></div>
+<article class="ticket" aria-labelledby="cardTitle">
+<div aria-live="polite" aria-atomic="true"><p id="cardNo" class="eyebrow">Card 1 of 30</p>
+<h3 id="cardTitle"></h3><p id="question"></p></div>
+<button id="reveal" class="solid" aria-expanded="false" aria-controls="answer">Reveal</button>
+<div id="answer" hidden aria-live="polite"><strong>Something to consider</strong><p id="reply"></p></div>
+<p id="cardHint" aria-live="polite"></p>
+<div class="stub"><div class="actions"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<button id="used" aria-pressed="false">Mark as used</button></div>
+</article>
+</section>
+<section id="how" hidden role="tabpanel" aria-labelledby="th">
+<h2>How to Use</h2>
+<p>Open <em>The Clock on the Depot Wall</em> to any of the ten stories. In The Waiting Room, choose the matching title under <strong>Timers</strong>. Try twelve minutes or pick a different length and press Start. Take all the time you like.</p>
+<p>Pause keeps your place on the timer. Reset returns it to the full interval. Switching stories resets the clock. When the time runs out, the story counts toward your progress. You can also mark a story as read yourself or undo that mark.</p>
+<p>Under <strong>Cards</strong>, look for three questions per story. Read one aloud or think it over on your own. Reveal opens a suggestion. Mark the cards you use, or shuffle for a surprise.</p>
+<p>The first timer and the first two cards are open to everyone. Look for the QR image and four-digit book code on the <em>Your Reading Companion</em> page in your book. Scan the image to open this page, then enter the code at the top to open all ten timers and all 30 cards.</p>
+<p>A saved copy of this file works offline. Your progress stays in this browser on this device. Clearing browser storage clears your progress and the unlock setting.</p>
+</section>
+</main>
+<footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+"use strict";
+const stories = ["The Morning Winding", "The Chalkboard Timetable", "The Crate of Flowers", "The Man Who Never Boards", "The Ticket with a Fold", "Waiting for the 4:15", "The Thermos on the Bench", "The Boy at the Window", "The Chalk Star", "The Station Cat's Bench"];
+const cards = [["What sound would you listen for before you climbed Frank’s stepladder?", "Vivian makes a row of pencil loops in time with the clock. Listen for the long gap after each pair of beats when Frank gets the pendulum moving again."], ["Which two clues help Frank and Edna find what fell behind the bench?", "Vivian hears a clatter like a nickel dropping. Edna’s weighted string shows that the dial is crooked, and Frank finds a little maple wedge with green paint on it."], ["Would you have drawn Frank holding the key or holding the ladder?", "Frank looks stiff when he poses with the key. When Vivian takes his place, he looks up at her with the same pleasure he felt watching her fly a kite."], ["If you were heading to Pine Lake with a picnic, which way would you go?", "The eastbound local lets you off at the picnic grounds. The other route saves ten minutes, but you have to get through the hotel lobby in respectable clothes."], ["How does a wastebasket help June test her new timetable?", "Frank carries it as a suitcase when he tries out the new spot for the board. Picture the old view from the line, with somebody’s shoulder or luggage in the way."], ["What does Effie get to ask at the fair that she might have hesitated to ask that morning?", "She walks up to the gate to see about a seat with room for two tall women’s knees. Earlier, she had trouble getting past the usual question about Pine Lake."], ["Which of Nell’s old window displays would have kept you on the sidewalk for a second look?", "You might stay for the soap dish with the little yellow duck. June’s mother kept the family downtown an extra hour so her husband could see it."], ["Why does Nell ask a customer to walk the platform with his flowers twice?", "She wants to see what the breeze does with the ribbon. Going one way he looks eager to see his wife, and coming back he seems to be eating a very long noodle."], ["What do the sisters each expect to see through the coach window?", "Nell thinks Rita has promised the girls a show. Rita says she told them about Nell’s wave, yet she has gone out and bought a wastebasket to wear just for her sister."], ["Where would you put Teddy for the best view of his grandfather at work?", "Arthur starts with the view from the depot bench. With Vivian’s help, Arthur draws Teddy a seat in the cab and lets the whole town slide past the window."], ["What goes wrong with Arthur’s first set of wheels?", "The sizes keep changing as he draws, so the engine hops along like a rabbit. A ruler under the wheels helps smooth out the ride."], ["Which detail of Vera’s send-off would you keep if you had room for only a few drawings?", "I’d keep the little fingers moving against the glass, one after the other. Arthur even adds four sheets so Teddy can catch the gesture."], ["What makes the two holes in the folded ticket worth a second look?", "They line up when June looks through them. The round holes also differ from Frank’s diamond and the morning conductor’s crescent."], ["How do June and Frank work out when the ticket was folded?", "Frank folds a fresh slip while the ink is wet. The second, backward impression helps them spot the same telltale mark on the ticket."], ["What has Pearl been helping Otis rehearse all summer?", "She’s been playing June while her brother practices asking June out. You could talk about why June lets him try out the invitation in his own words."], ["Why does Lou’s mother circle a straw hat in the picnic picture?", "Look down in the corner of the picture. The hat belongs to the photographer’s shadow, the only part of Lou that made it into that family outing on film."], ["Which would you rather watch at the depot, the Grays rehearsing or Della trying out the cups and saucers?", "The traveling man makes a willing stand-in for Max, even if he is six inches too short. At the table, two separate shopping trips come together with a little china click."], ["What does Della notice about Hal just as she takes the first photograph?", "He has a lock of Lou’s hair between his fingers. His cuff button caught it during rehearsal, and now he’s making sure it stays clear."], ["How does a spot of jelly give two strangers a reason to share their lunch?", "Leonard puts his hat on Cora’s sandwich. He offers her some ham, and she finds two uses for her tea, one of them on the brim of his hat."], ["Why might Cora keep the apple seeds a little longer than usual?", "On Leonard’s floor plan, a saltshaker stands in for a round table. The seeds are chairs, and one of them slips between the slats of the bench."], ["What does Cora want room for at breakfast, and how does Leonard pick up on it?", "Cora wants to spread out the whole Sunday paper. When Leonard writes out her change of address, the request to bring a newspaper turns it into an invitation for one."], ["What does Teddy count with buckeyes, and why does he set the seventh one apart?", "Each buckeye stands for a train. On the seventh train, a man in a hat knows just where to look for the woman who came to see him off, and he waves first."], ["If you were looking for Teddy through a bright depot window, what would give him away?", "Look in the little patch of shade under the canvas. The end of a telephone receiver shows up before Teddy does."], ["What is Arthur’s right hand doing as he rides beside Ruth?", "His hand moves a little above his knee as the train goes down a grade. Ruth can feel her father running the train from a passenger seat."], ["What gives away the person who draws the chalk star each Friday?", "Gil has seen those two widely spaced points on his lunch checks. The same star marks the price of the coffee Agnes brings to his train."], ["Which would you rather find waiting for you at a station, a paper crown or a cup of coffee?", "A little girl brings her father a crown that he wears over his hat in the rain. Agnes borrows the idea of meeting a train and brings Gil coffee instead."], ["Why does Gil finally understand the little curtsy Agnes gives him?", "He bows to a driver while carrying her coffee and spills some into the saucer. Try picturing the difference a small bend at the knees would make."], ["June and Nell have known each other for nine years. What keeps turning up between them?", "June thinks of the cashbox at all those events. Try picturing the two women once the money is counted and everyone else has gone home."], ["How does the story of the two dishes of custard change June’s idea of a good evening?", "June can still see Nell in a borrowed hat, making people laugh. She learns how long Nell waited in the cloakroom to share dessert with her."], ["What would you add to the agreement on the doughnut sack, and who would you ask to sign it?", "Nell wants to finish her popcorn without getting a job to do. The man with the bass fiddle witnesses their pact, then gives the friends a tune to take to the movies."]];
+const key="wr_read_vol31_v1";
+const el=id=>document.getElementById(id);
+let state={open:false,last:0,read:[],used:[]};
+function warn(){el("storage").textContent="Storage is unavailable. Your choices will last for this session."}
+try{
+ const saved=JSON.parse(localStorage.getItem(key)||"{}")||{};
+ const safe=(list,n)=>Array.isArray(list)?[...new Set(list.filter(i=>Number.isInteger(i)&&i>=0&&i<n))]:[];
+ state.open=saved.open===true;
+ state.last=safe([saved.last],state.open?10:1)[0]||0;
+ state.used=safe(saved.used,state.open?30:2);
+ state.read=safe(saved.read,state.open?10:1);
+}catch(e){warn()}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){warn()}}
+const tabs=["tt","tc","th"].map(el);
+function selectTab(tab){
+ for(const b of tabs){const yes=b===tab;b.tabIndex=yes?0:-1;b.setAttribute("aria-selected",String(yes));el(b.getAttribute("aria-controls")).hidden=!yes}
+ tab.focus()
+}
+tabs.forEach((b,i)=>{
+ b.onclick=()=>selectTab(b);
+ b.onkeydown=evt=>{
+ const k=evt.key;
+ if(k==="ArrowRight"||k==="ArrowLeft")selectTab(tabs[(i+(k==="ArrowRight"?1:2))%3]);
+ if(k==="Home")selectTab(tabs[0]);
+ if(k==="End")selectTab(tabs[2])
+ }
+});
+function toggle(list,n){let pos=list.indexOf(n);if(pos===-1)list.push(n);else list.splice(pos,1);save()}
+function label(id,value){el(id).textContent=value}
+function requestCode(){el("code").focus();label("msg","This story is locked.")}
+function unlock(){
+ const entry=el("code").value;
+ el("code").value="";
+ if(entry.length!==4||![10-5,2-2,6/2,3-2].every((d,i)=>entry[i]===String(d))){
+ label("msg","That code didn't work. Check the four digits printed in your book.");el("code").focus();return
+ }
+ state.open=true;save();el("gate").hidden=true;
+ label("msg","Unlocked. All ten timers and all 30 cards are ready.");
+ updateList();showCard();tabs.find(b=>b.tabIndex===0).focus()
+}
+el("code").addEventListener("input",()=>{el("code").value=el("code").value.replace(/[^0-9]/g,"");label("msg","")});
+el("code").onkeydown=e=>{if(e.key==="Enter")unlock()};
+el("unlock").onclick=unlock;
+let duration=12, remaining=720000, interval=null, until=0;
+const locked=i=>i>0&&!state.open;
+const pad=n=>String(n).padStart(2,"0");
+function drawTime(){
+ const seconds=Math.ceil(remaining/1000);
+ label("clock",pad(Math.floor(seconds/60))+":"+pad(seconds%60));
+ el("start").disabled=interval!==null;el("pause").disabled=interval===null
+}
+function stopTimer(){if(interval!==null)clearInterval(interval);interval=null}
+function tick(){
+ if(interval===null)return;
+ remaining=Math.max(0,until-Date.now());
+ if(!remaining){
+ stopTimer();
+ label("feedback","Time's up for Story "+(state.last+1)+".");
+ if(!state.read.includes(state.last))toggle(state.read,state.last);
+ updateList()
+ }
+ drawTime()
+}
+function reset(){stopTimer();remaining=duration*60000;label("feedback","");drawTime()}
+function choose(n){
+ duration=n;
+ for(const b of el("minutes").children)b.setAttribute("aria-pressed",String(+b.textContent===n));
+ reset()
+}
+for(const n of [5,10,12,15,20]){
+ const btn=document.createElement("button");btn.textContent=n;btn.setAttribute("aria-label",n+" minutes");btn.onclick=()=>choose(n);
+ el("minutes").append(btn)
+}
+el("start").onclick=()=>{
+ if(locked(state.last)||interval!==null)return;
+ if(remaining===0)reset();
+ until=Date.now()+remaining;interval=setInterval(tick,200);label("feedback","");drawTime()
+};
+el("pause").onclick=()=>{tick();if(remaining>0){stopTimer();drawTime();label("feedback","Timer paused.")}};
+el("reset").onclick=reset;
+el("read").onclick=()=>{if(!locked(state.last)){toggle(state.read,state.last);updateList()}};
+document.addEventListener("visibilitychange",tick);
+stories.forEach((title,i)=>{
+ const b=document.createElement("button");
+ b.innerHTML='<span class="idx">'+pad(i+1)+'</span><span></span><span class="flag"></span>';
+ b.children[1].textContent=title;
+ b.onclick=()=>{
+ if(locked(i)){requestCode();return}
+ if(i!==state.last){state.last=i;choose(12);updateList();save()}
+ el("now").scrollIntoView({block:"nearest"})
+ };
+ el("storyList").append(b)
+});
+function updateList(){
+ label("number","Story "+(state.last+1)+" of 10");label("storyTitle",stories[state.last]);
+ label("timed",state.read.length+" of 10 stories timed");el("timeBar").style.width=(10*state.read.length)+"%";
+ const done=state.read.includes(state.last);
+ el("read").setAttribute("aria-pressed",String(done));label("read",done?"Read ✓ · Undo":"Mark as read");
+ Array.from(el("storyList").children).forEach((b,i)=>{
+ b.setAttribute("aria-current",String(i===state.last));
+ b.lastElementChild.textContent=locked(i)?"Locked":state.read.includes(i)?"Read ✓":"12 min"
+ })
+}
+let at=0;
+function closed(){return at>=2&&!state.open}
+function usedCount(){
+ label("usedCount",state.used.length+" of 30 cards used");
+ el("cardBar").style.width=(100*state.used.length/30)+"%";
+ const marked=state.used.includes(at);
+ el("used").setAttribute("aria-pressed",String(marked));label("used",marked?"Used ✓ · Undo":"Mark as used")
+}
+function showCard(){
+ let story=Math.floor(at/3);
+ label("cardNo","Card "+(at+1)+" of 30");label("cardTitle","Story "+(story+1)+" — "+stories[story]);
+ el("answer").hidden=true;el("reveal").setAttribute("aria-expanded","false");
+ label("reveal","Reveal");label("question",closed()?"Locked":cards[at][0]);label("reply",closed()?"":cards[at][1]);
+ el("reveal").disabled=el("used").disabled=closed();
+ label("cardHint",closed()?el("hint").textContent:"");usedCount()
+}
+el("reveal").onclick=()=>{
+ if(closed())return;
+ const open=el("answer").hidden;el("answer").hidden=!open;
+ el("reveal").setAttribute("aria-expanded",String(open));label("reveal",open?"Hide":"Reveal")
+};
+el("prev").onclick=()=>{at=(at+29)%30;showCard()};
+el("next").onclick=()=>{at=(at+1)%30;showCard()};
+el("shuffle").onclick=()=>{const count=state.open?30:2;at=closed()?Math.floor(Math.random()*count):(at+1+Math.floor(Math.random()*(count-1)))%count;showCard()};
+el("used").onclick=()=>{if(!closed()){toggle(state.used,at);usedCount()}};
+el("gate").hidden=state.open;choose(12);updateList();showCard();
+</script>
+</body>
+</html>
