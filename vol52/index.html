@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>Pick a Pumpkin · READ · Volume 52</title>
+<style>
+:root{--paper:#F7F1E3;--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--rule:#c9b994;--line:#d6c8aa;--ivory:#fffcf4;--rust:#82441e;--wash:#f0e6d1;--moss:#e5ecdf}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--paper);color:var(--ink);font:100% Georgia,"Times New Roman",serif}
+body{font:1.125rem/1.5 Georgia,"Times New Roman",serif;margin:0 auto;max-width:63rem;padding:0 clamp(.875rem,4vw,2.5rem) 2rem;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit;line-height:1.2;border:1px solid var(--rule);background:var(--ivory);border-radius:.5rem;min-height:48px;padding:.55rem .65rem;min-width:0}
+button{cursor:pointer;color:var(--pine);touch-action:manipulation;transition:background-color .16s,box-shadow .16s}
+button:disabled{cursor:default;color:#685f4d;background:#f5f0e4}
+button:active:enabled{box-shadow:inset 0 2px 4px #163e3522}
+button.primary,#minutes button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:var(--ivory)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:normal;color:var(--pine);line-height:1.13}
+h1{font-size:clamp(2.35rem,11.25vw,4.5rem);letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(1.35rem,6.2vw,1.875rem);letter-spacing:-.024em}
+h3{font-size:clamp(1.4rem,6vw,1.75rem);text-wrap:balance}
+.bar,.heading,.unlockrow,nav,.tab,footer,.eyebrow,.action,.controls,.mark{display:flex;align-items:center}
+.bar,.heading{justify-content:space-between;gap:.25rem;flex-wrap:wrap}
+.bar{padding:1rem 0 .65rem;border-bottom:1px solid var(--rule);color:var(--pine);font-size:.97rem}
+.bar strong{font-size:.84rem;letter-spacing:.11em}
+.masthead{text-align:center;padding:.4rem 0 1rem}
+.scene{display:block;width:min(92%,22.5rem);height:auto;margin:0 auto .05rem}
+.subtitle em{display:block}
+.subtitle{line-height:1.3;margin:.4rem auto 0;max-width:23rem;font-size:1.09rem;text-wrap:balance}
+#lockarea{color:var(--pine);border:1px solid var(--line);border-radius:.6rem;background:var(--wash);padding:.8rem .9rem}
+#lockarea:has(#gate[hidden]):has(#msg:empty):has(#storage:empty){display:none}
+#gate{display:grid;gap:.45rem}
+.unlockrow{gap:.6rem}
+label{font-weight:bold;white-space:nowrap}
+#code{width:100%;flex:1 1 6rem;text-align:center;letter-spacing:.22em;padding:0 .25rem;scroll-margin-top:2rem;border-color:#96815e}
+#unlock{padding-inline:1rem}
+#hint,#msg,#storage{font-size:1rem;line-height:1.35;text-wrap:balance}
+#msg:not(:empty),#storage:not(:empty){font-weight:bold}
+#msg[data-error],#storage{color:var(--rust)}
+#gate:not([hidden])~p:not(:empty){margin-top:.4rem}
+nav{margin:1rem 0 1.15rem;border-bottom:1px solid var(--rule)}
+.tab{justify-content:center;gap:.4rem;flex:1 1 0;min-height:50px;padding:.65rem .25rem;border:0;background:transparent;border-radius:.35rem .35rem 0 0;position:relative}
+.tab[aria-selected=true]{font-weight:bold;color:var(--pine)}
+.tab[aria-selected=true]:after{content:"";position:absolute;bottom:-1px;left:4%;width:92%;height:3px;background:var(--pine);border-radius:.2rem}
+.icon{width:1.12em;height:1.12em;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.heading{margin-bottom:.85rem}
+.count,.small,.status{color:var(--green);font-size:1rem;line-height:1.3}
+.sheet{background:var(--ivory);border:1px solid var(--rule);box-shadow:0 3px 0 #eadebf80;border-radius:.8rem;text-align:center;padding:1.25rem 1rem .875rem}
+.eyebrow{justify-content:center;gap:.65rem;color:var(--rust);text-transform:uppercase;font-size:.825rem;line-height:1.4;letter-spacing:.12em;font-weight:bold;margin-bottom:.42rem}
+.eyebrow:before,.eyebrow:after{content:"";width:2rem;height:1px;background:var(--rule)}
+#clock{color:var(--pine);font-size:clamp(4.25rem,19vw,5.75rem);letter-spacing:-.037em;font-variant-numeric:tabular-nums;line-height:1.16;margin:.4rem auto .2rem}
+#minutes,.controls{display:grid;gap:.45rem}
+#minutes{grid-template-columns:repeat(5,minmax(0,1fr));margin:.5rem 0 .8rem}
+#minutes button{padding:.35rem}
+.controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+.action,.mark{justify-content:center;gap:.4rem}
+.action{padding-inline:.2rem}
+.mark{border:0;background:transparent;margin:.35rem auto 0;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.25em}
+.mark[aria-pressed=true]{color:var(--rust)}
+#feedback:not(:empty),#ambient:not(:empty){color:var(--rust);margin-top:.75rem}
+#ambient:not(:empty){margin-bottom:1rem}
+#now,#storyTitle{scroll-margin-top:1.5rem}
+.storyHead{font-size:1.4rem;margin-bottom:.65rem}
+#choose{margin-top:1.75rem}
+#storyList button{display:grid;grid-template-columns:1.8rem 1fr auto;gap:.45rem;align-items:center;background:transparent;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;padding:.85rem .25rem;line-height:1.28}
+#storyList button:last-child{border-bottom:1px solid var(--line)}
+#storyList button[aria-current=true]{background:var(--moss)}
+#storyList button[aria-current=true] .name{font-weight:bold}
+.serial{color:var(--rust);text-align:center;font-size:1rem;font-variant-numeric:tabular-nums}
+.status{color:var(--rust);font-size:.95rem}
+#storyList button[aria-current=true] .status{color:var(--pine)}
+#cards,#how{max-width:40rem;margin-inline:auto}
+#cardTitle{font-size:1.15rem;line-height:1.35;font-style:italic}
+#question{font-size:clamp(1.45rem,6.5vw,1.9rem);line-height:1.3;text-wrap:balance;margin:1.1rem 0}
+#reveal{min-width:8rem}
+#cardHint{color:var(--rust);margin:.65rem 0}
+#answer{text-align:left;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--rule)}
+#reply{margin-bottom:.4rem}
+#cards .controls{margin-top:1.1rem;grid-template-columns:1.15fr 1fr 1fr}
+#cards .controls button{padding-inline:.2rem}
+#how h2{margin-bottom:.9rem}
+#how p{margin-bottom:1.15rem}
+#how strong{color:var(--pine)}
+footer{margin-top:2rem;border-top:1px solid var(--rule);color:var(--green);text-align:center;justify-content:center;font-size:.95rem;padding-top:1rem}
+@media (hover:hover){
+ button:enabled:hover,#storyList button:hover{background-color:#eee4ce}
+ button.primary:hover:enabled,#minutes button[aria-pressed=true]:hover{background:var(--green)}
+}
+@media (max-width:26rem){.tab{font-size:1.045rem}.tab:last-child{flex:1.25}.action .icon{display:none}}
+@media (max-width:22.4rem){.bar strong{font-size:.75rem}.bar{font-size:.85rem}.tab .icon{display:none}.unlockrow{gap:.3rem}#unlock{padding-inline:.55rem}.sheet{padding-inline:.65rem}.controls{font-size:1.025rem}}
+@media (max-width:19rem){.unlockrow{flex-wrap:wrap}.unlockrow input{min-width:4rem}#minutes{grid-template-columns:repeat(3,1fr)}.controls,#cards .controls{grid-template-columns:1fr}.bar{justify-content:center}}
+@media (min-width:40rem){
+ .masthead{display:grid;grid-template-columns:1fr 42%;align-items:center;text-align:left;padding:1.6rem 0}
+ .scene{grid-area:1/2;width:100%;margin:0}
+ h1{font-size:clamp(2.8rem,6.6vw,4.5rem)}
+ .subtitle{font-size:1.23rem;margin:.5rem 0 0}
+ #gate{grid-template-columns: minmax(18.25rem,22rem) 1fr;gap:1.3rem;align-items:center}
+ #lockarea{padding:.9rem 1.15rem}
+ .tab{font-size:1.25rem;gap:.6rem}
+ .heading{margin-bottom:1.05rem}
+ .sheet{padding:1.65rem 1.65rem 1rem}
+ #cardTitle{font-size:1.35rem}
+ #question{margin:1.5rem 0}
+}
+@media (min-width:52rem){
+ .columns{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:start}
+ #choose{margin-top:0}
+ #now{position:sticky;top:1.1rem}
+ #storyList button{padding-block:.75rem}
+ .sheet{padding-top:2.05rem}
+ #clock{margin-top:.75rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><strong>WREN &amp; REASON</strong><span>READ · Volume 52</span></div>
+  <div class="masthead">
+    <svg class="scene" viewBox="0 0 420 112" aria-hidden="true" focusable="false">
+      <defs>
+        <g id="fruit" stroke="#723919" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path fill="#446348" d="M-3-16Q-3-28 4-33L10-31Q3-26 3-16Z"/>
+          <path fill="none" stroke="#31523a" d="M3-20C9-34 29-24 25-35C22-42 16-33 22-33"/>
+          <path fill="#d97b35" d="M-1-18C-24-30-38-14-36 4S-21 26 0 23C20 27 37 20 36 1S20-29-1-18Z"/>
+          <path fill="#e89443" d="M0-18C-14-25-26-11-23 7S-10 25 0 23C13 27 24 17 23 1S12-24 0-18Z"/>
+          <path fill="#f3a14d" d="M0-18C-11-14-10 23 0 23C13 23 10-14 0-18Z"/>
+          <path fill="none" stroke="#ffcf81" stroke-width="2.1" d="M-3-11Q-6-4-4 5M-12-14Q-19-9-18 4M-26-12Q-30-8-30-2"/>
+          <path fill="none" stroke="#9e4e25" d="M13 19Q18 14 19 9M25 16Q31 12 32 5M2 20L5 15"/>
+        </g>
+        <g id="maple" stroke="#754127" stroke-linecap="round" stroke-linejoin="round">
+          <path fill="#ce7636" d="M0 0Q-21 0-30-8L-23-10L-30-22L-17-18L-15-25L-9-18L-9-34L-5-31L1-44L6-32L11-34L10-19L17-26L18-19L31-22L24-10L29-8Q18-2 0 0Z"/>
+          <path stroke-width="1.4" fill="none" d="M0 8L0-30M-22-15L0-4L21-14"/>
+        </g>
+        <g id="tree" stroke="#435843" stroke-linecap="round" stroke-linejoin="round">
+          <path fill="#a1a768" d="M1-11Q-11-6-11-17Q-18-22-10-30Q-10-42-3-42Q3-52 9-39Q18-36 14-26Q21-17 10-14Q9-8 1-11Z"/>
+          <path fill="none" stroke-width="1.7" d="M1 0L1-35M1-17L-7-25M1-23L8-29"/>
+        </g>
+      </defs>
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="153" cy="39" r="24" fill="#efbd70"/>
+        <path d="M19 73Q96 32 178 51T385 66L342 83H50Z" fill="#e0cf98"/>
+        <path d="M9 81Q63 53 135 62T250 64Q345 33 411 80L373 90H40Z" fill="#bac198"/>
+        <path d="M30 79Q83 57 139 67Q219 87 303 64Q351 54 393 77" fill="none" stroke="#627359" stroke-width="1.25"/>
+        <path d="M65 77Q110 62 156 74M41 79Q93 66 122 70M290 70Q347 58 381 75M308 72Q340 64 371 75" stroke="#7c875c" fill="none"/>
+        <use href="#tree" transform="translate(107 62) scale(.67)"/>
+        <use href="#tree" transform="translate(86 67) scale(.91)"/>
+        <use href="#tree" transform="translate(335 67) scale(1.12)"/>
+        <use href="#tree" transform="translate(355 69) scale(.63)"/>
+        <g stroke="#384d3d" stroke-width="1.25">
+          <path d="M252 65V39L267 28L302 30V61Z" fill="#a74f2c"/>
+          <path fill="#f5e6c0" d="M252 65V40L266 28L282 40V63Z"/>
+          <path d="M248 42L266 25L295 27L308 41L281 42L266 30L252 43Z" fill="#30594c"/>
+          <path d="M258 65V48H275V64M259 49L274 63M274 49L259 64M263 38H269V42H263Z" fill="#c27947"/>
+          <path stroke="#edd5ab" d="M286 47V59M291 47V59M296 47V58"/>
+          <path d="M305 60V28Q312 16 320 28V60Z" fill="#dbc9a6"/>
+          <path d="M303 29Q312 11 322 29Z" fill="#435843"/>
+          <path d="M305 36H320M305 42H320M305 48H320M305 54H320" fill="none"/>
+          <path d="M115 28Q120 24 126 28Q129 22 135 22M206 21Q210 19 214 22Q217 17 222 17M225 30Q228 28 231 32Q233 28 237 28" fill="none"/>
+        </g>
+        <g stroke="#825230" stroke-width="1.4" fill="none">
+          <path d="M19 80L127 69M24 87L127 75M294 68L399 79M289 74L396 86"/>
+          <path stroke-width="3" d="M33 74V91M53 72V87M73 70V85M94 67V82M114 65V78M307 64V78M328 66V80M349 69V84M370 71V87M391 73V90"/>
+          <path d="M12 93Q84 85 186 94Q320 84 406 93M44 96L84 95M65 99L132 98M294 96L361 97M318 100L347 100"/>
+        </g>
+        <ellipse cx="208" cy="97" rx="92" ry="7" fill="#d2ad70" opacity=".55"/>
+        <use href="#maple" transform="translate(132 89) rotate(-56) scale(.76)"/>
+        <use href="#maple" transform="translate(279 93) rotate(61) scale(.8)"/>
+        <use href="#fruit" transform="translate(148 78) rotate(-12) scale(.89 .85)"/>
+        <use href="#fruit" transform="translate(205 69) scale(1.27 1.46)"/>
+        <use href="#fruit" transform="translate(268 83) rotate(10) scale(1 .83)"/>
+        <path d="M142 96Q162 102 181 101M243 102L267 104M185 106L221 107" fill="none" stroke="#a36d2e"/>
+      </g>
+    </svg>
+    <div><h1>Pick a Pumpkin</h1>
+    <p class="subtitle">A Reading Companion to <em>The Pumpkin Stand on County Line Road</em></p></div>
+  </div>
+</header>
+<div id="lockarea">
+  <div id="gate">
+    <div class="unlockrow">
+      <label for="code">Book code</label>
+      <input id="code" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" aria-describedby="hint msg" enterkeyhint="go">
+      <button id="unlock" class="primary">Unlock</button>
+    </div>
+    <p id="hint">Enter the book code printed in your copy to unlock all ten timers and all 20 cards.</p>
+  </div>
+  <p id="msg" role="status" aria-live="polite"></p>
+  <p id="storage" role="status" aria-live="polite"></p>
+</div>
+<nav role="tablist" aria-label="Reading tools">
+  <button class="tab" id="tt" role="tab" aria-controls="timers" aria-selected="true">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8.5"/><path d="M9 2h6m-3 0v3m7 3l2-2M12 9v5l3 1.5"/></svg>Timers</button>
+  <button class="tab" id="tc" role="tab" aria-controls="cards" aria-selected="false" tabindex="-1">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="5" width="13" height="16" rx="2"/><path d="M5 18H4a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h10m-3 8h5m-5 4h3"/></svg>Cards</button>
+  <button class="tab" id="th" role="tab" aria-controls="how" aria-selected="false" tabindex="-1">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>How to Use</button>
+</nav>
+<main>
+  <p id="ambient" role="status" aria-live="polite"></p>
+  <section id="timers" role="tabpanel" aria-labelledby="tt" tabindex="0">
+    <div class="heading"><h2 id="timerTitle">10 Story Timers</h2><p id="timed" class="count" aria-live="polite">0 of 10 stories timed</p></div>
+    <div class="columns">
+      <div class="sheet" id="now">
+        <p id="number" class="eyebrow">Story 1 of 10</p>
+        <h3 id="storyTitle" tabindex="-1"></h3>
+        <div id="clock" role="timer" aria-label="Time remaining">12:00</div>
+        <p class="small" id="duration">Minutes · 12 recommended</p>
+        <div id="minutes" role="group" aria-labelledby="duration">
+          <button aria-label="5 minutes" aria-pressed="false">5</button>
+          <button aria-label="10 minutes" aria-pressed="false">10</button>
+          <button aria-label="12 minutes" aria-pressed="true">12</button>
+          <button aria-label="15 minutes" aria-pressed="false">15</button>
+          <button aria-label="20 minutes" aria-pressed="false">20</button>
+        </div>
+        <div class="controls">
+          <button id="start" class="action primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8Z" fill="currentColor"/></svg>Start</button>
+          <button id="pause" class="action" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></svg>Pause</button>
+          <button id="reset" class="action"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11a8.5 8.5 0 1 1 2 7m-2-13v6h6"/></svg>Reset</button>
+        </div>
+        <p id="feedback" role="status" aria-live="polite"></p>
+        <button id="read" class="mark" aria-pressed="false">Mark as read</button>
+      </div>
+      <div id="choose">
+        <h3 class="storyHead">Choose a story</h3>
+        <div id="storyList"></div>
+      </div>
+    </div>
+  </section>
+  <section id="cards" role="tabpanel" aria-labelledby="tc" tabindex="0" hidden>
+    <div class="heading"><h2 id="cardsTitle">Gourd Cards</h2><p id="usedCount" class="count" aria-live="polite">0 of 20 cards used</p></div>
+    <div class="sheet">
+      <div aria-live="polite" aria-atomic="true">
+        <p id="cardNo" class="eyebrow">Card 1 of 20</p>
+        <h3 id="cardTitle"></h3>
+        <p id="question"></p>
+        <p id="cardHint" hidden></p>
+      </div>
+      <button id="reveal" class="primary" aria-expanded="false" aria-controls="answer">Reveal</button>
+      <div id="answer" hidden><p id="reply" aria-live="polite"></p></div>
+      <button id="used" class="mark" aria-pressed="false">Mark as used</button>
+    </div>
+    <div class="controls">
+      <button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button>
+    </div>
+  </section>
+  <section id="how" role="tabpanel" aria-labelledby="th" tabindex="0" hidden>
+    <h2>How to Use</h2>
+    <p><strong>Pick a story.</strong> Each of the ten stories in <em>The Pumpkin Stand on County Line Road</em> has a reading timer and two Gourd Cards. The Story 1 timer and Cards 1 and 2 are ready to try.</p>
+    <p><strong>Set aside a few minutes.</strong> Choose a story, keep the suggested 12 minutes or pick another length, then tap Start. To take a break, tap Pause and then Start to continue. Choosing another length or story resets the clock.</p>
+    <p><strong>Take your time.</strong> The timer marks the story as read when it ends. You can also mark it yourself or undo the check. Keep reading as long as you like.</p>
+    <p><strong>Talk it over.</strong> Open Cards and try a question on your own or with a friend. Tap Reveal for one way to look at the scene. Mark the card as used, or try Shuffle for a surprise.</p>
+    <p><strong>Open the whole set.</strong> Look for the QR code on the <em>Your Reading Companion</em> page in your book. Scan it to open this companion, then enter the four-digit book code on that page. The saved HTML file works offline. Your progress stays in this browser on this device.</p>
+  </section>
+</main>
+<footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+"use strict";
+const stories = ["The First Pumpkins on the Bales","The One-Dollar Warty Gourd","The Family Who Takes the Photo","The Boy Who Weighs the Prize Pumpkin","The Sign with a Loose Letter","The Bushel Basket Overflowing","The Rain on the Bales","The Carved One Left Behind","The Last Weekend of October","The Stand Comes Down"];
+const cards = [
+["Which way would you drive to see what Art saw in his little notebook?", "Try coming north from the tile works. A rise hides the pumpkins until June and Art set three of them up on pieces of clay drain tile."],
+["What did Art pack that tells you why he drove forty miles?", "The sandwiches could have been lunch for anybody. That white cup with the fine gold rim, wrapped in a dish towel, was for June. I think he had the two of them sitting side by side in mind all along."],
+["Would you cast the smooth gourd or the warty one as the bird going to Chicago?", "Nell tries them against the sun, with Vera’s white blouse for a screen. I’d give the part to the one with the ruffles. Think how that little tuft would look under a hat."],
+["What else could you do with the price tag once the gourd was paid for?", "Look at the sweep of hair on the silver dollar June drew. It gives Nell an idea for a hat. The tag gets another job as a round-trip ticket."],
+["Why bother taking a second family picture when June got a good one?", "Think about the hands in the photograph of Uncle Walt’s boat. Billy wants everyone touching the pumpkin. Frank sets the camera on a bale, and the first try gives Billy a fine view of everybody’s watch."],
+["How would you show Uncle Walt the size of a pumpkin that fits in a snapshot?", "Billy puts a piece of string in the envelope. The two knots meet around the pumpkin. Imagine opening a letter with enough string to go around a boat."],
+["How can Dad bring a broadcast to a close without making a sound?", "Sally used to give Eddie a tug on the trouser leg before going after his sock. Watch for the little breeze on Eddie’s ankle as he gets going on the subject of pies."],
+["Would you keep the forty-three quiet seconds before Eddie announces the weight?", "The big news is 146 pounds. Turn up the volume and there’s June’s screen door and Dad asking for a sugared doughnut for Eddie. Which part would Sally play twice?"],
+["What might June miss about an I that keeps coming down?", "Each time it happens, Roy has a reason to stop his bakery truck. Once both nails are in, somebody will have to come up with a better reason."],
+["What could you fit into a baker’s appointment book in just four letters and one number?", "June writes Bell and puts a two beside it. Roy is to bring two rolls on Friday. She’ll see to the rest of lunch."],
+["How would you divide thirty-one gourds among six houses with seven to spare?", "Each household takes four during the progressive supper. Nora and Dot return the seven that are left on Monday, with lemon cake for company."],
+["What do you see in the two little white gourds beside the cake?", "Dot has had her eye on a pair of bedroom slippers. Jean sees mice, and Larry gives them coconut whiskers. Which version would you want on your table?"],
+["What would you check first if a roll of canvas stopped going halfway down the row?", "Alma looks underneath and finds a customer. It’s a hen carrying a long piece of hay, in no particular hurry to get out of the rain."],
+["Which side of Leon’s note would you put toward the glass?", "On one side Alma has noticed just how thin he sliced those apples. The other side invites people to come in and see the gas ranges he sells. Leon finds a good use for both sides."],
+["Where would you put a jack-o’-lantern for an afternoon party in bright sunshine?", "Leonard and June try several spots before they find a place among the jars of peaches. A flashlight on a blue saucer does the trick when Maggie goes looking for syrup."],
+["What would you draw in the window above the little table for two?", "The artist puts in a tug and a string of barges. Leonard knows where the first light falls on the wall. I’d leave a little space for that yellow square."],
+["How would you make a bow at a pumpkin stand without a scrap of ribbon?", "Frances crosses two maple stems under the string. A third leaf, green in the middle, covers the spot where they meet. The trick is to give the present right away."],
+["What makes Lucille’s way of opening her present such a treat for Frances?", "Lucille ordinarily saves wrapping paper. This time she starts a hole with the pin on her gold pear and tears right in. Listen for the rustle in the car on the way home."],
+["What would you do with the dime June finds where the last bale stood?", "June rubs it on her shirt, just as she did on opening day. The difference between her earnings and a whole week at the shore has come down to seventy cents. I’d keep that dime in my pocket a little longer."],
+["If you looked back at the sign next October, what would you hope to read?", "June has painted an invitation to bring a sandwich and eat at noon. Think of Art arriving on the first Saturday with lunch already packed. Whose sandwich would you make?"]
+];
+const key="wr_read_vol52_v1";
+const byId=id=>document.getElementById(id);
+const write=(id,s)=>{byId(id).textContent=s};
+const press=(id,value)=>byId(id).setAttribute("aria-pressed",String(value));
+const storageNotice=()=>write("storage","This browser can’t save your progress. You can still use this page until you close it.");
+function getState(){
+  let data;
+  try{data=JSON.parse(localStorage.getItem(key)||"{}")}catch{storageNotice()}
+  if(!data||typeof data!=="object")data={};
+  const open=data.open===true;
+  const valid=(x,limit)=>Number.isInteger(x)&&x>=0&&x<limit;
+  const clean=(a,limit)=>Array.isArray(a)?[...new Set(a.filter(x=>valid(x,limit)))]:[];
+  return {open,story:open&&valid(data.story,10)?data.story:0,
+    done:clean(data.done,open?10:1),used:clean(data.used,open?20:2)};
+}
+const state=getState();
+function save(){
+  try{localStorage.setItem(key,JSON.stringify(state))}catch{storageNotice()}
+}
+function toggle(a,n){
+  const i=a.indexOf(n);
+  if(i<0)a.push(n);else a.splice(i,1);
+  save();
+}
+const tabs=[byId("tt"),byId("tc"),byId("th")];
+function tab(to){
+  tabs.forEach((t,i)=>{
+    t.setAttribute("aria-selected",String(i===to));
+    t.tabIndex=i===to?0:-1;
+    byId(t.getAttribute("aria-controls")).hidden=i!==to;
+  });
+  if(to===0)write("ambient","");
+}
+tabs.forEach((t,i)=>{
+  t.onclick=()=>tab(i);
+  t.onkeydown=e=>{
+    const n=({ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2})[e.key];
+    if(Number.isInteger(n)){tab(n);tabs[n].focus();return false}
+  };
+});
+const code=byId("code");
+function unlock(){
+  const entry=code.value;
+  code.value="";
+  if(entry.length!==4||![9-4,3-3,2+3,8-6].every((d,i)=>entry[i]===String(d))){
+    byId("msg").dataset.error="true";
+    code.setAttribute("aria-invalid","true");
+    write("msg","That code didn't work. Check the four digits printed in your book.");
+    code.focus();
+    return;
+  }
+  state.open=true;
+  save();
+  byId("gate").hidden=true;
+  delete byId("msg").dataset.error;
+  code.removeAttribute("aria-invalid");
+  write("msg","Unlocked. All ten timers and all 20 cards are ready.");
+  paintStory();
+  paintCard();
+  document.querySelector('[role="tab"][aria-selected="true"]').focus();
+}
+byId("unlock").onclick=unlock;
+code.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)unlock()};
+code.oninput=()=>{
+  code.value=code.value.replace(/[^0-9]/g,"").slice(0,4);
+  code.removeAttribute("aria-invalid");
+  write("msg","");
+};
+let minutes=12,remaining=minutes*60000,deadline=0,loop=null,index=state.story*2;
+const formatTime=ms=>{
+  const s=Math.ceil(ms/1000);
+  return [Math.floor(s/60),s%60].map(x=>String(x).padStart(2,"0")).join(":");
+};
+function drawTime(){
+  const value=formatTime(remaining);
+  if(byId("clock").textContent!==value)write("clock",value);
+  byId("start").disabled=loop!==null;
+  byId("pause").disabled=loop===null;
+}
+function stop(){
+  if(loop!==null)clearInterval(loop);
+  loop=null;
+}
+function tick(){
+  if(loop===null)return;
+  remaining=Math.max(0,deadline-Date.now());
+  if(remaining===0){
+    stop();
+    const result="Time's up for Story "+(state.story+1)+".";
+    write("feedback",result);
+    if(byId("timers").hidden)write("ambient",result);
+    if(!state.done.includes(state.story)){state.done.push(state.story);save()}
+    paintStory();
+  }
+  drawTime();
+}
+function reset(){
+  stop();remaining=minutes*60000;
+  write("feedback","");write("ambient","");drawTime();
+}
+byId("start").onclick=()=>{
+  if(loop!==null||(!state.open&&state.story!==0))return;
+  if(!remaining)remaining=minutes*60000;
+  deadline=Date.now()+remaining;
+  loop=setInterval(tick,200);
+  drawTime();
+  write("feedback","Reading time started.");
+};
+byId("pause").onclick=()=>{
+  tick();
+  if(loop===null)return;
+  stop();drawTime();write("feedback","Paused at "+formatTime(remaining)+".");
+};
+byId("reset").onclick=reset;
+document.addEventListener("visibilitychange",tick);
+window.addEventListener("pageshow",tick);
+const options=[...byId("minutes").querySelectorAll("button")];
+function setMinutes(n){
+  minutes=n;
+  options.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.textContent)===n)));
+  reset();
+}
+options.forEach(b=>{b.onclick=()=>setMinutes(Number(b.textContent))});
+const rows=stories.map((title,i)=>{
+  const button=document.createElement("button");
+  const parts=["serial","name","status"].map(c=>{
+    const node=document.createElement("span");node.className=c;button.append(node);return node;
+  });
+  parts[0].textContent=String(i+1).padStart(2,"0");
+  parts[1].textContent=title;
+  button.onclick=()=>{
+    if(!state.open&&i!==0){
+      write("msg","Story "+(i+1)+" is locked.");
+      code.focus();
+      return;
+    }
+    if(state.story!==i){
+      state.story=i;
+      save();setMinutes(12);paintStory();
+    }
+    index=2*i;paintCard();
+    byId("storyTitle").focus();
+    byId("now").scrollIntoView({block:"nearest"});
+  };
+  byId("storyList").append(button);
+  return {button,status:parts[2]};
+});
+function paintStory(){
+  write("number","Story "+(state.story+1)+" of 10");
+  write("storyTitle",stories[state.story]);
+  write("timed",state.done.length+" of 10 stories timed");
+  const done=state.done.includes(state.story);
+  press("read",done);
+  write("read",done?"Read ✓ · Undo":"Mark as read");
+  rows.forEach(({button,status},i)=>{
+    const locked=!state.open&&i!==0;
+    button.setAttribute("aria-current",String(i===state.story));
+    status.textContent=locked?"Locked":state.done.includes(i)?"Read ✓":i===state.story?"Selected":"";
+  });
+}
+byId("read").onclick=()=>{toggle(state.done,state.story);paintStory()};
+function usage(){
+  write("usedCount",state.used.length+" of 20 cards used");
+  const used=state.used.includes(index);
+  press("used",used);
+  write("used",used?"Used ✓ · Undo":"Mark as used");
+}
+function reveal(on){
+  byId("answer").hidden=!on;
+  byId("reveal").setAttribute("aria-expanded",String(on));
+  write("reply",on?cards[index][1]:"");
+  write("reveal",on?"Hide":"Reveal");
+}
+function paintCard(){
+  const n=Math.floor(index/2);
+  const locked=index>1&&!state.open;
+  write("cardNo","Card "+(index+1)+" of 20");
+  write("cardTitle","Story "+(n+1)+" — "+stories[n]);
+  write("question",locked?"Locked":cards[index][0]);
+  byId("cardHint").hidden=!locked;
+  write("cardHint",locked?byId("hint").textContent:"");
+  byId("reveal").hidden=byId("used").hidden=locked;
+  byId("reveal").disabled=byId("used").disabled=locked;
+  reveal(false);usage();
+}
+function move(delta){index=(index+delta+20)%20;paintCard()}
+byId("reveal").onclick=()=>{if(state.open||index<2)reveal(byId("answer").hidden)};
+byId("used").onclick=()=>{if(state.open||index<2){toggle(state.used,index);usage()}};
+byId("prev").onclick=()=>move(-1);
+byId("next").onclick=()=>move(1);
+byId("shuffle").onclick=()=>{
+  if(state.open)move(1+Math.floor(Math.random()*19));
+  else{index=index===0?1:index===1?0:Math.floor(Math.random()*2);paintCard()}
+};
+byId("gate").hidden=state.open;
+paintStory();drawTime();paintCard();
+</script>
+</body>
+</html>
