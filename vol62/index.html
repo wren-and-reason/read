@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>The Blue Ribbon · READ Volume 62</title>
+<style>
+:root{--page:#F7F1E3;--pine:#163e35;--leaf:#1e5145;--ink:#242e29;--gold:#a36d2e;--line:#c9b994;--edge:#d6c8aa;--cream:#fffcf4;--rust:#82441e;--blue:#254c76}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:1.125rem/1.5 Georgia,"Times New Roman",serif}
+[hidden]{display:none!important}
+body:before,.gingham{content:"";display:block;height:10px;background-image:linear-gradient(90deg,#92472844 50%,transparent 50%),linear-gradient(#92472844 50%,transparent 50%);background-size:20px 20px}
+main,header,footer{max-width:64rem;margin:auto;padding-inline:clamp(.875rem,3.8vw,2.25rem)}
+header{text-align:center;padding-top:1rem}
+.brand,.row,.labels,.cluster,.orn{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.brand{color:var(--pine);font:700 .82rem/1.5 Georgia,serif;letter-spacing:.13em;border-bottom:1px solid var(--line);padding-bottom:.75rem}
+.brand span+span{letter-spacing:.05em;font-weight:400;font-size:.94rem}
+h1,h2,h3,p{margin:0}h1,h2,h3{color:var(--pine);line-height:1.15}
+h1{font-size:clamp(2rem,7.7vw,3.55rem);letter-spacing:-.043em}
+.orn{justify-content:center;gap:.68rem;margin:.95rem auto .25rem;flex-wrap:nowrap}
+.orn svg{flex:none;width:2.55rem;height:3.35rem}
+header p{font-size:1.08rem;line-height:1.4;max-width:32rem;margin:auto}
+header em{white-space:normal}
+button,input{color:var(--pine);font:inherit;line-height:1.25;background:var(--cream);border:1px solid #998560;border-radius:.46rem;min-height:48px;max-width:100%;padding:.62rem .82rem}
+button{cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.61;cursor:default}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:enabled:hover{box-shadow:inset 0 0 0 2px var(--gold)}
+.primary,button[aria-pressed=true],button[aria-selected=true]{background:var(--pine);color:var(--cream);border-color:var(--pine)}
+#lockarea{max-width:44rem;margin:1.12rem auto}
+#gate{border-block:1px solid var(--line);padding:.9rem 0}
+#gate .cluster{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+label{font-weight:bold;color:var(--pine);font-size:1.05rem}
+input{min-width:0;text-align:center;font:1.125rem/1 Georgia,serif;letter-spacing:.22em}
+#hint,#msg,#storage,#feedback,#cardHint{font-size:1rem;line-height:1.4}
+#hint{margin:.65rem auto 0;max-width:35em;text-align:center}
+#msg:not(:empty),#storage:not(:empty),#cardHint:not(:empty),#feedback:not(:empty){padding:.7rem .4rem 0;text-align:center;color:var(--rust);font-weight:bold}
+nav{display:grid;gap:.27rem;grid-template-columns:1fr 1fr 1.35fr;max-width:44rem;margin:0 auto 1.25rem;background:#ede5d2;padding:.27rem;border-radius:.67rem}
+nav button{padding:.5rem .25rem;font-size:1.08rem;background:transparent;border:1px solid transparent;font-weight:bold}
+.row{margin:0 0 .9rem}
+h2{font-size:clamp(1.42rem,4vw,2rem);letter-spacing:-.03em}
+.progress{font:1rem/1.4 Georgia,serif;color:var(--rust)}
+.split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.4rem;align-items:start}
+.sheet{padding:1.35rem clamp(.85rem,3.2vw,2rem);text-align:center;background:var(--cream);border:1px solid var(--edge);border-top:4px solid var(--gold);border-radius:.55rem;box-shadow:0 4px 0 #ded0ad66}
+.label{font-size:.99rem;line-height:1.3;color:var(--rust);font-weight:bold;letter-spacing:.05em}
+h3{font-size:1.53rem;margin:.38rem auto .4rem}
+#clock{display:block;font-size:clamp(3.6rem,16vw,5.5rem);line-height:1.06;margin:.62rem auto .48rem;letter-spacing:-.045em;color:var(--pine);font-variant-numeric:tabular-nums}
+#minutes,.three{display:grid;gap:.42rem;grid-template-columns:repeat(5,minmax(0,1fr));margin:.6rem auto 1rem}
+#minutes button,.three button{padding:.5rem .12rem}
+#minutes button[aria-pressed=true]{background:var(--blue)}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:.58rem}
+#read,#used,#reveal{width:100%}
+#read,#used{border-color:var(--line)}
+#storyList{display:grid;gap:.35rem}
+#storyList button{display:grid;grid-template-columns:1.4rem auto 1fr;align-items:center;text-align:left;gap:.4rem;border:1px solid var(--edge);font-size:1rem;padding:.72rem .65rem}
+#storyList small{margin-left:auto;font: .88rem/1.3 Georgia,serif;color:var(--rust)}
+#storyList button[aria-pressed=true] small{color:var(--cream)}
+#storyList b{font-size:.94rem}
+#cards,#how{max-width:42rem;margin:auto}
+#question{font-size:clamp(1.25rem,4vw,1.52rem);margin:1.25rem auto;text-align:left;line-height:1.38}
+#answer{margin-top:1rem;border-left:3px solid var(--gold);background:var(--page);text-align:left;padding:1rem}
+#how p{margin-top:1.2rem;text-align:left}
+#cards .three{margin-top:1.4rem}
+footer{text-align:center;font-size:.96rem;color:var(--pine);padding-top:1.9rem;padding-bottom:1.4rem}
+footer:before{content:"";display:block;width:5.6rem;margin:0 auto 1.15rem;border-top:3px double var(--gold)}
+@media(max-width:46rem){.split{grid-template-columns:minmax(0,1fr)}header p{max-width:20rem}header em{display:block}.sheet{padding-top:1.08rem}#gate button{padding:.6rem .7rem}#storyList button{font-size:1.1rem}.brand{letter-spacing:.07em}.orn svg{width:2.05rem;height:2.72rem}.row{gap:.22rem}.progress{font-size:.94rem}#minutes{margin-bottom:.8rem}}
+@media(max-width:22rem){.brand,.orn{justify-content:center;flex-wrap:wrap}#gate .cluster{grid-template-columns:1fr 1fr}label{grid-column:1/-1}nav,.three{grid-template-columns:1fr}.orn svg{display:none}}
+
+@media(max-width:760px){
+  main,header{container-type:inline-size;overflow-wrap:anywhere}
+  @container(max-width:18rem){
+    .three,nav,#gate .cluster{grid-template-columns:minmax(0,1fr)}
+    .orn{flex-wrap:wrap}.orn svg{display:none}
+    #storyList button{grid-template-columns:auto minmax(0,1fr)}
+    #storyList small{grid-column:2;margin:0}
+    #minutes{grid-template-columns:repeat(auto-fit,minmax(2.35rem,1fr))}
+    #clock{font-size:min(3.6rem,35cqw)}
+  }
+  @container(max-width:11rem){
+    .sheet,#answer{padding-inline:.5rem}
+    .brand{justify-content:center}
+  }
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span>WREN &amp; REASON</span><span>READ · Volume 62</span></div>
+<div class="orn">
+<svg viewBox="0 0 56 74" fill="none" aria-hidden="true"><path fill="#254c76" d="M15 32L5 72L18 65L26 73L32 38ZM30 36L37 72L44 62L55 66L41 30Z"/><path fill="#38668d" stroke="#163e57" stroke-width="1.3" d="M28 2L34 5L41 5L44 11L51 15L50 22L54 28L49 34L48 41L41 43L36 49L28 47L21 49L16 44L9 42L7 35L2 29L5 22L4 15L11 11L15 5L22 5Z"/><circle cx="28" cy="25" r="16" fill="#214369" stroke="#f1d290" stroke-width="1.5"/><path fill="#f1d290" d="M28 14L31 22L40 22L33 27L36 36L28 31L20 36L23 27L16 22L25 22Z"/></svg>
+<h1>The Blue Ribbon</h1></div>
+<p>A Reading Companion to <em>The County Fair Pie Table</em></p>
+</header>
+<main>
+<div id="lockarea">
+<div id="gate">
+<div class="cluster"><label for="code">Book code</label><input id="code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="hint msg"><button class="primary" id="unlock">Unlock</button></div>
+<p id="hint">Enter the book code printed in your copy to unlock all ten timers and all 20 cards.</p></div>
+<p id="msg" role="status" aria-live="polite"></p><p id="storage" role="status"></p>
+</div>
+<nav role="tablist" aria-label="Companion tools"><button role="tab" id="tt" aria-controls="timers" aria-selected="true">Timers</button><button role="tab" id="tc" aria-controls="cards" aria-selected="false">Cards</button><button role="tab" id="th" aria-controls="how" aria-selected="false">How to Use</button></nav>
+<section id="timers" role="tabpanel" aria-labelledby="tt">
+<div class="row"><h2 id="timerTitle">10 Story Timers</h2><p class="progress" id="timed" aria-live="polite"></p></div>
+<div class="split"><div id="now" class="sheet" tabindex="-1">
+<p class="label" id="number"></p><h3 id="storyTitle"></h3>
+<output role="timer" aria-live="off" id="clock">12:00</output>
+<p class="progress">Minutes · 12 recommended</p><div id="minutes" role="group" aria-label="Choose minutes"></div>
+<div class="three"><button class="primary" id="start">Start</button><button id="pause">Pause</button><button id="reset">Reset</button></div>
+<button id="read" aria-pressed="false">Mark as read</button>
+<p id="feedback" role="status" aria-live="polite"></p>
+</div><div id="storyList" role="group" aria-label="Choose a story"></div></div>
+</section>
+<section id="cards" role="tabpanel" aria-labelledby="tc" hidden>
+<div class="row"><h2 id="cardsTitle">Ribbon Cards</h2><p id="usedCount" class="progress" aria-live="polite"></p></div>
+<div class="sheet"><div aria-live="polite" aria-atomic="true"><p class="label" id="cardNo"></p><h3 id="cardTitle"></h3><p id="question"></p></div>
+<button id="reveal" aria-controls="answer" aria-expanded="false" class="primary">Reveal</button>
+<div id="answer" hidden><p id="reply"></p></div><p id="cardHint" aria-live="polite"></p>
+<div class="three"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<button id="used" aria-pressed="false">Mark as used</button>
+</div></section>
+<section id="how" role="tabpanel" aria-labelledby="th" hidden><div class="sheet"><h2>How to Use</h2>
+<p>Take <em>The Blue Ribbon</em> along as you read the ten stories in <em>The County Fair Pie Table</em>. Try the first timer and the first two cards whenever you like.</p>
+<p>In <em>Your Reading Companion</em> at the back of the book, scan the QR code to open this page. Type the four-digit code from that page into the Book code box to unlock the full set.</p>
+<p>Choose a story and press Start. Try twelve minutes, or choose a pace that suits you. Pause for a break. Reset returns the clock to your chosen length. Choosing a different story resets it to twelve minutes.</p>
+<p>When time runs out, the story counts as timed. You can also mark it as read yourself. Open Cards to share a question over coffee. Reveal offers one way to think about it. Mark the card as used when you like.</p>
+<p>The saved HTML file works offline. Your progress stays in this browser on this device. Clearing its stored data will clear your progress, too.</p></div></section>
+</main>
+<footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+"use strict";
+const stories = ["The Checkered Cloth", "The Lattice Top", "The Judges' Plates", "The Clipboard", "The Oven Mitts", "Behind the Rope", "The Berry Pie", "A Slice on a Paper Plate", "The Blue Ribbon", "Crumbs at Dusk"];
+const cards = [
+  [
+    "Ed puts away his folding rule. What can Nell use to give each pie its fair share of the table?",
+    "The checks run straight down the cloth that Nell sewed in January. Counting squares gives her a way to leave enough room to get both hands around a plate."
+  ],
+  [
+    "Ed claims the smell of frying onions. What sound does Nell choose, and what would you claim from the fair?",
+    "Nell takes the sound of ice sliding down the chute into the drink cooler. You might want the slap of the canvas or a good whiff of peaches."
+  ],
+  [
+    "Why does Lou call the wide strip across his apple pie a zipper?",
+    "The little wheel from the sewing basket leaves a line of holes down the dough. When Mrs. Bell lifts her slice, the strip finally opens along that line."
+  ],
+  [
+    "What changes when the hardware man sets out a bag of peanuts for Lou?",
+    "Lou has been buying screws for the pleasure of a little company. With the ball game on the radio and a bag to share, the two men can visit without a sale."
+  ],
+  [
+    "Ruth could cross the tent in eleven steps. What makes the forty-three-step route worth taking?",
+    "For eight or nine steps she can see the bus stop. She hopes to catch Sam’s eye and find out if he can join her on the Ferris wheel."
+  ],
+  [
+    "What do the numbers on the four yellow tickets tell Ruth about her morning?",
+    "Sam bought his pair right after she bought hers. He nearly caught up with her at the fountain, where a jet of water reached him first."
+  ],
+  [
+    "What does the pear baker do after reading the judges’ note, “A little heavy”?",
+    "Elmer Keene cuts back on flour in both the crust and the filling. His postcard gets the judges thinking about how much help a few well-chosen words can be."
+  ],
+  [
+    "What could you do with the metal band on a pencil and a little leaf of pastry?",
+    "Elmer presses the ridges into the paper at a slant to show how he makes tiny veins. He keeps a clean pencil in his kitchen drawer for just that job."
+  ],
+  [
+    "Kit and Grandma have two left mitts. How does the boy with the red wagon show them a way to carry the tray?",
+    "One boy pulls the wagon with his friend riding behind him. Kit takes the front handle and Grandma follows, so they can both use their left hands."
+  ],
+  [
+    "What does the woman from the bank ask Kit and Grandma to do with a nickel?",
+    "She sets the nickel on the painted grapes and asks them to carry it around a tent pole. It stays put, and Kit gets to keep it."
+  ],
+  [
+    "Why does the woman in the sparkling sunglasses answer “Half a dozen” when Marian asks her to count pies?",
+    "Marian hopes to hear the little tune Alice makes of the word six. Alice has her heart set on winning a pickle, and she gives Marian a very good answer without saying six."
+  ],
+  [
+    "Sitting beside Alice at the grandstand, what does Marian notice that she could never hear over the phone?",
+    "Alice tilts her head before she speaks. When she has something funny to say, one corner of her mouth goes up first."
+  ],
+  [
+    "What does Kit draw inside the green box, and where will Joy put her version of it?",
+    "Kit draws a pie with a wavy edge and plenty of little moons. A paper pie in a berry box on Ira’s counter will show his customers how much fruit went into June’s pie."
+  ],
+  [
+    "Why does Ira want a second little pie for his desk? What would you pick from Joy’s shop?",
+    "He usually sees his daughter’s work from a moving truck. He wants a painting he can hold in his hand, and it turns out she has a whole town to give him."
+  ],
+  [
+    "Why does Bea duck on the third turn of a waltz, even on that big new dance floor?",
+    "Three turns at home would put Bea and Roy in the hall. She’s making room for the umbrella stand."
+  ],
+  [
+    "Vic leaves the paper plate in his picture of the people on the steps. Would you have moved it?",
+    "Bea says she would have moved it and missed the laughter. In Vic’s photograph the pie sits right in front of the five people who passed it along."
+  ],
+  [
+    "When Vera calls out half past four, where should Dot put a few more cherries?",
+    "The sisters pictured the pie as a clock. Vera had spotted a place near the rim that needed a few more cherries."
+  ],
+  [
+    "What does Frances say the second time Mrs. Bell hands her the blue ribbon?",
+    "This time she admits how hard she worked and how much she wanted to win. Dot thinks her answer deserves a ride on the merry-go-round."
+  ],
+  [
+    "Why does the green ribbon make Ed think of a piano? What has his mother marked this time?",
+    "Green usually means something goes back to the Methodist church. Ed once delivered a piano to the Baptists. Myra has put the ribbon on his chair so she can find him."
+  ],
+  [
+    "At supper, what does Ed learn about his mother just by watching her choose a piece of chicken?",
+    "She takes a thigh. For years he’s been saving her a wing. Think of someone whose favorite piece you could pick out, or someone you might like to ask."
+  ]
+];
+const key="wr_read_vol62_v1";
+const $=id=>document.getElementById(id);
+const say=(id,s)=>{$(id).textContent=s};
+const press=(b,v)=>b.setAttribute("aria-pressed",String(v));
+const storeNotice=()=>say("storage","Storage is off. Your progress will last for this visit only.");
+const state={open:false,done:[],used:[],story:0};
+const valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<max;
+try{
+ const s=JSON.parse(localStorage.getItem(key)||"{}");
+ state.open=s.open===true;
+ for(const [k,max] of [["done",state.open?10:1],["used",state.open?20:2]]){
+ if(Array.isArray(s[k]))state[k]=Array.from(new Set(s[k].filter(n=>valid(n,max))));
+ }
+ if(state.open&&valid(s.story,10))state.story=s.story;
+}catch{storeNotice()}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{storeNotice()}}
+function flip(list,n){const i=list.indexOf(n);if(i<0)list.push(n);else list.splice(i,1);save()}
+const tabs=["tt","tc","th"];
+function show(id){for(const t of tabs){const b=$(t),on=t===id;b.tabIndex=on?0:-1;b.setAttribute("aria-selected",String(on));$(b.getAttribute("aria-controls")).hidden=!on}}
+tabs.forEach((t,i)=>{
+ $(t).onclick=()=>show(t);
+ $(t).onkeydown=e=>{const k={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];if(k!==undefined){$(tabs[k]).focus();show(tabs[k])}}
+});
+let mins=12,ms=720000,until=0,interval=null,card=0;
+const presets=[5,10,12,15,20];
+function clock(){
+ const s=Math.ceil(ms/1000);
+ say("clock",String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"));
+ $("pause").disabled=interval===null;$("start").disabled=interval!==null;
+}
+function stop(){clearInterval(interval);interval=null}
+function tick(){
+ if(interval===null)return;
+ ms=Math.max(0,until-Date.now());
+ if(!ms){stop();if(!state.done.includes(state.story)){state.done.push(state.story);save()}drawStories();say("feedback","Time's up for Story "+(state.story+1)+".")}
+ clock()
+}
+function reset(m){stop();mins=m;ms=m*60000;clock();say("feedback","");[...$("minutes").children].forEach((b,i)=>press(b,presets[i]===m))}
+$("start").onclick=()=>{if(interval!==null||(!state.open&&state.story!==0))return;if(!ms)ms=mins*60000;until=Date.now()+ms;interval=setInterval(tick,250);clock();say("feedback","Reading time has started.")};
+$("pause").onclick=()=>{tick();if(interval!==null){stop();clock();say("feedback","Paused. Choose Start to continue.")}};
+$("reset").onclick=()=>reset(mins);
+$("read").onclick=()=>{flip(state.done,state.story);drawStories()};
+document.addEventListener("visibilitychange",tick);
+for(const m of presets){
+ const b=document.createElement("button");b.textContent=m;b.setAttribute("aria-label",m+" minutes");b.onclick=()=>reset(m);$("minutes").append(b)
+}
+stories.forEach((title,i)=>{
+ const b=document.createElement("button");
+ for(const [tag,value] of [["b",String(i+1).padStart(2,"0")],["span",title],["small",""]]){
+ const e=document.createElement(tag);e.textContent=value;b.append(e)}
+ b.onclick=()=>{
+ if(!state.open&&i>0){say("msg",$("hint").textContent);$("code").focus();return}
+ if(state.story!==i){state.story=i;save();reset(12);drawStories()}
+ $("now").focus()
+ };
+ $("storyList").append(b)
+});
+function drawStories(){
+ say("timed",state.done.length+" of 10 stories timed");say("number","Story "+(state.story+1)+" of 10");say("storyTitle",stories[state.story]);
+ const done=state.done.includes(state.story);
+ press($("read"),done);say("read",done?"Read ✓ · Undo":"Mark as read");
+ [...$("storyList").children].forEach((b,i)=>{press(b,i===state.story);b.lastChild.textContent=!state.open&&i>0?"Locked":state.done.includes(i)?"Read ✓":"12 min"})
+}
+function reveal(on){$("answer").hidden=!on;$("reveal").setAttribute("aria-expanded",String(on));say("reveal",on?"Hide":"Reveal")}
+function drawUsed(){
+ const used=state.used.includes(card);
+ press($("used"),used);say("used",used?"Used ✓ · Undo":"Mark as used");say("usedCount",state.used.length+" of 20 cards used")
+}
+function drawCard(n){
+ card=(n+20)%20;const locked=card>1&&!state.open;const i=Math.floor(card/2);
+ say("cardNo","Card "+(card+1)+" of 20");say("cardTitle","Story "+(i+1)+" — "+stories[i]);say("question",locked?"Locked":cards[card][0]);say("reply",locked?"":cards[card][1]);
+ reveal(false);$("reveal").disabled=locked;$("used").disabled=locked;say("cardHint",locked?$("hint").textContent:"");drawUsed()
+}
+$("reveal").onclick=()=>reveal($("answer").hidden);
+$("used").onclick=()=>{if(state.open||card<2){flip(state.used,card);drawUsed()}};
+$("prev").onclick=()=>drawCard(card-1);$("next").onclick=()=>drawCard(card+1);
+$("shuffle").onclick=()=>drawCard(state.open?card+1+Math.floor(Math.random()*19):card===0?1:0);
+function unlock(){
+ const entry=$("code").value;$("code").value="";
+ if(entry.length!==4||![8-3,3-3,2*3,6-4].every((d,i)=>entry[i]===String(d))){
+ say("msg","That code didn't work. Check the four digits printed in your book.");$("code").focus();return
+ }
+ state.open=true;save();$("gate").hidden=true;say("msg","Unlocked. All ten timers and all 20 cards are ready.");drawStories();drawCard(card);document.querySelector('[aria-selected="true"]').focus()
+}
+$("unlock").onclick=unlock;$("code").onkeydown=e=>{if(e.key==="Enter")unlock()};
+$("gate").hidden=state.open;show("tt");drawStories();reset(12);drawCard(0);
+</script>
+</body>
+</html>
