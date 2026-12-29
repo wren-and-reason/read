@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Every Stitch · READ · Volume 54</title>
+<style>
+:root{--paper:#F7F1E3;--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--edge:#c9b994;--line:#d6c8aa;--white:#fffcf4;--rust:#82441e}
+*{box-sizing:border-box}
+[hidden],:empty.notice{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.5 Georgia,"Times New Roman",serif}
+main,header,footer{width:min(92%,48rem);margin:auto}
+header{text-align:center;color:var(--pine)}
+.brand{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge);padding:.85rem 0;font-size:1rem}
+.brand strong{font-size:.85rem;letter-spacing:.09em}
+header svg{display:block;width:3.15rem;margin:1.45rem auto .22rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.8rem,8vw,4.2rem);font-weight:normal;line-height:1.1;letter-spacing:-.045em}
+header p{margin:.42rem auto 1.45rem;font-size:1.11rem;max-width:28rem;line-height:1.32;color:var(--rust);text-wrap:balance}
+header em{display:block}
+button,input{border:1px solid var(--edge);border-radius:.44rem;min-height:48px;min-width:0;padding:.52rem .58rem;color:var(--pine);background:var(--white);font:inherit;line-height:1.2}
+button{cursor:pointer;font-weight:600;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+button:hover:enabled{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+button:disabled{opacity:.56;cursor:default}
+button.solid,button[aria-pressed=true],button[aria-selected=true]{background:var(--pine);border-color:var(--pine);color:var(--white)}
+#gate{display:grid;grid-template-columns:auto minmax(4.5rem,1fr) auto;gap:.56rem;align-items:center;border-top:1px dashed var(--edge);padding-top:1rem}
+#gate label{font-weight:bold;color:var(--pine)}
+#code{width:100%;letter-spacing:.28rem;font-size:1.25rem;text-align:center}
+#unlock{padding-inline:1.1rem}
+#hint,#msg,#storage,#cardHint{grid-column:1/-1;font-size:1rem;line-height:1.38;color:var(--rust)}
+#msg,#storage,#cardHint,#feedback{margin-top:.6rem;font-weight:bold;color:var(--rust)}
+[role=tablist],.controls,#minutes{display:grid;gap:.45rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+[role=tablist]{border-block:1px solid var(--edge);padding:.45rem 0;margin:1.22rem 0;gap:.22rem}
+[role=tab]{font-size:1.11rem;background:transparent;border:0;padding-inline:0}
+.heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.25rem .6rem;margin-bottom:.72rem}
+h2{font-size:1.55rem;font-weight:500;letter-spacing:-.02em;color:var(--pine)}
+.heading span{font-size:1rem;color:var(--rust)}
+.paper{position:relative;border-radius:.72rem;background:var(--white);padding:1.65rem 1.5rem;border:1px solid var(--edge);box-shadow:0 .24rem .5rem #58351409;text-align:center}
+.paper:before{content:"";position:absolute;inset:.37rem;border:1px dashed var(--edge);border-radius:.48rem;pointer-events:none}
+.kicker{display:flex;align-items:center;justify-content:center;gap:.75rem;font-size:1rem;letter-spacing:.06em;color:var(--rust)}
+.kicker:after,.kicker:before{content:"";width:.45rem;height:.45rem;transform:rotate(45deg);background:var(--gold)}
+h3{font-size:clamp(1.37rem,4vw,1.78rem);font-weight:normal;line-height:1.24;color:var(--pine);margin:.4rem 0;text-wrap:balance}
+#clock{font-size:clamp(4.4rem,18vw,6.2rem);font-variant-numeric:tabular-nums;line-height:1.07;letter-spacing:-.04em;color:var(--pine);padding:.1rem 0 .6rem}
+#minutes{grid-template-columns:repeat(5,minmax(0,1fr));max-width:25rem;margin:.44rem auto .86rem}
+#minutes button{padding-inline:0}
+.units{font-size:1rem;color:var(--rust)}
+#read,#used{width:100%;margin-top:.72rem;border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px}
+#read[aria-pressed=true],#used[aria-pressed=true]{color:var(--green);background:#ecf1e3}
+#storyList{margin:1.4rem 0}
+#storyList button{display:grid;grid-template-columns:2rem 1fr auto;width:100%;text-align:left;align-items:center;gap:.4rem;background:none;border:none;border-top:1px solid var(--line);border-radius:0;padding:.98rem .25rem;font-weight:normal}
+#storyList button[aria-current=true]{background:var(--white);font-weight:bold}
+#storyList button span{color:var(--rust);font-size:1rem}
+#storyList small{font-size:.93rem;text-align:right;line-height:1.4;color:var(--green)}
+#cardTitle{font-size:1.13rem;font-style:italic}
+#question{margin:1.4rem auto;font-size:1.55rem;line-height:1.32;max-width:29rem;text-wrap:balance}
+#answer{border-top:1px dashed var(--edge);padding-top:1rem;text-align:left;margin:1rem auto 0;max-width:32rem}
+#cards .controls{margin-top:1.1rem}
+#reveal{min-width:9rem}
+#how p{margin:1em 0}
+footer{text-align:center;font-size:.98rem;border-top:1px solid var(--edge);padding:1.45rem 0 2.5rem;color:var(--green);margin-top:2rem}
+@media(max-width:430px){.brand{font-size:.92rem}.brand strong{font-size:.79rem}header svg{margin-top:1rem;width:2.6rem}header p{font-size:1.04rem;margin-bottom:1rem}.heading h2{font-size:1.36rem}.heading span{font-size:.94rem}.paper{padding:1.14rem 1.05rem}#gate{gap:.5rem}#unlock{padding-inline:.85rem}.controls button{font-size:1.04rem;padding-inline:.2rem}#minutes{gap:.33rem}#storyList button{grid-template-columns:1.5rem 1fr auto}}
+@media(max-width:345px){#gate label{grid-column:1/-1}#gate{grid-template-columns:1fr auto}.brand{flex-wrap:wrap}.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><strong>WREN &amp; REASON</strong><span>READ · Volume 54</span></div>
+<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#82441e" d="M20 10L10 0V10H0L10 20 0 30H10V40L20 30 30 40V30H40L30 20 40 10H30V0Z"/><path fill="#1e5145" d="M20 10H10V20H20V30H30V20H20Z"/><path fill="#b97d39" d="M10 20H20V30H10Z M20 10H30V20H20Z"/></svg>
+<h1>Every Stitch</h1>
+<p>A Reading Companion to <em>The Quilting Frame in the Fellowship Hall</em></p>
+</header>
+<main>
+<div id="lockarea">
+<div id="gate">
+<label for="code">Book code</label>
+<input id="code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="hint msg">
+<button id="unlock" class="solid">Unlock</button>
+<p id="hint">Enter the book code printed in your copy to unlock all ten timers and all 20 cards.</p>
+</div>
+<p id="msg" class="notice" role="status" aria-live="polite"></p><p id="storage" class="notice" role="status"></p>
+</div>
+<div role="tablist" aria-label="Reading tools">
+<button id="tt" role="tab" aria-selected="true" aria-controls="timers">Timers</button>
+<button id="tc" role="tab" aria-selected="false" aria-controls="cards">Cards</button>
+<button id="th" role="tab" aria-selected="false" aria-controls="how">How to Use</button>
+</div>
+<section id="timers" role="tabpanel" aria-labelledby="tt">
+<div class="heading"><h2 id="timerTitle">10 Story Timers</h2><span id="timed" aria-live="polite"></span></div>
+<div class="paper" id="now">
+<div id="number" class="kicker"></div><h3 id="storyTitle" tabindex="-1"></h3>
+<div id="clock" role="timer" aria-label="Time remaining">12:00</div>
+<div class="units">Minutes</div><div id="minutes" role="group" aria-label="Minutes"></div>
+<div class="controls"><button class="solid" id="start">Start</button><button id="pause">Pause</button><button id="reset">Reset</button></div>
+<button id="read" aria-pressed="false">Mark as read</button>
+<p id="feedback" role="status" class="notice" aria-live="polite"></p>
+</div>
+<div id="storyList" role="group" aria-label="Choose a story"></div>
+</section>
+<section id="cards" role="tabpanel" aria-labelledby="tc" hidden>
+<div class="heading"><h2 id="cardsTitle">Patch Cards</h2><span id="usedCount" aria-live="polite"></span></div>
+<div class="paper">
+<div aria-live="polite" aria-atomic="true"><div id="cardNo" class="kicker"></div><h3 id="cardTitle"></h3><p id="question"></p></div>
+<button id="reveal" class="solid" aria-expanded="false" aria-controls="answer">Reveal</button>
+<div id="answer" aria-live="polite" hidden><p id="reply"></p></div>
+<p id="cardHint" role="status" class="notice"></p><button id="used" aria-pressed="false">Mark as used</button>
+</div>
+<div class="controls"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+</section>
+<section id="how" role="tabpanel" aria-labelledby="th" hidden>
+<h2>How to Use</h2>
+<p>Open any of the ten stories in <em>The Quilting Frame in the Fellowship Hall</em>. In Timers, choose the matching title. Try twelve minutes to start, or choose a different length. Pause whenever you like.</p>
+<p>At the end of a session, the timer marks your story as read. You can change that mark at any time. Switching stories resets the clock. Switching tabs keeps it going.</p>
+<p>Each story has two Patch Cards. Pick a question, talk it over or sit with it awhile, then choose Reveal for one way to answer. Use Previous and Next to browse the deck.</p>
+<p>The first timer and the first two cards are open. Scan the QR code on the book’s <em>Your Reading Companion</em> page to open Every Stitch. Enter the four-digit book code from that page to unlock everything.</p>
+<p>A saved copy works offline. Your progress stays in this browser on this device. Clearing browser data can erase your marks and lock the collection again.</p>
+</section>
+</main>
+<footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+"use strict";
+const stories = ["The Frame Comes Out", "The Basket of Scraps", "The Square with the Red Corner", "The Newcomer's First Stitch", "The Thimble That Was Lost", "The Quilt for the Church Auction", "The Story Behind the Shirt", "The Thread That Tangles", "The Almost-Finished Top", "The Last Border Stitch"];
+const cards = [["What does the star on one of June’s little paper chairs tell you about her plans for Tuesday?", "She wants the seat by the tall windows. Last year she could tell a visitor all about the coffee, but she couldn’t show him a stitch of her own."], ["Would you trust the green tea cart with the good china? What would convince you?", "Try the route from the pass-through. Mabel makes the trip with six nearly full glasses of water, and June can account for the one wet ring."], ["Walk back to the third window with Dot. Which two prints look surprisingly alike from there?", "Look for the pears and the little gold stars. From a distance both fabrics have a shade of yellow to offer."], ["Where would you stand to see what Sally has done with the store window?", "Try the bus stop across the street, where Dot looks at the whole display. The fabric opens out like petticoats under a skirt in motion."], ["How did an upside-down bread pan improve the view from Mabel’s pillow in Cleveland?", "The woman across the way used it to raise her geraniums. Mabel could lie back and still see a whole red bloom."], ["Try Dot’s test for the red corner. Which way would you turn the patch?", "When Dot rolls over, the red triangle ends up right in front of her nose. One square lower, pointing in toward the yellow patches, it clears the fold at her shoulder."], ["What would you ask Dot the minute she mentioned going out a window in a velvet dress?", "Ruth gets to hear the rest of the story at the frame. Ask what Evelyn’s sleeve had to do with picking a pear."], ["What can Ruth teach Mabel after Mabel shows her how to rock the needle?", "Ruth knows how to finish a buttonhole in velvet. Each woman has something she would like the other to show her."], ["Which sound would you follow in the search for Mabel’s thimble?", "The pencil makes a fine noisy distraction. Pay attention to the quieter sound against the back of the chair and the fold of cloth nearby."], ["What does an upside-down flowerpot have to do with a silver thimble?", "Ruth recognizes the shape in a shadow. A fold in the white backing has caught the thimble, right at the edge of the quilt."], ["Why does Dot ring a bell every fifteen minutes before the auction?", "It’s time to turn the quilt. The plain back has a pattern of stitched diamonds worth coming around to see."], ["Which bit of the quilt can Frances reach from her pillow, and where did it come from?", "Her finger finds a little blue umbrella. The print came from the skirt of a sundress she once bought without trying to sit down in it."], ["Why would a bread man want two pockets so far down on his shirt?", "Walt had both hands full with the bread tray. His boys could slip their fingers into the pockets and walk along with him."], ["Would you sew the pockets shut for a tidier pattern or leave them open as June does?", "Picture the folded tablecloth on Dot’s lap. It lets the women work out where a pair of hands would naturally come to rest."], ["Whose sleeve goes up when Mabel gives the thread a tug? How did the two women get connected?", "Watch Dot’s wrist. A loop has caught on the buckle, so even a little pull at Mabel’s end sets Dot’s sleeve in motion."], ["How did Kay get five hands into a picture of two pairs of hands?", "Look along the edge of the print for a pair of scissors. Ruth has reached in just in time to join the picture."], ["What does the last blue border have to do with Ruth’s kitchen curtains?", "A faded streak rules out the strip they planned to use. The two generous hems in Ruth’s curtains will give them enough blue to finish the job."], ["Which would you rather try in Ruth’s kitchen, arranging the furniture or learning the fox-trot?", "June turns the table on the bias to fit four people. Across the alley a dancing lesson gives the breakfast guests a floor show."], ["What sound tells Dot that somebody has been watching her last stitch from below?", "There’s a crunch under the quilt. Ruth has gone under the frame with a yellow apple to see the tip of the leaf take shape from the other side."], ["Which invitation works better for Esther, the note in the pocket or the sight of Dot under the quilt?", "Esther reads the note but takes a seat elsewhere. Once Dot settles in, Esther asks to share a corner, and by Tuesday she has a use for both pockets herself."]];
+const $=id=>document.getElementById(id);
+const key="wr_read_vol54_v1";
+let saved={};
+function transient(){$('storage').textContent="Storage is unavailable. Your marks will last for this visit."}
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{transient()}
+const state={open:saved.open===true,story:0,read:[],used:[]};
+const safe=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
+for(const [k,n] of [['read',10],['used',20]])if(Array.isArray(saved[k]))state[k]=[...new Set(saved[k].filter(v=>safe(v,state.open?n:n/10)))];
+if(state.open&&safe(saved.story,10))state.story=saved.story;
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{transient()}}
+function toggle(k,n){state[k]=state[k].includes(n)?state[k].filter(i=>i!==n):state[k].concat(n);save()}
+function press(id,yes,label){$(id).setAttribute('aria-pressed',yes);$(id).textContent=label}
+function openGate(){
+ const entry=$('code').value;
+ $('code').value='';
+ if(entry.length!==4||![9-4,6-6,2+3,8-4].every((d,i)=>entry[i]===String(d))){
+ $('msg').textContent="That code didn't work. Check the four digits printed in your book.";$('code').focus();return;
+ }
+ state.open=true;save();$('gate').hidden=true;$('msg').textContent="Unlocked. All ten timers and all 20 cards are ready.";list();card();tabs.find(t=>t.getAttribute('aria-selected')==='true').focus();
+}
+$('code').onkeydown=e=>{if(e.key==='Enter')openGate()};
+$('unlock').onclick=openGate;
+$('gate').hidden=state.open;
+const tabs=['tt','tc','th'].map($);
+tabs.forEach((t,i)=>{
+ t.onclick=()=>{tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on})};
+ t.onkeydown=e=>{let dest=({ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2})[e.key];if(dest!==undefined){tabs[dest].focus();tabs[dest].click()}};
+});
+$('tt').click();
+let duration=12,left=720000,end=0,handle=null,index=0;
+function list(){
+ $('timed').textContent=state.read.length+' of 10 stories timed';
+ $('number').textContent='Story '+(state.story+1)+' of 10';
+ $('storyTitle').textContent=stories[state.story];
+ let done=state.read.includes(state.story);
+ press('read',done,done?'Read ✓ · Undo':'Mark as read');
+ $('storyList').replaceChildren();
+ stories.forEach((title,i)=>{
+ const b=document.createElement('button'),locked=i>0&&!state.open;
+ b.setAttribute('aria-current',String(i===state.story));
+ b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+title+'<small>12 min'+(locked?'<br>Locked':state.read.includes(i)?'<br>Read ✓':'')+'</small>';
+ b.onclick=()=>{
+ if(locked){$('msg').textContent='';$('code').focus();return}
+ if(state.story!==i){state.story=i;save();reset(12);list()}
+ $('storyTitle').focus();$('now').scrollIntoView({block:'center'});
+ };
+ $('storyList').append(b)
+ })
+}
+function draw(){
+ const s=Math.ceil(left/1000);
+ $('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ $('start').disabled=handle!==null;$('pause').disabled=handle===null;
+ for(let b of $('minutes').children)b.setAttribute('aria-pressed',Number(b.textContent)===duration);
+}
+function stop(){clearInterval(handle);handle=null}
+function tick(){
+ if(handle===null)return;
+ left=Math.max(0,end-Date.now());
+ if(!left){
+ stop();if(!state.read.includes(state.story))toggle('read',state.story);list();
+ $('feedback').textContent="Time's up for Story "+(state.story+1)+".";
+ }
+ draw()
+}
+function reset(m){stop();duration=m;left=m*60000;$('feedback').textContent='';draw()}
+[5,10,12,15,20].forEach(m=>{
+ const b=document.createElement('button');b.textContent=m;b.setAttribute('aria-label',m+' minutes');b.onclick=()=>reset(m);$('minutes').append(b)
+});
+$('start').onclick=()=>{if(handle!==null||(!state.open&&state.story>0))return;if(!left)reset(duration);end=Date.now()+left;handle=setInterval(tick,200);$('feedback').textContent='';draw()};
+$('pause').onclick=()=>{tick();stop();draw();if(left)$('feedback').textContent='Paused.'};
+$('reset').onclick=()=>reset(duration);
+$('read').onclick=()=>{toggle('read',state.story);list()};
+document.addEventListener('visibilitychange',tick);
+function used(){
+ const flag=state.used.includes(index);press('used',flag,flag?'Used ✓ · Undo':'Mark as used');
+ $('usedCount').textContent=state.used.length+' of 20 cards used';
+}
+function card(){
+ const i=Math.floor(index/2),locked=!state.open&&index>1;
+ $('cardNo').textContent='Card '+(index+1)+' of 20';$('cardTitle').textContent='Story '+(i+1)+' — '+stories[i];
+ $('question').textContent=locked?'Locked':cards[index][0];
+ $('answer').hidden=true;$('reply').textContent='';$('reveal').textContent='Reveal';$('reveal').setAttribute('aria-expanded','false');
+ $('cardHint').textContent=locked?$('hint').textContent:'';
+ $('reveal').hidden=$('used').hidden=locked;used()
+}
+$('reveal').onclick=()=>{if(index>1&&!state.open)return;const show=$('answer').hidden;$('reply').textContent=cards[index][1];$('answer').hidden=!show;$('reveal').setAttribute('aria-expanded',show);$('reveal').textContent=show?'Hide':'Reveal'};
+$('used').onclick=()=>{if(index<2||state.open){toggle('used',index);used()}};
+$('prev').onclick=()=>{index=(index+19)%20;card()};
+$('next').onclick=()=>{index=(index+1)%20;card()};
+$('shuffle').onclick=()=>{index=state.open?(index+1+Math.floor(Math.random()*19))%20:index===0?1:0;card()};
+list();draw();card();
+</script>
+</body>
+</html>
