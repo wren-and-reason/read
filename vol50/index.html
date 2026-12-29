@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Pick Your Tree · READ · Volume 50</title>
+<style>
+:root{--pine:#163e35;--green:#1e5145;--ink:#242e29;--gold:#a36d2e;--rust:#82441e;--paper:#F7F1E3;--white:#fffcf4;--line:#d6c8aa;--edge:#c9b994}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.5 Georgia,"Times New Roman",serif}body:before{display:block;content:"";height:5px;background:var(--pine)}
+[hidden]{display:none!important}header,main,footer{max-width:61rem;margin:auto;padding:0 1.25rem}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;color:var(--pine)}h1{font-size:clamp(2.65rem,6.5vw,4.85rem);letter-spacing:-.045em;font-weight:500}h2{font-size:1.8rem;font-weight:500;letter-spacing:-.02em}h3{font-size:1.5rem;font-weight:500}button,input{font:inherit;border:1px solid var(--edge);border-radius:.48rem;color:var(--pine);background:var(--white);min-height:49px;min-width:0;padding:.38rem .65rem}button{cursor:pointer;touch-action:manipulation}button:hover:not(:disabled){border-color:var(--pine);box-shadow:0 0 0 1px var(--pine) inset}button:disabled{opacity:.64;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:3px}.action,button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--white)}.action:hover:not(:disabled){background:var(--pine)}
+.brand,.top,.hrow,.wide,.flex,.bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.brand,.kicker,.mini,.number,.rec{font-family:system-ui,sans-serif}.brand,.kicker,.number{font-size:.8rem;letter-spacing:.14em;font-weight:700}.brand{color:var(--pine);border-bottom:1px solid var(--edge);padding:.95rem 0 .75rem}.brand span:last-child{letter-spacing:.065em;font-weight:600}.top{padding:1.1rem 0;position:relative}.top p{margin-top:.32rem;max-width:32em}.print{width:26%;flex:none}.kicker{color:var(--rust);text-transform:uppercase}.mini,.rec{font-size:.9rem;line-height:1.45}.mini{color:#42554a}.rec{color:var(--rust)}.flex{justify-content:start}.wide{gap:1.25rem;padding:.7rem 1.1rem;background:#eee5cf;border-block:1px solid var(--edge)}#hint{max-width:32rem}.wide label{font-size:1.03rem;font-weight:bold;white-space:nowrap}#code{width:6rem;letter-spacing:.3em;text-align:center}#msg:not(:empty),#note:not(:empty){padding:.6rem;color:var(--rust);text-align:center;font-weight:bold}#msg.ok{color:var(--green)}
+nav{display:flex;margin:1rem 0 1.3rem;border-bottom:1px solid var(--edge)}nav button{flex:1;border:none;border-radius:0;background:transparent;padding:.5rem .2rem;line-height:1.2}nav button[aria-selected=true]{border-bottom:4px solid var(--green);color:var(--pine);font-weight:bold}
+.hrow{margin-bottom:1rem;flex-wrap:wrap}.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:1.35rem;align-items:start}.paper{background:var(--white);border:1px solid var(--edge);border-radius:.9rem;padding:1.5rem;text-align:center;box-shadow:0 4px 0 #d6c8aa55}#now{position:sticky;top:1rem}#storyTitle{margin:.38rem 0}.dial{position:relative;width:13rem;aspect-ratio:1;margin:.8rem auto;color:var(--pine);display:grid;place-items:center}.dial svg{width:100%;position:absolute;inset:0;fill:none}.dial span{font:500 3.42rem Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em;z-index:1}.dial:after{content:"MINUTES";font:600 .65rem system-ui,sans-serif;letter-spacing:.25em;position:absolute;top:69%;padding-left:.25em;color:var(--rust)}
+#minutes,.bar{display:grid;gap:.45rem;margin-top:.8rem}#minutes{grid-template-columns:repeat(5,1fr)}#minutes button{padding:.22rem}.bar{grid-template-columns:repeat(3,1fr)}.bar button{padding:.38rem .25rem}#read,#used{width:100%;margin-top:.8rem}#feedback,#cardHint{color:var(--rust);font-weight:bold}#feedback:not(:empty),#cardHint:not(:empty){padding-top:.68rem}
+#storyList{display:grid;gap:.4rem}#storyList button{padding:.75rem .55rem;text-align:left;background:none;border:1px solid transparent;border-bottom-color:var(--line);border-radius:0;line-height:1.26;display:grid;grid-template-columns:1.8rem 1fr auto;align-items:center;gap:.25rem}#storyList button[aria-current=true]{background:var(--white);border:1px solid var(--edge);border-radius:.45rem}.number,.kicker{color:var(--rust)}#storyList .mini{font-size:.81rem}.st{display:block;font-size:1.09rem}.mins{display:block;font-size:.82rem;margin-top:.25rem}
+#cards,#how{max-width:41rem;margin:0 auto}.orn{width:3.2rem;display:block;margin:0 auto .35rem}#cardTitle{font-size:1.11rem;margin:.6rem 0;color:var(--rust)}#question{font-size:1.55rem;line-height:1.32;text-wrap:balance;margin:.7rem 0 1.2rem}#reveal{min-width:8rem}#answer{padding:.95rem 0 0;margin-top:1rem;border-top:1px solid var(--line);text-align:left}#how p{margin:.9rem 0}footer{text-align:center;border-top:1px solid var(--edge);margin:2.1rem auto;padding:1rem 0;color:var(--green);font-size:.95rem}
+@media(max-width:780px){.grid{display:block}#storyList{margin-top:1.2rem}#now{position:static}.wide{flex-direction:column;align-items:stretch;padding:.75rem;gap:.5rem}.wide .flex{justify-content:space-between}.wide #hint{max-width:none}.paper{padding:1.1rem}header,main,footer{max-width:36rem}.top p{max-width:75%}.print{position:absolute;right:0;width:24%;bottom:15%}.top{display:block}}
+@media(max-width:480px){header,main,footer{padding-inline:.88rem}.brand{font-size:.71rem;letter-spacing:.09em;padding:.78rem 0}.top{padding:.9rem 0}.top p{font-size:1rem;line-height:1.32}.print{width:25%;bottom:18%}.wide{margin-inline:-.88rem;padding:.7rem .9rem}.wide .flex{gap:.5rem}.wide label{font-size:1rem}#code{width:5rem}.mini{font-size:.86rem}.hrow{gap:.2rem;margin-bottom:.68rem}h2{font-size:1.38rem}.hrow .mini{font-size:.77rem}nav{margin:.45rem 0 .95rem;font-size:1.05rem}.dial{width:10.55rem;margin:.38rem auto}.dial span{font-size:2.8rem}.dial:after{font-size:.6rem}.bar button{font-size:1rem}.paper{padding:1rem .83rem}#question{font-size:1.36rem}#storyTitle{font-size:1.38rem}footer{font-size:.88rem}}
+@media(max-width:359px){.brand{font-size:.66rem}.print{bottom:12%}.wide .flex{flex-wrap:wrap}#code{width:4.8rem}h1{font-size:2.28rem}.bar{gap:.2rem}.bar button{font-size:.94rem}.hrow{display:block}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span>WREN &amp; REASON</span><span>READ · Volume 50</span></div>
+<div class="top"><div><h1>Pick Your Tree</h1><p>A Reading Companion to <em>The Christmas Tree Farm in December</em></p></div>
+<svg class="print" viewBox="0 0 238 128" aria-hidden="true">
+<defs><g id="fir"><path d="M-2 0v-13h4V0M0-75l-12 31 6-2-13 24 8-2-14 18Q0-1 25-6L12-24l8 2L6-46l6 2Z" fill="currentColor"/><path d="M-9-28l10-8M-9-45l8-5m2 29 12 7" stroke="#F7F1E3" fill="none" stroke-width="1.6"/></g></defs>
+<circle cx="138" cy="42" r="29" fill="#eac489"/>
+<path d="M5 86Q95 28 199 76L226 107H5Z" fill="#dae0cd"/><path fill="#a6baa1" d="M12 91Q150 54 227 96L209 111 17 115Z"/>
+<path fill="#fffcf4" d="M0 103Q70 77 145 99T238 106V128H0Z"/>
+<path stroke="#a36d2e" fill="none" d="M120 89Q91 96 127 102T100 126M133 89Q104 95 146 103T143 127"/>
+<g color="#557b60"><use href="#fir" transform="translate(86 83) scale(.55)"/><use href="#fir" transform="translate(171 89) scale(.71)"/><use href="#fir" transform="translate(225 100) scale(.65)"/></g>
+<g color="#163e35"><use href="#fir" transform="translate(31 109) scale(.9)"/><use href="#fir" transform="translate(60 100) scale(1.24)"/><use href="#fir" transform="translate(196 111) scale(1.16)"/></g>
+<path fill="#a6432c" d="M77 80l6-3 6 3v13H77Z" transform="rotate(-16 83 80)"/><path d="M75 70l8 10" stroke="#82441e" fill="none" stroke-width="2"/>
+</svg></div>
+</header>
+<main>
+<div id="lockarea">
+<div id="gate" class="wide"><div class="flex"><label for="code">Book code</label><input type="password" id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="hint msg"><button class="action" id="unlock">Unlock</button></div>
+<p id="hint" class="mini">Enter the book code printed in your copy to unlock all ten timers and all 20 cards.</p></div>
+<p id="msg" role="status" aria-live="polite"></p><p id="note" class="mini" role="status"></p>
+</div>
+<nav role="tablist" aria-label="Reading tools">
+<button role="tab" id="tt" aria-selected="true" aria-controls="timers">Timers</button>
+<button role="tab" id="tc" aria-selected="false" aria-controls="cards">Cards</button>
+<button role="tab" id="th" aria-selected="false" aria-controls="how">How to Use</button>
+</nav>
+<section id="timers" role="tabpanel" aria-labelledby="tt">
+<div class="hrow"><h2 id="timerTitle">10 Story Timers</h2><p class="mini" id="timed" aria-live="polite">0 of 10 stories timed</p></div>
+<div class="grid">
+<div id="now" class="paper" tabindex="-1">
+<p class="kicker" id="number">Story 1 of 10</p><h3 id="storyTitle">The Rows Are Opened</h3>
+<p class="mini" id="recommend">Suggested time · 12 minutes</p>
+<div class="dial"><svg aria-hidden="true" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" stroke="#ddd7c3" stroke-width="6"/><circle cx="100" cy="100" r="81" stroke="#a36d2e" stroke-width="4" stroke-dasharray="1.4 7.08"/><circle cx="100" cy="100" r="92" id="progress" pathLength="100" transform="rotate(-90 100 100)" stroke="#1e5145" stroke-width="6" stroke-linecap="round" stroke-dasharray="100 100"/><path fill="#a36d2e" d="M100 29l3 8 7 3-7 3-3 8-3-8-7-3 7-3z"/></svg><span role="timer" id="clock">12:00</span></div>
+<div id="minutes" role="group" aria-label="Choose minutes"></div>
+<div class="bar"><button id="start" class="action">Start</button><button id="pause">Pause</button><button id="reset">Reset</button></div>
+<button id="read" aria-pressed="false">Mark as read</button>
+<p id="feedback" role="status" aria-live="polite"></p></div>
+<div id="storyList" aria-label="Choose a story"></div>
+</div></section>
+<section id="cards" role="tabpanel" aria-labelledby="tc" hidden>
+<div class="hrow"><h2 id="cardsTitle">Ornament Cards</h2><p class="mini" id="usedCount" aria-live="polite"></p></div>
+<article class="paper"><svg viewBox="0 0 60 74" class="orn" aria-hidden="true"><circle cx="30" cy="8" r="6" fill="none" stroke="#a36d2e" stroke-width="2"/><path d="M22 12h16v12H22z" fill="#a36d2e"/><circle fill="#963e28" cx="30" cy="45" r="27"/><path d="M5 36L17 43 30 35 43 43 55 36M5 54L17 47 30 55 43 47 55 54" stroke="#ffe7b7" stroke-width="3" fill="none"/><circle fill="#ffe7b7" r="4" cx="30" cy="45"/></svg>
+<div aria-live="polite"><p id="cardNo" class="kicker">Card 1 of 20</p><h3 id="cardTitle"></h3><p id="question"></p><p id="cardHint"></p></div>
+<button id="reveal" class="action" aria-expanded="false" aria-controls="answer">Reveal</button>
+<div id="answer" aria-live="polite" hidden><p id="reply"></p></div>
+</article>
+<div class="bar"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<button id="used" aria-pressed="false">Mark as used</button>
+</section>
+<section id="how" role="tabpanel" aria-labelledby="th" hidden>
+<h2>How to Use</h2>
+<p>Pick Your Tree goes with the ten stories in <em>The Christmas Tree Farm in December</em>. You can try the first timer and the first two cards right away.</p>
+<p>Under Timers, choose a story and press Start. Try twelve minutes, or pick a different length before you begin. You can pause at any time. Changing the story or length resets the clock. Mark a story as read whenever you finish.</p>
+<p>Each story has two Ornament Cards. Give yourself a moment with the question, then tap Reveal for a detail to share. Try answering with someone who read the same story. Mark a card as used to keep your place.</p>
+<p>Find the QR image and four-digit book code on the page called <em>Your Reading Companion</em>. Scan the image to open this companion on another device. Enter the code at the top to unlock all ten timers and all 20 cards.</p>
+<p>A saved copy of this file works offline. Your choices stay in this browser on this device when local storage is available. Clearing its data clears your progress.</p>
+</section>
+</main>
+<footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+"use strict";
+const stories = ["The Rows Are Opened", "The Tag on the Tree", "The Saw for the Family", "The Tree That Was Too Tall", "The Cocoa Station", "The Tree for the Teacher", "The Netting Machine", "The Tree on the Car Roof", "The Truck with Tied Trees", "The Last Tree on the Hill"];
+const cards = [
+ [
+  "Why does Ruth want the path wide enough for two people to walk side by side?",
+  "Walt speaks softly, and Etta talks with her hands. Try telling a story to someone walking six steps behind you."
+ ],
+ [
+  "What little detail of Mill Brook would you frame between the two trees in tubs?",
+  "Etta picks out a white awning that curves around a corner. She has spent years working just beneath it."
+ ],
+ [
+  "June waits four days for someone to ask about the windshield. What everyday object would you turn into part of a plane?",
+  "Ruth spots the clear little panel from the envelope that held the gas bill. Look around for something small enough for a seat or a steering wheel."
+ ],
+ [
+  "Which spot would you pick for the airplane, the front window or the fir?",
+  "The Vales set up a flight between two places. They plan a landing field on the sill and a spot for the plane to spend the night in the tree."
+ ],
+ [
+  "Why does Kit like the bill for Ben’s step so much?",
+  "In the space marked Labor, there are two names. Father and daughter worked together, then tried a little dance on their handiwork."
+ ],
+ [
+  "What would you charge for a job at the Vales’ house?",
+  "The price of a repair can run to lemon pie or iced tea. Kit asks for a Saturday morning in the cellar after breakfast."
+ ],
+ [
+  "How could a twelve-foot ladder help measure a fir without anybody climbing a rung?",
+  "Alice traces the tree and the upright ladder on a storm window. Five ladder lengths on the glass put the tree at about sixty feet."
+ ],
+ [
+  "Would you rather have the answer on a postcard or walk the height of the tree yourself?",
+  "Ed finds a way to send both. He winds sixty feet of string around the postcard so Ben can lay it out on Cherry Street."
+ ],
+ [
+  "Where does Alice find her mother in the snapshot taken on a dock?",
+  "Look at the sun hat in the shadow on the planks. The whole family has been going through photographs, and the person behind the camera keeps turning up at the edges."
+ ],
+ [
+  "Which of the two pictures would you hang in the kitchen, the family group or the one with the towel?",
+  "Fran and Rosie are laughing together in the second picture. Lou finds another nail so the family can put up both prints."
+ ],
+ [
+  "Both red tags say the tree is for a teacher. When did you guess where Ed’s second delivery was going?",
+  "Walter thinks of two high school teachers who live near the creek. Think back to the Thursday afternoons he spent in Miss Archer’s pale green sedan."
+ ],
+ [
+  "What could you use to show someone how to park a car at a kitchen table?",
+  "Walter and Miss Archer try a matchbox and two salt shakers. Later, Mr. Ross and Mrs. Kelly appear in miniature on the green blotter."
+ ],
+ [
+  "What makes the hollow pop that Jean and Dot expect to hear when their tree goes through the funnel?",
+  "Lois pulls her hand out of a stiff leather mitten between trees. Listen for the moment her hand comes out."
+ ],
+ [
+  "How would you make the sound of a tree opening up in an apartment?",
+  "Dot runs her thumb back along a paper fan while Jean draws in air. Try the two sounds together and see how wide a tree you can hear."
+ ],
+ [
+  "Why does Frank turn right at the foot of the lane when a left turn would get him home in eleven minutes?",
+  "A Moss family tree gets one ride a year, and Frank wants to make it a good one. The long way takes them past the pond, the depot and the windows over the florist."
+ ],
+ [
+  "How many points would you give the light blue wagon when it rolls past the hedge?",
+  "Frank holds up all ten fingers for Jean and Dot. From his front window he finally gets to see his own tree sail along the top of the hedge."
+ ],
+ [
+  "How did an invitation for two turn into a supper for twenty-seven?",
+  "Vera took a little while to answer Ed in June. Ed filled the silence with invitations for the rest of the committee, their families and the raffle helpers."
+ ],
+ [
+  "Which would you pick for a first date, fish by the lake or ham on rye under a table?",
+  "Vera sets out sandwiches and cushions under a red tablecloth. That’s where she and Ed can have a talk all to themselves, the way they did in May."
+ ],
+ [
+  "How can Kit tell which way to turn the tiny fir on the tabletop?",
+  "Ruth tells her to point the long arm toward town. Ed checks by looking for the little white awning from the top of the hill."
+ ],
+ [
+  "Would you ride the train with the Bells or go with them on one more walk?",
+  "On the train they sit side by side with a saw in the aisle. Outside, there is an entire trip around the hill to hear about the other Edward Bell."
+ ]
+];
+const key="wr_read_vol50_v1";
+const $=id=>document.getElementById(id);
+const state={open:false,last:0,done:[],used:[],card:0};
+const storageNote=()=>{$("note").textContent="Storage is off. Your choices will last for this visit."};
+const valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<max;
+try{
+ const old=JSON.parse(localStorage.getItem(key)||"{}")||{};
+ state.open=old.open===true;
+ if(valid(old.last,state.open?10:1))state.last=old.last;
+ if(valid(old.card,state.open?20:2))state.card=old.card;
+ for(const k of ["done","used"])if(Array.isArray(old[k]))state[k]=[...new Set(old[k].filter(x=>valid(x,(k==="done"?1:2)*(state.open?10:1))))];
+}catch(e){storageNote()}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){storageNote()}}
+const text=(id,s)=>{$(id).textContent=s};
+const toggle=(a,i)=>{const at=a.indexOf(i);if(at>=0)a.splice(at,1);else a.push(i);save()};
+const tabs=["tt","tc","th"];
+function tab(idx){
+ tabs.forEach((id,j)=>{const b=$(id);b.setAttribute("aria-selected",String(idx===j));b.tabIndex=idx===j?0:-1;$(b.getAttribute("aria-controls")).hidden=idx!==j});
+}
+tabs.forEach((id,j)=>{$(id).onclick=()=>tab(j);$(id).onkeydown=e=>{const k=e.key;let i;
+ if(k==="ArrowRight")i=(j+1)%3;else if(k==="ArrowLeft")i=(j+2)%3;else if(k==="Home")i=0;else if(k==="End")i=2;else return;
+ tab(i);$(tabs[i]).focus();return false}});
+tab(0);
+function unlock(){
+ const entry=$("code").value;
+ $("code").value="";
+ if(entry.length!==4||![9-4,6-6,2+3,8-8].every((d,i)=>entry[i]===String(d))){
+  text("msg","That code didn't work. Check the four digits printed in your book.");$("code").focus();return
+ }
+ state.open=true;save();$("gate").hidden=true;$("msg").classList.add("ok");
+ text("msg","Unlocked. All ten timers and all 20 cards are ready.");updateList();showCard();document.querySelector('[aria-selected="true"]').focus();
+}
+$("gate").hidden=state.open;
+$("unlock").onclick=unlock;
+$("code").onkeydown=e=>{if(e.key==="Enter")unlock()};
+$("code").oninput=()=>{$("code").value=$("code").value.replace(/\D/g,"").slice(0,4);text("msg","")};
+const presets=[5,10,12,15,20];
+let minutes=12,left=720000,until=0,job=null;
+function face(){
+ const secs=Math.ceil(left/1000);
+ text("clock",String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0"));
+ $("progress").setAttribute("stroke-dasharray",(100*left/(minutes*60000))+" 100");
+ $("start").disabled=job!==null;$("pause").disabled=job===null
+}
+function stop(){clearInterval(job);job=null}
+function tick(){
+ if(job===null)return;
+ left=Math.max(0,until-Date.now());
+ if(!left){stop();if(!state.done.includes(state.last))state.done.push(state.last);save();updateList();text("feedback","Time's up for Story "+(state.last+1)+".")}
+ face()
+}
+function reset(){stop();left=minutes*60000;face();text("feedback","");[...$("minutes").children].forEach((el,i)=>el.setAttribute("aria-pressed",String(presets[i]===minutes)))}
+$("start").onclick=()=>{if(job!==null||(!state.open&&state.last!==0))return;if(!left)reset();until=Date.now()+left;job=setInterval(tick,200);text("feedback","");face()};
+$("pause").onclick=()=>{if(job===null)return;tick();if(!left)return;stop();face();text("feedback","Paused. Press Start to continue.")};
+$("reset").onclick=reset;
+document.addEventListener("visibilitychange",tick);
+$("read").onclick=()=>{toggle(state.done,state.last);updateList()};
+presets.forEach(n=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-label",n+" minutes");b.onclick=()=>{minutes=n;reset()};$("minutes").append(b)});
+stories.forEach((story,i)=>{
+ const b=document.createElement("button");b.innerHTML='<span class="number"></span><span class="st"></span><span class="mini"></span>';
+ b.children[0].textContent=String(i+1).padStart(2,"0");b.children[1].textContent=story;
+ const s=document.createElement("span");s.className="rec mins";s.textContent="12 min";b.children[1].append(s);
+ b.onclick=()=>{
+  if(!state.open&&i){text("msg",$("hint").textContent);$("code").focus();return}
+  if(i!==state.last){state.last=i;minutes=12;save();reset();updateList()}
+  $("now").focus();$("now").scrollIntoView({block:"nearest"})
+ };$("storyList").append(b)
+});
+function updateList(){
+ text("timed",state.done.length+" of 10 stories timed");
+ text("number","Story "+(state.last+1)+" of 10");text("storyTitle",stories[state.last]);
+ const done=state.done.includes(state.last);text("read",done?"Read ✓ · Undo":"Mark as read");$("read").setAttribute("aria-pressed",String(done));
+ [...$("storyList").children].forEach((b,i)=>{b.setAttribute("aria-current",String(i===state.last));b.lastChild.textContent=(!state.open&&i>0)?"Locked":state.done.includes(i)?"Read ✓":state.last===i?"Now":"Select"})
+}
+function used(){const on=state.used.includes(state.card);text("usedCount",state.used.length+" of 20 cards used");$("used").setAttribute("aria-pressed",String(on));text("used",on?"Used ✓ · Undo":"Mark as used")}
+function showCard(){
+ const i=state.card,n=Math.floor(i/2),locked=!state.open&&i>=2;
+ text("cardNo","Card "+(i+1)+" of 20");text("cardTitle","Story "+(n+1)+" — "+stories[n]);
+ text("question",locked?"Locked":cards[i][0]);text("cardHint",locked?$("hint").textContent:"");text("reply","");
+ $("answer").hidden=true;$("reveal").hidden=locked;$("reveal").disabled=locked;$("used").disabled=locked;
+ $("reveal").setAttribute("aria-expanded","false");text("reveal","Reveal");used()
+}
+function move(n){state.card=(n+20)%20;showCard();if(state.open||state.card<2)save()}
+$("next").onclick=()=>move(state.card+1);
+$("prev").onclick=()=>move(state.card-1);
+$("shuffle").onclick=()=>{const count=state.open?20:2;move((state.card+1+Math.floor(Math.random()*(count-1)))%count)};
+$("used").onclick=()=>{if(state.open||state.card<2){toggle(state.used,state.card);used()}};
+$("reveal").onclick=()=>{if(!state.open&&state.card>1)return;const show=$("answer").hidden;$("answer").hidden=!show;text("reply",show?cards[state.card][1]:"");text("reveal",show?"Hide":"Reveal");$("reveal").setAttribute("aria-expanded",String(show))};
+reset();updateList();showCard();
+</script></body></html>
