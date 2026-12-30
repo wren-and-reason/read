@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en-US" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; media-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>The Blanket on the Hill · READ · Volume 67</title>
+<style>
+:root{--paper:#F7F1E3;--pine:#163e35;--leaf:#1e5145;--ink:#242e29;--gold:#a36d2e;--rule:#c9b994;--line:#d6c8aa;--milk:#fffcf4;--rust:#82441e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.5 Georgia,"Times New Roman",serif}
+main,header,footer{width:min(94%,52rem);margin:auto}
+header{text-align:center;color:var(--pine)}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:1rem 0 .72rem;border-bottom:1px solid var(--rule);font-size:.94rem}
+.brand strong{letter-spacing:.11em;font-size:.88em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.8rem,5.7vw,3.15rem);line-height:1.1;letter-spacing:-.034em;margin:.58em 0 .19em}
+header p{font-size:1.06rem}
+.landscape{display:block;width:100%;height:auto;margin:.15rem auto 0}
+#lockarea{padding:1.08rem 1.3rem;border:1px solid var(--rule);border-top:none;border-radius:0 0 12px 12px;background:var(--milk)}
+#gate{display:flex;align-items:center;gap:.5rem}
+#hint,#msg,#cardHint,#feedback,#storeNote{font-size:1.04rem;line-height:1.4}
+#msg:not(:empty),#cardHint:not(:empty),#feedback:not(:empty),#storeNote:not(:empty){margin-top:.6rem;color:var(--rust);font-weight:bold}
+#msg:only-child{margin:0}
+label{font-weight:bold;color:var(--pine)}
+button,input{font:inherit;border:1px solid var(--rule);color:var(--pine);min-width:0;min-height:50px;border-radius:8px;background:var(--milk);padding:.44rem .82rem}
+button{cursor:pointer;touch-action:manipulation;line-height:1.2}
+button:enabled:hover{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--leaf)}
+button:focus-visible,input:focus-visible,.panel:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+button:disabled{opacity:.64;cursor:default}
+input{min-width:3rem;width:6rem;letter-spacing:.16em;text-align:center;background:white}
+.primary,button[aria-pressed=true],button[aria-selected=true]{background:var(--pine);border-color:var(--pine);color:var(--milk)}
+.primary:enabled:hover,button[aria-selected=true]:hover{background:var(--leaf)}
+#entry{display:flex;align-items:center;gap:.6rem;flex:none}
+#hint{margin-left:auto;width:51%}
+nav{display:grid;grid-template-columns:1fr 1fr 1.26fr;gap:.4rem;margin:1.25rem 0}
+nav button{font-weight:bold;padding:.52rem .2rem;background:transparent}
+.heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem .75rem;margin:1.4rem 0 .85rem}
+h2{color:var(--pine);font-size:1.75rem;letter-spacing:-.025em;line-height:1.2}
+.heading p{color:var(--rust);font-size:1.06rem}
+.sheet{border:1px solid var(--rule);padding:1.35rem;border-radius:14px;background:var(--milk);text-align:center;box-shadow:0 3px 0 #163e3509;min-width:0}
+.kicker{font-size:.91rem;letter-spacing:.1em;font-weight:bold;text-transform:uppercase;color:var(--rust)}
+h3{font-size:1.55rem;color:var(--pine);margin:.28rem auto .6rem;line-height:1.18}
+#number::before,#cardNo::before,#number::after,#cardNo::after{content:"✦";margin:0 .72em;color:var(--gold)}
+#clock{font:normal clamp(4rem,17vw,5.6rem)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.04em;color:var(--pine);font-variant-numeric:tabular-nums}
+#minutes,.controls{display:grid;gap:.36rem;margin-top:.75rem;grid-template-columns:repeat(3,1fr)}
+#minutes{grid-template-columns:repeat(5,1fr);margin-top:.4rem}
+.controls button,#minutes button{padding:.45rem .1rem}
+#minutes button{border-radius:30px}
+#read,#used{width:100%;margin-top:.65rem}
+#read[aria-pressed=false],#used[aria-pressed=false]{color:var(--rust);border-color:transparent;text-decoration:underline;text-underline-offset:.28em}
+.detail{font-size:1rem;color:#4b5047}
+#storyList{display:grid;align-content:start}
+#storyList button{display:grid;align-items:center;text-align:left;grid-template-columns:1.65rem 1fr auto;gap:.4rem;background:transparent;border-radius:0;border:0;border-bottom:1px solid var(--line);padding:.78rem .44rem}
+#storyList button[aria-current=true]{background:var(--pine);color:var(--milk);border-radius:6px}
+.index,.status{font-size:.92rem;color:var(--rust)}
+.status{font-style:italic}
+[aria-current=true] .index,[aria-current=true] .status{color:var(--paper)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1.45rem;align-items:start}
+#cards,#how{max-width:39rem;margin:auto}
+#question{border-top:1px solid var(--line);margin:1.1rem auto;padding:1.15rem 0 .2rem;font-size:1.4rem;line-height:1.4}
+#answer{margin:1rem 0;text-align:left;border-left:3px solid var(--gold);padding:.15rem 0 .15rem 1rem}
+#reveal{min-width:9rem}
+#how p{margin:1rem 0}
+#how h2{margin-top:1.7rem}
+footer{margin-top:2rem;text-align:center;border-top:1px solid var(--rule);padding:1.2rem 0 2rem;font-size:1rem;color:var(--leaf)}
+@media(max-width:48rem){.split{grid-template-columns:1fr;gap:1rem}#gate{display:block}#hint{width:100%;margin:.58rem 0 0}#entry{justify-content:center}#lockarea{padding:.85rem}.sheet{padding:1.15rem .86rem}header p{line-height:1.3}nav{margin:1rem 0}.heading{margin:1rem 0 .7rem}#storyList button{padding:.92rem .6rem}#clock{font-size:4.55rem}}
+@media(max-width:26rem){.brand{font-size:.91rem}.brand strong{letter-spacing:.045em}header p{font-size:1rem;padding:0 1.3rem}header p em{display:block}#entry{gap:.42rem;flex-wrap:wrap}#entry button{padding:.4rem .72rem}input{width:5.1rem}#hint{font-size:1rem}h2{font-size:1.47rem}.heading p{font-size:1rem}.heading{gap:.2rem .45rem}nav button{font-size:1.045rem}#cards .controls button{font-size:1.02rem}footer{font-size:.88rem}}
+@media(max-width:21rem){#clock{font-size:3.8rem}.brand{font-size:.82rem}.controls{grid-template-columns:1fr}nav{gap:.15rem}nav button{font-size:.98rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><strong>WREN &amp; REASON</strong><span>READ · Volume 67</span></div>
+<h1>The Blanket on the Hill</h1>
+<p>A Reading Companion to <em>Fireworks on Cedar Hill</em></p>
+<svg class="landscape" aria-hidden="true" viewBox="0 0 760 98" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="cedar" fill="#163e35"><path d="M0 0l-7 19 4-1-9 15 6-2-10 16 14-2v9h4v-9l14 2-10-16 6 2-9-15 4 1z"/></g>
+<g id="burst" fill="none" stroke="#a36d2e" stroke-linecap="round" stroke-width="2.5"><path id="petal" d="M0-9q0-9 2-16M0-31v-1M7-10l4-7M15-23l2-3"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/></g>
+</defs>
+<use href="#burst" transform="translate(472 42) scale(1.16)"/><use href="#burst" transform="translate(546 32) scale(.68)"/><use href="#burst" transform="translate(203 47) scale(.74)"/>
+<path fill="#cfbc92" d="M0 90Q123 32 248 64T491 78Q668 10 760 72V98H0Z"/>
+<path fill="#698477" d="M0 79Q138 49 265 78T530 75T760 62V98H0Z"/>
+<g fill="#1e5145"><path d="M299 92V72l13-10 13 10v12h10v-8l11-7 12 7v10h10V67l12-9V46l4-14 4 14v12l12 9v17h6V74l10-7 11 7v16z"/><path stroke="#1e5145" stroke-width="3" d="M282 60l-4 24m16-24 4 26m-17-22 16 16m-2-16-17 16"/><path d="M276 48l12-6 12 6v13l-12 5-12-5z"/></g>
+<path stroke="#ffedbb" stroke-width="4" d="M309 73v6m7-6v6m30-2v4m38-35v6m-6 16v7m10-7v7m28 0v5"/>
+<path fill="#163e35" d="M0 53Q104 46 238 75T522 77T760 51V98H0Z"/>
+<use href="#cedar" x="49" y="9"/><use href="#cedar" x="79" y="26"/><use href="#cedar" x="102" y="16"/><use href="#cedar" x="659" y="23"/><use href="#cedar" x="692" y="4"/><use href="#cedar" x="719" y="18"/>
+</svg>
+</header>
+<main>
+<div id="lockarea">
+<div id="gate">
+<div id="entry"><label for="code">Book code</label>
+<input type="password" id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="hint msg">
+<button id="unlock" class="primary">Unlock</button></div>
+<p id="hint">Enter the book code printed in your copy to unlock all ten timers and all 30 cards.</p>
+</div>
+<p id="msg" role="status" aria-live="polite"></p>
+<p id="storeNote" role="status"></p>
+</div>
+<nav role="tablist" aria-label="Reading tools">
+<button role="tab" id="tt" aria-controls="timers" aria-selected="true">Timers</button>
+<button role="tab" id="tc" aria-controls="cards" aria-selected="false" tabindex="-1">Cards</button>
+<button role="tab" id="th" aria-controls="how" aria-selected="false" tabindex="-1">How to Use</button>
+</nav>
+<section id="timers" class="panel" role="tabpanel" aria-labelledby="tt">
+<div class="heading"><h2 id="timerTitle">10 Story Timers</h2><p id="timed" aria-live="polite"></p></div>
+<div class="split">
+<div class="sheet" id="now">
+<div aria-live="polite"><p class="kicker" id="number"></p><h3 id="storyTitle"></h3></div>
+<div id="clock" role="timer">12:00</div>
+<p class="detail">Minutes · 12 suggested</p>
+<div id="minutes" role="group" aria-label="Choose minutes"></div>
+<div class="controls"><button id="start" class="primary">Start</button><button id="pause">Pause</button><button id="reset">Reset</button></div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<button id="read" aria-pressed="false">Mark as read</button>
+</div>
+<div id="storyList" role="group" aria-label="Choose a story"></div>
+</div>
+</section>
+<section id="cards" class="panel" role="tabpanel" aria-labelledby="tc" hidden>
+<div class="heading"><h2 id="cardsTitle">Sparkler Cards</h2><p id="usedCount" aria-live="polite"></p></div>
+<div class="sheet">
+<div aria-live="polite" aria-atomic="true"><p class="kicker" id="cardNo"></p><h3 id="cardTitle"></h3>
+<p id="question"></p></div>
+<button id="reveal" class="primary" aria-expanded="false" aria-controls="answer">Reveal</button>
+<div id="answer" hidden><p id="reply"></p></div>
+<p id="cardHint" role="status"></p>
+<div class="controls"><button id="prev">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></div>
+<button id="used" aria-pressed="false">Mark as used</button>
+</div>
+</section>
+<section id="how" class="panel" tabindex="0" role="tabpanel" aria-labelledby="th" hidden>
+<h2>How to Use</h2>
+<p>Open <em>Fireworks on Cedar Hill</em> to any of the ten stories. Choose its title in Timers. Try twelve minutes, or choose another length before you start. Pause as often as you like.</p>
+<p>When the timer ends, the story gets a check. You can also mark it as read yourself. Choosing a different story or length resets the clock. Switching tabs leaves it running.</p>
+<p>There are three Sparkler Cards for each story. Pick a question to talk over or enjoy on your own. Reveal opens one possible answer. Mark a card as used to keep your place.</p>
+<p>Try the Story 1 timer and Cards 1 and 2. To open everything, turn to <em>Your Reading Companion</em> in the book. Scan the QR code to reach this page and enter the four-digit book code.</p>
+<p>A saved copy of this page works offline. Your progress stays in this browser on this device. Clearing its stored data also clears your progress.</p>
+</section>
+</main>
+<footer>Wren &amp; Reason · READ Series · © 2026 Eunju Song</footer>
+<script>
+"use strict";
+const stories = ["Up the Hill Path","Quilts on the Grass","Watermelon on a Napkin","Sparkler Circles","Kites Before Sunset","The Band at the Bottom","The First Bloom","Faces Turned Up","Reflected in the Creek","After Midnight"];
+const cards = [["Which would you carry up Cedar Hill, the quilt, the chair, or the thermos?", "Kit takes the steel thermos with the dark red cup. When he runs ahead, June can follow the bobbing cup above the grass."], ["When Edna closes her eyes at the first turn, what does she want to hear?", "The voice belongs to the operator who puts Edna through to her brother on Saturdays. She wants to hear June say “Number, please” in person."], ["If you joined the family yodel at the shale bend, where would you come in?", "June takes the high note and Kit comes down in five little hops. A man carrying a baby in a laundry basket adds a bass part."], ["How can Walt tell that the blue pocket on the quilt came from his own shirt?", "He knows the little white sailboat with its mast caught in the buttonhole. He used to carry a pencil under that sail."], ["Where would you look for the people who went to the quilt exhibit between one and two?", "Turn the quilt over and hold it up to the light. June stitched their names on the back, right down to the bump under Kit’s K."], ["If Walt asked you to pick a spot for June’s signature, where would you put it?", "Walt picks the top of the sailboat pocket. June sat at the desk at the fair, so her name never made it into the book."], ["What would you order first on Nell’s train to Chicago?", "Kit orders watermelon with all the seeds on Nell’s side. He also gets a paper cup of lemonade."], ["What makes a simple round of ice sound like a ball game on the hill?", "Kit calls the play as Walt lifts a chunk of ice with the sugar tongs. Try announcing the splash when the ice lands in his cup."], ["What does Vera order that Nell can’t bring on a plate?", "She asks for the company of the woman she met on the train. Nell finally sits down to share a sandwich with her."], ["What could you do with the space between Ida and Rose on their new bench?", "Three children fit if the sisters sit sideways. Ida has another idea. She opens the evening paper all the way out."], ["If Dot gave you a turn after drawing her loop of light, what would you add in one stroke?", "Rose likes to give the loop a smaller one on top. Ida prefers a fish tail. Try drawing your own ending in the air."], ["How does Frank turn a drawing on the sports page into something the sisters can put on their bench?", "He sees an ampersand in the shape they made together. He writes Rose on one side and Ida on the other."], ["What would you take a picture of to send Pete the feel of a breeze?", "Fran tries a dish towel on a line and a picnic cloth held down with stones. Think of a detail you might notice just before the wind reaches your face."], ["When the string catches in the fork of the maple, who seems to be flying the yellow kite?", "For a little while the tree has the job. The branch dips and rises, and the leaves turn their pale sides out."], ["Would you use the last picture on the roll for the kite or for Fran’s dress?", "Ed goes for the dress. The wind holds a pocket wide open, and Fran can feel the breeze along the backs of her fingers."], ["Where would the band usually turn, and what has taken over that spot tonight?", "The Wednesday sewing circle has parked a pie wagon there. The old route takes the players right past the tubs of dishwater."], ["What gets easier for Lou when he tightens the shoulder strap?", "The drum rides high enough to clear his knees. Imagine how much more comfortable that makes the walk at the head of the band."], ["How do the people on the slope help Lou march past his family?", "Their clapping carries over the wagon where the band has trouble hearing the drum. Lou can lead the march instead of keeping time from the hill."], ["What would you call the gold burst over the white water tower if you had to pick something from a kitchen?", "Della calls it macaroni. Jo can see the little brown curls that form along the edges of a pan in the oven."], ["How much of that green pepper in the sky could Della actually see from the lunch counter?", "A wash of green sometimes reached the underside of the bus station roof. Della put in the seeds herself."], ["Which would you rather hear about over supper, the colander full of stars or the dog in goggles?", "The colander was one of Della’s inventions for Jo. The dog rode in a motorcycle sidecar, and Jo nearly kept him to herself."], ["Why does Len like to face the crowd when the fireworks start?", "He knows the backs of heads from his work as a barber. On the hill he gets to see a quiet Saturday customer grinning from ear to ear."], ["What would you choose to show off an ear wiggle, a hat, a pair of glasses, or two little bows?", "Len can make his spectacles trot across his nose. Annie gives him a private show with peach-colored bows, one above each ear."], ["Who helped Annie practice her surprise, and where would you go to see the family act?", "Paul and Annie practiced in the hall mirror before supper. Annie suggests the steps of the barbershop, where Len and Paul used to tip their hats."], ["How could Edie have danced with a man who sold Russ tires and still be waiting for a dance with Russ?", "Russ usually spends Saturday nights on the bandstand playing the string bass. Edie knows his beat long before she knows his steps."], ["Why does Russ come to a stop about eight feet into the dance?", "His landlady has been giving him lessons in the front hall. Eight feet takes them from the umbrella stand to the stairs."], ["Where would you look for the last silver flowers, above the footbridge or below it?", "Edie sees light between the planks and flowers opening deep in the creek. When the show ends, a single yellow light from across the water remains."], ["What helps Ray and Alma see a front room where a family spread a blanket?", "The grass holds the shape of the blanket and the little dents left by a lawn chair. Ray even has a cricket to go with the sofa."], ["What would you put in the bay window, the green chairs or the kitchen table?", "Try picturing Ray in a chair with both feet sticking straight out. Now give him the maple table, a hot breakfast and a view of Howard’s plane."], ["What would you see from Cedar Hill if you looked toward Alma’s window at one in the morning?", "Ray turns the lamp off and on again. The couple give a little show of their own, with bread and butter for the occasion."]];
+const key = 'wr_read_vol67_v1';
+const $ = id => document.getElementById(id);
+const hint = $('hint').textContent;
+const limited = () => $('storeNote').textContent='Storage is off. Your progress will last until you close or reload this page.';
+let data = {};
+try{data=JSON.parse(localStorage.getItem(key))||{}}catch{limited()}
+const valid=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
+const clean=(a,n)=>Array.isArray(a)?Array.from(new Set(a.filter(x=>valid(x,n)))):[];
+const state={open:data.open===true,story:0,read:[],used:[],card:0};
+state.read=clean(data.read,state.open?10:1);
+state.used=clean(data.used,state.open?30:2);
+if(state.open && valid(data.story,10))state.story=data.story;
+if(valid(data.card,state.open?30:2))state.card=data.card;
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{limited()}}
+const tabs=['tt','tc','th'];
+function show(id){
+  for(const t of tabs){
+    $(t).setAttribute('aria-selected',String(t===id));
+    $(t).tabIndex=t===id?0:-1;
+    $($(t).getAttribute('aria-controls')).hidden=t!==id;
+  }
+  $(id).focus();
+}
+tabs.forEach((t,i)=>{
+  $(t).onclick=()=>show(t);
+  $(t).onkeydown=e=>{
+    const dest={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];
+    if(Number.isInteger(dest)) show(tabs[dest]);
+  };
+});
+const times = [5,10,12,15,20];
+let length=12, remaining=720, end=0, tick=null;
+function paint(){
+  $('clock').textContent=[Math.floor(remaining/60),remaining%60].map(i=>String(i).padStart(2,'0')).join(':');
+  $('start').disabled=tick!==null;
+  $('pause').disabled=tick===null;
+  [...$('minutes').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(times[i]===length)));
+}
+function stop(){clearInterval(tick);tick=null}
+function reset(){
+  stop();remaining=length*60;$('feedback').textContent='';paint();
+}
+function update(){
+  if(tick===null)return;
+  remaining=Math.max(0,Math.ceil((end-Date.now())/1000));
+  if(remaining===0){
+    stop();
+    if(!state.read.includes(state.story))state.read.push(state.story);
+    save();progress();
+    $('feedback').textContent="Time's up for Story "+(state.story+1)+".";
+  }
+  paint();
+}
+times.forEach(n=>{
+  const b=document.createElement('button');
+  b.textContent=String(n);b.setAttribute('aria-label',n+' minutes');
+  b.onclick=()=>{length=n;reset()};
+  $('minutes').append(b);
+});
+$('start').onclick=()=>{
+  if(tick!==null)return;
+  if(!remaining)reset();
+  end=Date.now()+remaining*1000;
+  tick=setInterval(update,200);
+  paint();
+};
+document.addEventListener('visibilitychange',update);
+$('pause').onclick=()=>{update();stop();paint()};
+$('reset').onclick=reset;
+function toggle(a,x){const pos=a.indexOf(x);if(pos<0)a.push(x);else a.splice(pos,1);save()}
+$('read').onclick=()=>{toggle(state.read,state.story);progress()};
+stories.forEach((title,i)=>{
+  const b=document.createElement('button');
+  for(const [style,txt] of [['index',String(i+1).padStart(2,'0')],['name',title],['status','']]){
+    const sp=document.createElement('span');sp.className=style;sp.textContent=txt;b.append(sp)
+  }
+  b.onclick=()=>{
+    if(i>0&&!state.open){
+      $('msg').textContent='';$('code').focus();return;
+    }
+    if(state.story!==i){state.story=i;save();length=12;reset();progress()}
+    $('start').disabled?$('pause').focus():$('start').focus();
+    $('now').scrollIntoView({block:'nearest'});
+  };
+  $('storyList').append(b);
+});
+function progress(){
+  const i=state.story;
+  $('number').textContent='Story '+(i+1)+' of 10';
+  $('storyTitle').textContent=stories[i];
+  $('timed').textContent=state.read.length+' of 10 stories timed';
+  const done=state.read.includes(i);
+  $('read').setAttribute('aria-pressed',String(done));
+  $('read').textContent=done?'Read ✓ · Undo':'Mark as read';
+  [...$('storyList').children].forEach((b,j)=>{
+    b.setAttribute('aria-current',String(j===i));
+    b.lastElementChild.textContent=(!state.open&&j>0)?'Locked':state.read.includes(j)?'Read ✓':'12 min';
+  });
+}
+function mark(){
+  const used=state.used.includes(state.card);
+  $('used').setAttribute('aria-pressed',String(used));
+  $('used').textContent=used?'Used ✓ · Undo':'Mark as used';
+  $('usedCount').textContent=state.used.length+' of 30 cards used';
+}
+function card(){
+  const i=state.card,n=Math.floor(i/3);
+  const lock=!state.open&&i>=2;
+  $('cardNo').textContent='Card '+(i+1)+' of 30';
+  $('cardTitle').textContent='Story '+(n+1)+' — '+stories[n];
+  $('question').textContent=lock?'Locked':cards[i][0];
+  $('answer').hidden=true;$('reply').textContent='';
+  $('reveal').setAttribute('aria-expanded','false');
+  $('reveal').textContent='Reveal';
+  $('cardHint').textContent=lock?hint:'';
+  $('used').disabled=$('reveal').disabled=lock;mark();
+}
+function move(n){state.card=(state.card+n+30)%30;card();save()}
+$('reveal').onclick=()=>{
+  const open=$('answer').hidden;
+  $('answer').hidden=!open;
+  $('reply').textContent=open?cards[state.card][1]:'';
+  $('reveal').textContent=open?'Hide':'Reveal';$('reveal').setAttribute('aria-expanded',String(open));
+};
+$('used').onclick=()=>{toggle(state.used,state.card);mark()};
+$('next').onclick=()=>move(1);
+$('prev').onclick=()=>move(-1);
+$('shuffle').onclick=()=>state.open?move(1+Math.floor(Math.random()*29)):move((state.card===0?1:0)-state.card);
+function ready(){
+  $('gate').hidden=state.open;
+  $('msg').textContent=state.open?'Unlocked. All ten timers and all 30 cards are ready.':'';
+  progress();card();paint();
+}
+function unlock(){
+  const entry=$('code').value;
+  $('code').value='';
+  if(entry.length!==4||![9-4,3-3,2*3,5+2].every((d,i)=>entry[i]===String(d))){
+    $('msg').textContent="That code didn't work. Check the four digits printed in your book.";
+    $('code').focus();return;
+  }
+  state.open=true;save();ready();
+  document.querySelector('[aria-selected="true"]').focus();
+}
+$('code').oninput=()=>{$('code').value=$('code').value.replace(/[^0-9]/g,'');$('msg').textContent=''};
+$('code').onkeydown=e=>{if(e.key==='Enter')unlock()};
+$('unlock').onclick=unlock;
+ready();
+</script>
+</body>
+</html>
